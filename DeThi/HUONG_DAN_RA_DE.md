@@ -1,16 +1,19 @@
-# Hướng dẫn ra đề luyện CSDL (rút ra từ 3 đề thật)
+# Hướng dẫn ra đề luyện CSDL (rút ra từ 4 đề thật)
 
-Tài liệu này mô tả cách giảng viên ra đề môn Cơ sở dữ liệu (PTIT), rút ra từ ba bài kiểm tra thật:
-hai bài trắc nghiệm trên hệ thống `db.ptit.edu.vn` và một đề giữa kỳ in giấy.
+Tài liệu này mô tả cách giảng viên ra đề môn Cơ sở dữ liệu (PTIT), rút ra từ bốn bài kiểm tra thật: ba bài trắc nghiệm
+trên hệ thống `db.ptit.edu.vn` (danh sách "Thi lý thuyết" trên DB-Lab có đúng 3 bài) và một đề giữa kỳ in giấy.
 
-| Bài | Tên | Số câu | Nguồn ảnh | Ngân hàng chép lại |
+| Bài | Tên (mã trên hệ thống) | Số câu | Nguồn ảnh | Ngân hàng chép lại |
 |---|---|---|---|---|
-| Test 1 | "Chương 1 và Mô hình EER" (hệ thống) | 55 | `AnhGoc/Test1_EER_FirstTestCSDL.7z` (32 ảnh) | `NganHang_Test1_EER.md` |
-| Test 2 (9/10/2026) | "RA - ATTT" (hệ thống) | 74, khoảng 70 phút | `AnhGoc/Test2_RA_2026-10-09.rar` (75 ảnh) | `NganHang_Test2_RA.md` |
+| Test 1 (28/9/2026, 12:15–13:15) | "Chương 1 và Mô hình EER" (`06224658`) | 55 | `AnhGoc/Test1_EER_FirstTestCSDL.7z` (32 ảnh) + bản chép 46 ảnh gửi DeepSeek | `NganHang_Test1_EER.md` (43/55 câu) |
+| Test 2 (9/10/2026, 09:10–10:20) | "RA - ATTT" (`98ece236`) | 74, khoảng 70 phút | `AnhGoc/Test2_RA_2026-10-09.rar` (75 ảnh) | `NganHang_Test2_RA.md` (đủ 74 câu) |
+| Test 3 (16/10/2026, 10:00–11:00) | "FD - ATTT" (`a64d861a`) | 96 | `AnhGoc/Test3_FD_2026-10-16.7z` (18 ảnh) | `NganHang_Test3_FD.md` (18/96 câu) |
 | Giữa kỳ, mã đề 104 (ảnh gửi 30/10/2026) | "Đề thi giữa kỳ — Lớp tài năng ATTT" (giấy) | 6 phần A–F, 90 phút, thang 10 | `AnhGoc/GiuaKy_MaDe104.7z` (7 ảnh) | `NganHang_GiuaKy_MaDe104.md`; bản dựng lại PDF/Word trong `GiuaKy_MaDe104/` |
 
+Mục 2–5 dưới đây rút từ đề RA, mục 6 từ đề EER. Đề FD (dạng câu, bẫy hay gặp) xem phần "Nhận xét cách ra đề" ở đầu `NganHang_Test3_FD.md`.
+
 Khi được nhờ tạo đề luyện: đọc file này, xem vài câu mẫu trong ngân hàng, rồi ra đề theo đúng các quy tắc dưới đây.
-Mục 1–7 là đề trắc nghiệm kiểu hệ thống (Test 1, Test 2). **Đề giữa kỳ / đề thi thử trên giấy** theo mục 8.
+Mục 1–7 là đề trắc nghiệm kiểu hệ thống (Test 1–3). **Đề giữa kỳ / đề thi thử trên giấy** theo mục 8.
 
 ---
 

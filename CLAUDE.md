@@ -13,16 +13,20 @@ Repo ôn tập môn Cơ sở dữ liệu (PTIT) của người dùng. Trao đổ
   nhưng là phần tiếp của bài FD): bất thường, phân rã, kết nối không mất mát, bảo toàn phụ thuộc, 1NF/2NF/3NF/BCNF
   (ví dụ INVOICE, Movie). Giảng lại theo cùng cách như file 08.
 - `BaiTap/RA_NangCao/`: bài tập nâng cao đại số quan hệ (file 07) và lời giải Word.
+- `BaiTap/SQL_DBLab/NganHang_SQL_DBLab.md`: 39 bài SQL làm trên DB-Lab, chép từ chat Gemini, lời giải đã chạy thử trên
+  MariaDB (script trong `ChayThu/`); đầu file có bảng kinh nghiệm nộp bài (một câu lệnh, tên cột đúng chữ hoa/thường, không
+  thêm ORDER BY thừa). `TaiLieuGoc/TongHop_Gemini_DeepSeek_2026-12-05.md` là bản chép gốc (Phần 1 chat Gemini, Phần 2 ảnh đề
+  gửi DeepSeek); nội dung đã được chuyển vào `BaiTap/SQL_DBLab/` và các ngân hàng trong `DeThi/`.
 - `BuoiHoc/<ngày>_<chủ đề>/`: ghi hình buổi học và `GiaoBai.md` (bài được giao, nơi nộp, deadline).
   `BaiGiang/Chuong3_PhuThuocHam/10_ChuanHoa_PhanRa_BCNF_3NF.pdf` (50 trang, cô gửi 29/10): slide 1–34 trùng file 09, slide 35–48
   là phân rã BCNF, tổng hợp 3NF, ví dụ 3NF (1)(2), 3NF nhưng không BCNF, bài tập 11 lược đồ (slide 48).
   `BuoiHoc/2026-10-23_PhanRa_BCNF_3NF/`: buổi cô chiếu bản 55 trang (có thêm slide lời giải bài 1, 3, 11 mà bản PDF 50 trang
   không có; ảnh trong `Anh/`). `GhiChep.md` ở đó chép lại thuật toán phân rã BCNF, tổng hợp 3NF và giải đủ 11 bài slide 48;
   khi giảng giai đoạn F4–F6 của lộ trình thì dùng file này.
-- `DeThi/`: hướng dẫn ra đề và ngân hàng câu hỏi chép lại từ ba bài kiểm tra (hai bài trắc nghiệm trên hệ thống, một đề
-  giữa kỳ in giấy mã 104); ảnh gốc nén trong `DeThi/AnhGoc/`. `DeThi/GiuaKy_MaDe104/` là đề giữa kỳ dựng lại thành
-  PDF/Word (chữ bôi đen được), nguồn và `build.sh` trong `nguon/`. `DeThi/DeLuyen_GiuaKy/` là 10 đề thi thử mã 201–210
-  cùng khung, sinh từ `nguon/cacDe.py` bằng `nguon/build.sh` (đáp án tự tính trong `DapAn_DeLuyen_GiuaKy.md`).
+- `DeThi/`: hướng dẫn ra đề và ngân hàng câu hỏi chép lại từ bốn bài kiểm tra: ba bài trắc nghiệm trên DB-Lab (EER 28/9,
+  RA 9/10, FD 16/10) và một đề giữa kỳ in giấy mã 104; ảnh gốc nén trong `DeThi/AnhGoc/`. `DeThi/GiuaKy_MaDe104/` là đề
+  giữa kỳ dựng lại thành PDF/Word (chữ bôi đen được), nguồn và `build.sh` trong `nguon/`. `DeThi/DeLuyen_GiuaKy/` là 10 đề
+  thi thử mã 201–210 cùng khung, sinh từ `nguon/cacDe.py` bằng `nguon/build.sh` (đáp án tự tính trong `DapAn_DeLuyen_GiuaKy.md`).
 
 **Học lại từ đầu (từ 16/10/2026):** người dùng đang học theo `LoTrinhHoc.md`. Đầu mỗi phiên đọc file đó để biết đang ở
 bài nào; giảng theo phần "Cách học" trong file; học xong bài nào thì đổi trạng thái và ghi một dòng vào Nhật ký.
@@ -30,6 +34,7 @@ bài nào; giảng theo phần "Cách học" trong file; học xong bài nào th
 Khi thêm file mới: đặt đúng thư mục theo quy ước trong `README.md` và cập nhật cây thư mục ở đó.
 
 **Khi người dùng nhờ tạo đề luyện / đề thi thử:** đọc `DeThi/HUONG_DAN_RA_DE.md` trước, xem vài câu mẫu trong
-`DeThi/NganHang_Test2_RA.md` (đề RA), `DeThi/NganHang_Test1_EER.md` (đề ánh xạ ER) hoặc
-`DeThi/NganHang_GiuaKy_MaDe104.md` (đề giữa kỳ trên giấy, mục 8 của hướng dẫn), rồi ra đề đúng phong cách đó.
-Đề kiểu giữa kỳ: thêm mục mới vào `DeThi/DeLuyen_GiuaKy/nguon/cacDe.py` (mã tiếp theo sau 210) rồi chạy `build.sh`.
+`DeThi/NganHang_Test2_RA.md` (đề RA), `DeThi/NganHang_Test1_EER.md` (đề ánh xạ ER), `DeThi/NganHang_Test3_FD.md`
+(đề phụ thuộc hàm) hoặc `DeThi/NganHang_GiuaKy_MaDe104.md` (đề giữa kỳ trên giấy, mục 8 của hướng dẫn), rồi ra đề đúng
+phong cách đó. Đề kiểu giữa kỳ: thêm mục mới vào `DeThi/DeLuyen_GiuaKy/nguon/cacDe.py` (mã tiếp theo sau 210) rồi chạy
+`build.sh`. Đề luyện viết SQL thì lấy mẫu từ `BaiTap/SQL_DBLab/NganHang_SQL_DBLab.md`.

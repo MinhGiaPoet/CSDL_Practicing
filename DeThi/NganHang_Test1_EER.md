@@ -1,6 +1,9 @@
 # Ngân hàng đề Test 1: "Chương 1 và Mô hình EER" (55 câu)
 
-Chép tóm tắt từ 32 ảnh trong `AnhGoc/Test1_EER_FirstTestCSDL.7z` (không có đủ 55 câu). Đáp án do Claude tự giải.
+Mã bài trên DB-Lab `06224658`, thi 12:15–13:15 ngày 28/09/2026.
+Chép tóm tắt từ 32 ảnh trong `AnhGoc/Test1_EER_FirstTestCSDL.7z`, cộng bản chép chữ 46 ảnh đã gửi DeepSeek
+(file tổng hợp Gemini/DeepSeek, 05/12/2026; ảnh gốc nằm trong thư mục OneDrive `Pictures\csdl` của bạn, chưa có trong repo).
+Đã có **43/55 câu**; còn thiếu câu 1, 25, 29, 30, 32, 37, 38, 39, 43, 46, 52, 53. Đáp án do Claude tự giải.
 Gần như toàn bộ là dạng **"Cho lược đồ ER (hình vẽ), ánh xạ nào sang mô hình quan hệ là đúng?"**.
 Đáp án viết dạng `TABLE(Col PK, Col FK→REF NOT NULL UNIQUE, …, PK(a,b))`.
 
@@ -10,6 +13,8 @@ Gần như toàn bộ là dạng **"Cho lược đồ ER (hình vẽ), ánh xạ
 - Đáp án nhiễu điển hình: FK đặt sai phía; M:N không có bảng trung gian; PK bảng trung gian sai (chỉ 1 cột, hoặc là thuộc tính liên kết);
   đa trị lưu thành `TEXT`, `Phone1/2/3`, hoặc bảng riêng thiếu FK; gộp mọi thứ vào một bảng; ISA bỏ bảng cha hoặc con dùng PK riêng;
   thực thể yếu thiếu PK của bảng chủ; thuộc tính phức hợp giữ nguyên tên cha thay vì tách cột con.
+- Có câu lặp lại, chỉ đổi tên hoặc vị trí đáp án: 12 ≡ 33, 16 ≡ 55, 19 ≡ 28, 7 ≈ 50, 13 ≈ 22,
+  6 ≈ 11 (cùng kiểu "has" không ghi bản số), 10 ≈ 8 (mũi tên chỉ phía "một").
 - Có câu song ngữ ("Given the following ERD, which relational mapping is correct? (Cho lược đồ ERD, ánh xạ đúng sang mô hình quan hệ là:)").
 - Ký hiệu ERD dùng trong đề: chữ nhật đôi = thực thể yếu, thoi đôi = liên kết định danh, elip đôi = đa trị,
   elip có nhánh con = phức hợp, gạch chân nét đứt = khóa bộ phận, nét đôi = tham gia toàn phần, `0..1`, `1`, `N`, `M`,
@@ -21,8 +26,19 @@ Gần như toàn bộ là dạng **"Cho lược đồ ER (hình vẽ), ánh xạ
 |---|---|---|
 | 2 | Employee —Works_On (phức hợp Assignment: StartDate, Role, EndDate)— Project (M:N); Project —located_in— Office (N:1, Project toàn phần) | **D**: PROJECT(…, OfficeID FK→OFFICE NOT NULL); WORKS_ON(EmpID FK, ProjectID FK, StartDate, EndDate, Role, PK(EmpID, ProjectID)) |
 | 3 | Professor `0..1` —chairs— `1` Department (Department nét đôi) | **C**: DEPARTMENT(DeptID PK, DeptName, ChairProfID FK→PROFESSOR NOT NULL UNIQUE) |
+| 4 | Order —contains(Quantity)— Product (không ghi bản số, hiểu là M:N) | **A**: CONTAINS(OID FK, PID FK, Qty, PK(OID, PID)) |
 | 5 | Citizen `0..1` —owns(IssueDate)— `1` Passport (Passport nét đôi) | **B**: PASSPORT(PassportNo PK, IssueDate, CID FK→CITIZEN NOT NULL UNIQUE) |
+| 6 | Person —has— Passport, không ghi bản số | **C**: PASSPORT(PID UNIQUE/FK→PERSON). Suy theo câu 5: 1:1, FK `UNIQUE` đặt ở bên hộ chiếu. Vì hình không ghi bản số nên B (FK ở PERSON) cũng có lý; A không có PK, D bỏ ràng buộc |
+| 7 | ISA: Vehicle(VID, Make) → Car(Seats), Truck(Capacity) | **C**: VEHICLE(VID PK, Make); CAR(VID PK/FK→VEHICLE, Seats); TRUCK(VID PK/FK→VEHICLE, Capacity) |
 | 8 | Department ← manages — Project (nhiều Project, một Department) | **B**: PROJECT(ProjectID PK, DeptID FK REFERENCES DEPARTMENT, …) |
+| 9 | Clinic M —works_at— N Doctor (Doctor nét đôi), works_at có phức hợp Schedule(DayOfWeek, StartTime, EndTime) | **D**: WORKS_AT(DID FK→DOCTOR, ClinicID FK→CLINIC, DayOfWeek, StartTime, EndTime, PK(DID, ClinicID, DayOfWeek, StartTime)). A lưu Schedule TEXT, B có PK(DayOfWeek), C bỏ bảng liên kết. Theo quy tắc chuẩn PK(DID, ClinicID) là đủ; D thêm DayOfWeek, StartTime để một bác sĩ có nhiều ca ở một phòng khám (giống ghi chú câu 21) |
+| 10 | Customer ← places — Order (mũi tên chỉ về Customer) | **C**: ORDER(OrderID PK, CustID FK→CUSTOMER) |
+| 11 | Course —has— Syllabus, không ghi bản số | **C** (suy theo câu 5, 6): SYLLABUS(CID UNIQUE/FK→COURSE). D là cách ánh xạ M:N, chỉ đúng nếu hình vẽ M:N. Ảnh chụp lúc thi đang tích D |
+| 12 | Tam phân prescribes(Dose, Date) giữa Doctor, Patient, Medication | **C**: PRESCRIPTION(DoctorID FK, PatientID FK, MedID FK, Dose, Date, PK(DoctorID, PatientID, MedID, Date)) |
+| 13 | Student 1 —has— N Transcript (yếu, khóa bộ phận Term), Transcript có đa trị phức hợp Note(NoteNo, Text) | **C**: TRANSCRIPT(SID FK→STUDENT, Term, GPA, PK(SID, Term)); TRANSCRIPT_NOTE(SID FK, Term FK, NoteNo, Text, PK(SID, Term, NoteNo)) |
+| 14 | Ràng buộc toàn bộ của X vào liên kết 1–N với Y nghĩa là gì? | **B**: mọi thể hiện của X phải tham gia ít nhất một lần vào liên kết với Y |
+| 15 | "Một khách hàng có nhiều đơn hàng; mỗi đơn thuộc đúng một khách hàng" | **A**: KHÁCH_HÀNG(1) – ĐƠN_HÀNG(N) |
+| 16 | Suppliers —supplies(Price)— Parts | **C**: SUPPLY(SID FK, PID FK, Price, PK(SID, PID)) |
 | 17 | COURSE(CID, Title, đa trị Topic), PREREQ đệ quy M:N có MinGrade | **C**: COURSE(CID PK, Title); COURSE_TOPIC(CID FK, Topic, PK(CID,Topic)); PREREQ(CID FK, PreCID FK, MinGrade, PK(CID,PreCID)) |
 | 18 | Customer `1` —owns— `N` Account (Account nét đôi), Account có phức hợp Period(OpenDate, CloseDate) | **C**: ACCOUNT(AccNo PK, CustID FK→CUSTOMER NOT NULL, OpenDate, CloseDate) |
 | 19, 28 | Vendor N —signs(SignDate)— M Contract; Contract N (nét đôi) —belongs_to— 1 Country | **D** (câu 19) / **C** (câu 28): CONTRACT(…, CountryID FK→COUNTRY NOT NULL); SIGNS(VID FK, ConID FK, SignDate, PK(VID, ConID)) |
