@@ -4,6 +4,7 @@ Mã bài trên DB-Lab `06224658`, thi 12:15–13:15 ngày 28/09/2026.
 Chép tóm tắt từ 32 ảnh trong `AnhGoc/Test1_EER_FirstTestCSDL.7z`, cộng bản chép chữ 46 ảnh đã gửi DeepSeek
 (file tổng hợp Gemini/DeepSeek, 05/12/2026; ảnh gốc nằm trong thư mục OneDrive `Pictures\csdl` của bạn, chưa có trong repo).
 Đã có **43/55 câu**; còn thiếu câu 1, 25, 29, 30, 32, 37, 38, 39, 43, 46, 52, 53. Đáp án do Claude tự giải.
+Đáp án hệ thống của đủ 55 câu (kèm tỉ lệ lớp làm đúng) ở `DapAnChinhThuc/Test1_EER.md`; **chưa đối chiếu từng câu** với bảng dưới.
 Gần như toàn bộ là dạng **"Cho lược đồ ER (hình vẽ), ánh xạ nào sang mô hình quan hệ là đúng?"**.
 Đáp án viết dạng `TABLE(Col PK, Col FK→REF NOT NULL UNIQUE, …, PK(a,b))`.
 

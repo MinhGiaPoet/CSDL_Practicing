@@ -16,18 +16,24 @@ BaiGiang/                         Slide bài giảng, xếp theo chương
 │   ├── 05_MoHinhQuanHe_AnhXaER.pdf
 │   ├── 06_SQL_DaiSoQuanHe_RangBuoc.pdf
 │   ├── 11_SQL_TruyVanCoBan.pdf    SQL truy vấn cơ bản: SELECT, WHERE, NULL, ORDER BY, JOIN, UNION
-│   └── 11_SQL_TruyVanCoBan_BangTraCuu.md  Bảng cú pháp + quy tắc để code SQL, lọc từ file 11
+│   ├── 11_SQL_TruyVanCoBan_BangTraCuu.md  Bảng cú pháp + quy tắc để code SQL, lọc từ file 11
+│   ├── 12_SQL_TruyVanCon_GomNhom.pdf  SQL Part 2 (6/11/2026): truy vấn con, EXISTS/IN/ALL/ANY, GROUP BY, HAVING
+│   └── 13_SQL_CapNhat_GiaoDich_RangBuoc.pdf  SQL Part 3 (21/11/2026): INSERT/UPDATE/DELETE, giao dịch, ACID, mức cô lập, ràng buộc, khóa ngoại
 └── Chuong3_PhuThuocHam/
     ├── 08_PhuThuocHam.pdf         Bài 6: phụ thuộc hàm (9/10/2026)
     ├── 09_ChuanHoa_CacDangChuan.pdf  Chuẩn hóa: 1NF, 2NF, 3NF, BCNF (16/10/2026)
     └── 10_ChuanHoa_PhanRa_BCNF_3NF.pdf  Bản mở rộng của 09 (50 trang, buổi 23/10): thêm phân rã BCNF, tổng hợp 3NF, bài tập slide 48
 BaiTap/
+├── ERD/
+│   └── BaiTap_MoHinhERD.pdf       4 bài ERD: khóa, thực thể yếu, IS-A, bản số 1:1/1:M/M:N (chưa có lời giải)
 ├── RA_NangCao/
 │   ├── 07_BaiTapNangCao_DaiSoQuanHe.pdf
 │   └── LoiGiai_07_DaiSoQuanHe.docx
-└── SQL_DBLab/
-    ├── NganHang_SQL_DBLab.md      39 bài SQL làm trên DB-Lab (chép từ chat Gemini), lời giải đã chạy thử
-    └── ChayThu/                   Script tạo dữ liệu mẫu và chạy lời giải (MySQL/MariaDB)
+├── SQL_DBLab/
+│   ├── NganHang_SQL_DBLab.md      39 bài SQL làm trên DB-Lab (chép từ chat Gemini), lời giải đã chạy thử
+│   └── ChayThu/                   Script tạo dữ liệu mẫu và chạy lời giải (MySQL/MariaDB)
+└── ThucHanh/
+    └── MauBaoCao_ThucHanh.docx    Mẫu báo cáo thực hành LAB_01/02 của bộ môn
 BuoiHoc/                          Ghi hình và ghi chú từng buổi (YYYY-MM-DD_ChuDe)
 ├── 2026-10-09_PhuThuocHam/
 │   ├── GhiHinh_19h13.mp4
@@ -41,6 +47,11 @@ DeThi/
 ├── NganHang_Test2_RA.md           Test 2 "RA - ATTT" (9/10): đủ 74 câu
 ├── NganHang_Test3_FD.md           Test 3 "FD - ATTT" (16/10): 18/96 câu
 ├── NganHang_GiuaKy_MaDe104.md    Đề giữa kỳ mã 104: đáp án, nhận xét bài làm, biến thể mã 103
+├── DapAnChinhThuc/               Đáp án của hệ thống cho đủ câu Test 1–3, trích ẩn danh từ file kết quả thi cả lớp
+│   ├── Test1_EER.md               55 câu (ảnh ERD chỉ có link tới server DB-Lab)
+│   ├── Test2_RA.md                73 nội dung câu (đề 74 câu, một câu lặp)
+│   ├── Test3_FD.md                66 nội dung câu (đề 96 câu, nhiều câu lặp)
+│   └── nguon/trichDapAn.py        Script trích từ file xlsx (file xlsx gốc không đưa lên repo)
 ├── GiuaKy_MaDe104/               Đề giữa kỳ dựng lại từ ảnh, chữ bôi đen được
 │   ├── DeGiuaKy_CSDL_MaDe104.pdf
 │   ├── DeGiuaKy_CSDL_MaDe104.docx
@@ -64,3 +75,5 @@ TaiLieuGoc/                       Tài liệu gốc tự tổng hợp, chưa ch�
 - Mỗi buổi học có thư mục riêng trong `BuoiHoc/`, tên bắt đầu bằng ngày.
 - Bài tập không gắn với buổi học cụ thể để trong `BaiTap/`; lời giải để cạnh đề.
 - Tài liệu gốc tự tổng hợp (chép lại chat, ảnh) để trong `TaiLieuGoc/`; phần đã chọn lọc và kiểm tra thì chuyển sang `BaiTap/` hoặc `DeThi/`.
+- Repo công khai: không đưa lên dữ liệu cá nhân của người khác (họ tên, mã sinh viên, IP, điểm từng người). Tài liệu có dữ liệu
+  như vậy thì chỉ trích phần nội dung học, ẩn danh (ví dụ `DeThi/DapAnChinhThuc/`).

@@ -11,7 +11,8 @@ Bắt đầu: 16/10/2026. Học chậm, hiểu chắc, không còn ôn chống c
 - Trả lời câu tự kiểm tra trước khi gõ **"tiếp"**. Chỗ nào chưa hiểu thì hỏi lại ngay, Claude giảng lại bằng cách khác
   (ví dụ nhỏ hơn, có hình), không nhắc lại y nguyên.
 - Bảng ví dụ giữ nhỏ (3–4 hàng). Bảng to thì đi từng bước.
-- Cuối mỗi giai đoạn có một bài luyện tập theo kiểu đề thật trong `DeThi/`.
+- Cuối mỗi giai đoạn có một bài luyện tập theo kiểu đề thật trong `DeThi/`. Đáp án hệ thống (đủ câu) của Test 1–3 ở
+  `DeThi/DapAnChinhThuc/`, kèm tỉ lệ lớp làm đúng từng câu.
 
 Ký hiệu trạng thái: ⬜ chưa học · 🟨 đang học · ✅ xong.
 
@@ -101,6 +102,34 @@ Có bảng tra cứu sẵn: `BaiGiang/Chuong2_MoHinhDuLieu/11_SQL_TruyVanCoBan_B
 | G4 | Tích Đề-các, inner/theta join, outer join | 11: 29–40 | ⬜ |
 | G5 | Tên trùng, biến bộ; UNION/INTERSECT/EXCEPT; bài tập có lời giải | 11: 41–48 | ⬜ |
 
+## Giai đoạn H. SQL truy vấn con, gom nhóm (file 12)
+
+Luyện thêm: phần A, C, D của `BaiTap/SQL_DBLab/NganHang_SQL_DBLab.md` (bài DB-Lab có lời giải đã chạy thử).
+
+| # | Bài | Slide | |
+|---|---|---|---|
+| H1 | Truy vấn con là gì; truy vấn con trả về giá trị vô hướng | 12: 3–9 | ⬜ |
+| H2 | Điều kiện trên quan hệ: EXISTS, IN, ALL, ANY; NOT IN gặp NULL; điều kiện trên bộ | 12: 10–14 | ⬜ |
+| H3 | Truy vấn con tương quan; viết lại bằng phép kết | 12: 15–21 | ⬜ |
+| H4 | Truy vấn con trong FROM; bài tập 1–3 | 12: 22–27 | ⬜ |
+| H5 | Hàm tổng hợp; GROUP BY một và nhiều cột; NULL khi gom nhóm | 12: 28–36 | ⬜ |
+| H6 | HAVING; thứ tự thực thi logic; hàm tổng hợp lồng nhau; bài tập 4–8 | 12: 37–47 | ⬜ |
+
+## Giai đoạn I. SQL cập nhật, giao dịch, ràng buộc (file 13)
+
+Luyện thêm: phần B (DML) và E (giao dịch) của `BaiTap/SQL_DBLab/NganHang_SQL_DBLab.md`.
+
+| # | Bài | Slide | |
+|---|---|---|---|
+| I1 | Ôn DDL/DML; INSERT (hai dạng, chèn từ truy vấn con), UPDATE, DELETE theo bảng khác | 13: 4–18 | ⬜ |
+| I2 | DELETE, TRUNCATE và DROP; TRUNCATE có hoàn tác được không | 13: 19–23 | ⬜ |
+| I3 | Giao dịch, ví dụ chuyển khoản; bốn tính chất ACID | 13: 24–36 | ⬜ |
+| I4 | Mất cập nhật, đọc bẩn, đọc không lặp lại, hàng ảo; bốn mức cô lập và cách các HQT cài đặt | 13: 37–51 | ⬜ |
+| I5 | COMMIT, ROLLBACK, TRY…CATCH, ghi nhật ký trước (WAL), savepoint | 13: 52–59 | ⬜ |
+| I6 | NOT NULL và hai nghĩa của NULL; CHECK mức thuộc tính và mức bộ; khẳng định (assertion) | 13: 60–76 | ⬜ |
+| I7 | Khóa ngoại: hai kiểu vi phạm, ba chính sách; khóa, siêu khóa, PRIMARY KEY/UNIQUE; xóa ràng buộc | 13: 77–88 | ⬜ |
+| I8 | Toàn vẹn thực thể, tham chiếu, miền; tóm tắt | 13: 89–93 | ⬜ |
+
 ## Nhật ký
 
 - 16/10/2026: lập lộ trình, bắt đầu A1.
@@ -131,3 +160,5 @@ Có bảng tra cứu sẵn: `BaiGiang/Chuong2_MoHinhDuLieu/11_SQL_TruyVanCoBan_B
 - 29/10/2026: bạn thấy phần giảng lý thuyết 1NF–BCNF vẫn khó, xin cách "thực dụng" để làm bài slide 48 file 10 (cô vừa gửi PDF,
   đã lưu vào repo). Chuyển sang dạy theo công thức 4 bước + bảng kiểm tra; làm mẫu bài 1, 3, 11; giao bạn tự làm bài 2 và 6.
 - 30/10/2026: thêm file 11 (SQL truy vấn cơ bản) và bảng tra cứu cú pháp; thêm giai đoạn G.
+- 05/12/2026: thêm file 12 (truy vấn con, gom nhóm), file 13 (cập nhật, giao dịch, ràng buộc), bài tập ERD, mẫu báo cáo
+  thực hành, đáp án hệ thống Test 1–3 (`DeThi/DapAnChinhThuc/`); thêm giai đoạn H, I. Tiến độ không đổi.

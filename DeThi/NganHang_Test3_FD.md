@@ -5,7 +5,9 @@ Chép từ 18 ảnh chụp màn hình trong `AnhGoc/Test3_FD_2026-10-16.7z` (tr�
 bản chép chữ trong file tổng hợp Gemini/DeepSeek (05/12/2026). Mới có **18/96 câu**. Ảnh trong kho nén đặt tên theo số câu
 (`Cau01.webp`…); ba ảnh bị cắt mất số câu đặt là `Cau05-09a/b/c` vì được chụp giữa câu 4 và câu 10.
 
-Đáp án do Claude tự giải. Dòng **Ảnh tích** ghi phương án đang được chọn trong ảnh chụp lúc làm bài, để bạn so lại.
+Đáp án do Claude tự giải, đã đối chiếu với đáp án hệ thống trong `DapAnChinhThuc/Test3_FD.md` (05/12/2026): khớp
+16/17 câu, riêng câu 12 hệ thống chấm B; câu 41 điền đủ F nhờ file đó. File đó có đủ 66 nội dung câu của đề.
+Dòng **Ảnh tích** ghi phương án đang được chọn trong ảnh chụp lúc làm bài, để bạn so lại.
 Ký hiệu: `X+` là bao đóng của X; "suy ra được" nghĩa là thuộc F+.
 
 ## Nhận xét cách ra đề
@@ -21,7 +23,7 @@ Ký hiệu: `X+` là bao đóng của X; "suy ra được" nghĩa là thuộc F+
 | FD nào suy ra được | 5–9 (a), 5–9 (c), 10, 39, 41 | FD đảo chiều (D→A thay A→D); FD có vế trái thiếu thuộc tính cần để kích hoạt (C→E khi cần AD) |
 | FD dư thừa | 20, 54 | Chọn FD đứng đầu một chuỗi (A→B) thay vì FD suy được từ chuỗi (A→C) |
 | Thuộc tính thừa ở vế trái | 47 | Chọn nhầm thuộc tính cần thiết |
-| Phủ tối thiểu | 12 | Hai phương án cùng tương đương F (xem ghi chú câu 12) |
+| Phủ tối thiểu | 12 | Hệ thống chấm dạng gộp vế phải (A→BC), không phải dạng tách từng thuộc tính như slide (xem câu 12) |
 | So sánh hai tập F | 91 | A→BC và cặp A→B, A→C là như nhau (luật hợp, luật tách) |
 
 Cách làm chung cho mọi dạng: tính bao đóng. Kiểm tra X→Y bằng cách xem Y ⊆ X+; khóa là tập có bao đóng bằng R và không bỏ được
@@ -64,11 +66,12 @@ A. A→F · B. A→D · C. D→A · D. C→B
 
 **12.** Cho R(A,B,C,D), F = {A→B, AB→C, C→D}. Phủ tối thiểu (canonical cover) tương đương với F là:
 A. {A→BC, A→D} · B. {A→BC, C→D} · C. {A→B, AB→C, C→D} · D. {A→B, A→C, C→D}
-**Đáp án: D theo slide; B cũng tương đương F.** Trong AB→C, B thừa vì A+ = ABCD đã chứa C, nên thay bằng A→C.
+**Đáp án hệ thống: B.** (Trước đây ghi "D theo slide; B cũng tương đương F".) Trong AB→C, B thừa vì A+ = ABCD đã chứa C, nên thay bằng A→C.
 Không FD nào dư thừa, được {A→B, A→C, C→D}: đúng phương án D, và đúng định nghĩa phủ tối thiểu ở slide 08 trang 39
 (mỗi FD có vế phải một thuộc tính). Phương án B là cùng tập đó nhưng gộp hai FD cùng vế trái thành A→BC, đúng định nghĩa
 "canonical cover" của sách Silberschatz, mà đề lại ghi chữ này trong ngoặc. A sai vì mất C→D (C+ = C); C còn thuộc tính thừa.
-**Câu có hai phương án cùng tương đương F**, giống các câu lỗi của Test 2. Nên hỏi lại cô. Ảnh chưa tích.
+Hệ thống chấm **B**: với chữ "canonical cover", đề theo định nghĩa gộp các FD cùng vế trái. Gặp câu phủ tối thiểu có cả hai
+dạng thì chọn dạng gộp nếu đề ghi "canonical cover". 13/35 lượt làm chọn D. Ảnh chưa tích.
 
 **20.** Cho R(A,B,C,D,E), F = {A→B, B→C, A→C, C→D, D→E}. Phụ thuộc hàm nào dư thừa?
 A. B→C · B. A→C · C. C→D · D. A→B
@@ -83,9 +86,10 @@ A. ABC · B. AD · C. AB · D. AC
 A. C→E · B. D→E · C. B→E · D. A→E
 **Đáp án: D.** A+ = ABCDE. C+ = CD, D+ = D, B+ = BCD: đều thiếu A nên không dùng được AD→E. Ảnh tích D ✓.
 
-**41.** Cho R(A,B,C,D,E), F = {A→BC, *[đoạn giữa bị vệt đèn che]*}. Phụ thuộc hàm không tầm thường nào suy ra được?
+**41.** Cho R(A,B,C,D,E), F = {A→BC, B→D, CD→E}. Phụ thuộc hàm không tầm thường nào suy ra được?
 A. A→E · B. D→E · C. E→A · D. B→E
-**Chưa giải được** vì không đọc được hết F. Ảnh tích A.
+**Đáp án: A.** A+ = ABC, B→D thêm D, CD→E thêm E, nên A→E. D+ = D, B+ = BD, E+ = E nên ba phương án kia sai.
+(Ảnh bị vệt đèn che giữa F; F đầy đủ lấy từ đáp án hệ thống.) Ảnh tích A ✓.
 
 **47.** Cho R(A,B,C,D,E), F = {ABD→C, AB→C, C→E}. Thuộc tính nào thừa ở vế trái của ABD→C?
 A. D · B. Không có thuộc tính thừa · C. B · D. A
@@ -114,7 +118,7 @@ A. F2 ⇒ F1 nhưng F1 ⇏ F2 · B. F1 ⇒ F2 nhưng F2 ⇏ F1 · C. Không tậ
 
 | Câu | 1 | 2 | 3 | 4 | 5–9 (a) | 5–9 (b) | 5–9 (c) | 10 | 12 | 20 | 31 | 39 | 41 | 47 | 54 | 71 | 77 | 91 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| Đáp án | D | D | D | A | A | C | A | B | D (B?) | B | C | D | ? | A | A | D | A | D |
+| Đáp án | D | D | D | A | A | C | A | B | B | B | C | D | A | A | A | D | A | D |
 | Ảnh tích | D | D | – | A | – | C | D ✗ | B | – | B | C | D | A | D ✗ | – | D | A | A ✗ |
 
-Trong 13 câu có tích và giải được, ảnh tích sai 3 câu: 5–9 (c), 47 và 91.
+Cả 18 câu đều khớp đáp án hệ thống. Trong 14 câu có tích, ảnh tích sai 3 câu: 5–9 (c), 47 và 91.

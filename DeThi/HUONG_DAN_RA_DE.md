@@ -10,6 +10,9 @@ trên hệ thống `db.ptit.edu.vn` (danh sách "Thi lý thuyết" trên DB-Lab 
 | Test 3 (16/10/2026, 10:00–11:00) | "FD - ATTT" (`a64d861a`) | 96 | `AnhGoc/Test3_FD_2026-10-16.7z` (18 ảnh) | `NganHang_Test3_FD.md` (18/96 câu) |
 | Giữa kỳ, mã đề 104 (ảnh gửi 30/10/2026) | "Đề thi giữa kỳ — Lớp tài năng ATTT" (giấy) | 6 phần A–F, 90 phút, thang 10 | `AnhGoc/GiuaKy_MaDe104.7z` (7 ảnh) | `NganHang_GiuaKy_MaDe104.md`; bản dựng lại PDF/Word trong `GiuaKy_MaDe104/` |
 
+Đáp án **của hệ thống** cho đủ câu Test 1–3, kèm tỉ lệ lớp làm đúng và phương án sai hay bị chọn, ở `DapAnChinhThuc/`
+(trích ẩn danh từ file kết quả thi). Dùng tỉ lệ đúng để biết dạng câu nào khó, phương án sai nào là bẫy hiệu quả.
+
 Mục 2–5 dưới đây rút từ đề RA, mục 6 từ đề EER. Đề FD (dạng câu, bẫy hay gặp) xem phần "Nhận xét cách ra đề" ở đầu `NganHang_Test3_FD.md`.
 
 Khi được nhờ tạo đề luyện: đọc file này, xem vài câu mẫu trong ngân hàng, rồi ra đề theo đúng các quy tắc dưới đây.

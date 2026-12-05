@@ -2,17 +2,23 @@
 
 Repo ôn tập môn Cơ sở dữ liệu (PTIT) của người dùng. Trao đổi bằng tiếng Việt. Cấu trúc thư mục xem `README.md`.
 
-- `BaiGiang/`: slide bài giảng theo chương (file 01–06, 08–11).
+- `BaiGiang/`: slide bài giảng theo chương (file 01–06, 08–13).
   `BaiGiang/Chuong2_MoHinhDuLieu/11_SQL_TruyVanCoBan.pdf`: SQL truy vấn cơ bản (SELECT một bảng, NULL, ORDER BY, các
   loại JOIN, biến bộ, UNION/INTERSECT/EXCEPT). `11_SQL_TruyVanCoBan_BangTraCuu.md` cạnh đó là bảng cú pháp và quy tắc
   thực dụng rút từ file này; khi người dùng hỏi cú pháp SQL hoặc nhờ ra bài SQL thì dùng file đó.
+  `12_SQL_TruyVanCon_GomNhom.pdf` (SQL Part 2, 47 trang): truy vấn con (vô hướng, EXISTS/IN/ALL/ANY, tương quan, trong FROM),
+  hàm tổng hợp, GROUP BY, NULL khi gom nhóm, HAVING, thứ tự thực thi logic, bài tập 1–8.
+  `13_SQL_CapNhat_GiaoDich_RangBuoc.pdf` (SQL Part 3, 93 trang, không ghi chương): INSERT/UPDATE/DELETE/TRUNCATE, giao dịch,
+  ACID, các hiện tượng tranh chấp và bốn mức cô lập (trang 37–51), NOT NULL/CHECK/assertion, khóa, khóa ngoại và chính sách
+  ON DELETE/UPDATE, ba loại toàn vẹn. Lộ trình: giai đoạn H (file 12) và I (file 13).
   `BaiGiang/Chuong3_PhuThuocHam/08_PhuThuocHam.pdf` là Chương 3, Bài 6 "Phụ thuộc hàm": ôn RA và ràng buộc, định nghĩa FD,
   hệ tiên đề Armstrong, khóa và siêu khóa, bao đóng, thuật toán tìm mọi khóa, phủ tối thiểu, phép chiếu FD.
   Khi người dùng nhờ giảng lại bài này: giảng từng phần ngắn, có ví dụ và câu tự kiểm tra, bám theo slide.
   `BaiGiang/Chuong3_PhuThuocHam/09_ChuanHoa_CacDangChuan.pdf` (học 16/10/2026, slide ghi "Chương 2 — Các dạng chuẩn hóa"
   nhưng là phần tiếp của bài FD): bất thường, phân rã, kết nối không mất mát, bảo toàn phụ thuộc, 1NF/2NF/3NF/BCNF
   (ví dụ INVOICE, Movie). Giảng lại theo cùng cách như file 08.
-- `BaiTap/RA_NangCao/`: bài tập nâng cao đại số quan hệ (file 07) và lời giải Word.
+- `BaiTap/RA_NangCao/`: bài tập nâng cao đại số quan hệ (file 07) và lời giải Word. `BaiTap/ERD/`: 4 bài ERD cơ bản (chưa
+  có lời giải). `BaiTap/ThucHanh/`: mẫu báo cáo thực hành LAB của bộ môn.
 - `BaiTap/SQL_DBLab/NganHang_SQL_DBLab.md`: 39 bài SQL làm trên DB-Lab, chép từ chat Gemini, lời giải đã chạy thử trên
   MariaDB (script trong `ChayThu/`); đầu file có bảng kinh nghiệm nộp bài (một câu lệnh, tên cột đúng chữ hoa/thường, không
   thêm ORDER BY thừa). `TaiLieuGoc/TongHop_Gemini_DeepSeek_2026-12-05.md` là bản chép gốc (Phần 1 chat Gemini, Phần 2 ảnh đề
@@ -27,6 +33,11 @@ Repo ôn tập môn Cơ sở dữ liệu (PTIT) của người dùng. Trao đổ
   RA 9/10, FD 16/10) và một đề giữa kỳ in giấy mã 104; ảnh gốc nén trong `DeThi/AnhGoc/`. `DeThi/GiuaKy_MaDe104/` là đề
   giữa kỳ dựng lại thành PDF/Word (chữ bôi đen được), nguồn và `build.sh` trong `nguon/`. `DeThi/DeLuyen_GiuaKy/` là 10 đề
   thi thử mã 201–210 cùng khung, sinh từ `nguon/cacDe.py` bằng `nguon/build.sh` (đáp án tự tính trong `DapAn_DeLuyen_GiuaKy.md`).
+  `DeThi/DapAnChinhThuc/`: đáp án **của hệ thống** cho đủ câu Test 1–3 (kèm tỉ lệ lớp làm đúng, phương án sai hay bị chọn),
+  trích từ file kết quả thi cả lớp. Đáp án trong các ngân hàng là Claude tự giải; khi hai bên khác nhau thì giải lại để
+  kiểm, nhớ rằng đáp án hệ thống mới là đáp án được chấm.
+- Repo công khai: không đưa lên họ tên, mã SV, IP, điểm từng người của bạn cùng lớp. File có dữ liệu như vậy (ví dụ
+  `exam_result_*.xlsx`) thì chỉ trích nội dung học, ẩn danh, bằng script như `DeThi/DapAnChinhThuc/nguon/trichDapAn.py`.
 
 **Học lại từ đầu (từ 16/10/2026):** người dùng đang học theo `LoTrinhHoc.md`. Đầu mỗi phiên đọc file đó để biết đang ở
 bài nào; giảng theo phần "Cách học" trong file; học xong bài nào thì đổi trạng thái và ghi một dòng vào Nhật ký.

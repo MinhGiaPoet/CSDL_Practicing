@@ -809,7 +809,9 @@ ORDER BY genrename;
 
 ## E. Lý thuyết giao dịch: đọc bẩn và đọc không lặp lại (chat 8)
 
-Gemini giảng theo một slide `CSDL_Course___Vietnamese-47.pdf` (trang 40), file này repo chưa có.
+Gemini giảng theo slide `CSDL_Course___Vietnamese-47.pdf`, nay là
+`BaiGiang/Chuong2_MoHinhDuLieu/13_SQL_CapNhat_GiaoDich_RangBuoc.pdf`: đọc bẩn ở trang 39, đọc không lặp lại trang 40,
+bảng bốn mức cô lập trang 44, mức mặc định của từng HQT trang 45, từng mức một trang 47–50.
 
 - **Đọc bẩn (dirty read):** T2 đọc giá trị T1 vừa ghi nhưng **chưa COMMIT**, sau đó T1 ROLLBACK. Giá trị T2 đã dùng chưa
   bao giờ hợp lệ. Ví dụ: T1 đổi số dư 100 thành 900; T2 đọc 900 và cho rút 500; T1 ROLLBACK về 100.
@@ -824,7 +826,10 @@ Gemini giảng theo một slide `CSDL_Course___Vietnamese-47.pdf` (trang 40), fi
 | REPEATABLE READ (mặc định của MySQL InnoDB) | không | không | có thể (theo chuẩn SQL) |
 | SERIALIZABLE | không | không | không |
 
-Cột "bóng ma" và mặc định của MySQL là Claude bổ sung theo chuẩn SQL; chat không giảng phần này.
+Chat không giảng cột "bóng ma" và mức mặc định, nhưng file 13 có cả hai: slide gọi là **hàng ảo** (phantom read), bảng ở
+trang 44, mặc định ở trang 45. Slide còn lưu ý: bảng chỉ là mức đảm bảo tối thiểu của chuẩn, HQT được phép chặt hơn
+(PostgreSQL không bao giờ cho đọc bẩn; Repeatable Read của PostgreSQL ngăn luôn hàng ảo, trang 44, 49); ngoài ba hiện
+tượng còn **mất cập nhật** (lost update), chuẩn SQL-92 không liệt kê và Read Committed không ngăn được (trang 37–38).
 
 Chat 5 (11 bài 3NF/BCNF ở slide 48) đã chép và giải trong `BuoiHoc/2026-10-23_PhanRa_BCNF_3NF/GhiChep.md`.
 

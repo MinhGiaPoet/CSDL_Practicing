@@ -1,7 +1,8 @@
 # Ngân hàng đề Test 2: "RA - ATTT" (9/10/2026, 74 câu)
 
 Chép lại từ ảnh trong `AnhGoc/Test2_RA_2026-10-09.rar`. Đáp án do Claude tự giải (đề thật không hiện đáp án),
-câu nào có vấn đề thì ghi chú. Ký hiệu: `π_{…}`, `σ_{…}`, `⋈` (kết tự nhiên), `⋈_{θ}` (kết theta), `ρ`, `<>` = khác.
+câu nào có vấn đề thì ghi chú. Đáp án hệ thống (73 nội dung câu, kèm tỉ lệ lớp làm đúng) ở `DapAnChinhThuc/Test2_RA.md`;
+**chưa đối chiếu từng câu** với ngân hàng này. Ký hiệu: `π_{…}`, `σ_{…}`, `⋈` (kết tự nhiên), `⋈_{θ}` (kết theta), `ρ`, `<>` = khác.
 
 **Lược đồ U (dùng chung, viết tắt S = STUDENT, C = COURSE, E = ENROLL):**
 STUDENT(SID, Name, Major, GPA) · COURSE(CID, Title, Dept, Credits) · ENROLL(SID, CID, Semester, Grade) ·
