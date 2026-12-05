@@ -68,26 +68,26 @@ Ký hiệu trạng thái: ⬜ chưa học · 🟨 đang học · ✅ xong.
 
 | # | Bài | Slide | |
 |---|---|---|---|
-| E1 | Vì sao cần FD; định nghĩa; FD tầm thường | 08: 11–17 | ⬜ |
-| E2 | Hệ tiên đề Armstrong và quy tắc suy diễn | 08: 18–22 | ⬜ |
-| E3 | Khóa, siêu khóa, thuộc tính khóa | 08: 23–26 | ⬜ |
-| E4 | Bao đóng của tập thuộc tính | 08: 27–31 | ⬜ |
-| E5 | Thuật toán tìm mọi khóa (nhóm L/M/R/N) | 08: 32–37 | ⬜ |
-| E6 | Phủ tối thiểu, phép chiếu FD + bài tập slide 44 | 08: 38–45 | ⬜ |
+| E1 | Vì sao cần FD; định nghĩa; FD tầm thường | 08: 11–17 | ✅ |
+| E2 | Hệ tiên đề Armstrong và quy tắc suy diễn | 08: 18–22 | ✅ |
+| E3 | Khóa, siêu khóa, thuộc tính khóa | 08: 23–26 | ✅ |
+| E4 | Bao đóng của tập thuộc tính | 08: 27–31 | ✅ |
+| E5 | Thuật toán tìm mọi khóa (nhóm L/M/R/N) | 08: 32–37 | ✅ |
+| E6 | Phủ tối thiểu, phép chiếu FD + bài tập slide 44 | 08: 38–45 | 🟨 |
 
 ## Giai đoạn F. Chuẩn hóa (file 09)
 
 | # | Bài | Slide | |
 |---|---|---|---|
-| F1 | Bất thường; phân rã; kết nối không mất mát; bảo toàn phụ thuộc | 09: 4–12 | ⬜ |
-| F2 | 1NF và 2NF (ví dụ hóa đơn INVOICE) | 09: 13–24 | ⬜ |
-| F3 | 3NF và BCNF; khi nào 3NF khác BCNF | 09: 25–34 | ⬜ |
-| F4 | Thuật toán phân rã BCNF; ví dụ R(A,B,C,D,E); vì sao có lúc nên dừng ở 3NF | bản 55 trang: 36–37 · `GhiChep` mục 1–2 | ⬜ |
-| F5 | Thuật toán tổng hợp 3NF; ví dụ 3NF (1) và (2) | bản 55 trang: 39, 40, 44 · `GhiChep` mục 3–6 | ⬜ |
-| F6 | Bài tập 11 lược đồ (tìm khóa, xét BCNF/3NF, phân rã) | bản 55 trang: 48–53 · `GhiChep` mục 7–9 | ⬜ |
+| F1 | Bất thường; phân rã; kết nối không mất mát; bảo toàn phụ thuộc | 09: 4–12 | ✅ |
+| F2 | 1NF và 2NF (ví dụ hóa đơn INVOICE) | 09: 13–24 | 🟨 |
+| F3 | 3NF và BCNF; khi nào 3NF khác BCNF | 09: 25–34 | 🟨 |
+| F4 | Thuật toán phân rã BCNF; ví dụ R(A,B,C,D,E); vì sao có lúc nên dừng ở 3NF | 10: 35–38 · `GhiChep` mục 1–2 | 🟨 |
+| F5 | Thuật toán tổng hợp 3NF; ví dụ 3NF (1) và (2) | 10: 39–47 · `GhiChep` mục 3–6 | 🟨 |
+| F6 | Bài tập 11 lược đồ (tìm khóa, xét BCNF/3NF, phân rã) | 10: 48 · `GhiChep` mục 7–9 | 🟨 |
 
-F4–F6 học buổi 23/10/2026. Bản slide 55 trang chưa có PDF trong repo, mới có ảnh chụp và ghi chép ở
-`BuoiHoc/2026-10-23_PhanRa_BCNF_3NF/GhiChep.md`. Khi có PDF thì lưu vào `BaiGiang/Chuong3_PhuThuocHam/` và sửa lại cột Slide.
+F4–F6 học buổi 23/10/2026. PDF cô gửi 29/10 là `10_ChuanHoa_PhanRa_BCNF_3NF.pdf` (50 trang, không có các slide lời giải
+bài 1, 3, 11 mà buổi học chiếu); lời giải đủ 11 bài ở `BuoiHoc/2026-10-23_PhanRa_BCNF_3NF/GhiChep.md`.
 
 ## Nhật ký
 
@@ -95,3 +95,26 @@ F4–F6 học buổi 23/10/2026. Bản slide 55 trang chưa có PDF trong repo, 
 - 16/10/2026: xong A1 (bạn bỏ qua câu tự kiểm tra). Tiếp theo: A2.
 - 16/10/2026: xong A2 (giảng chi tiết ngay trong chat, không lưu bài giảng ra file). Tiếp theo: A3.
 - 29/10/2026: thêm F4–F6 (phân rã BCNF, tổng hợp 3NF, bài tập slide 48) từ ảnh buổi 23/10. Tiến độ vẫn ở A3.
+- 29/10/2026: bạn xin giảng lại file 08 từ đầu, mỗi lượt vài slide, giảng dễ hiểu, giải nghĩa từng ký hiệu. Đã giảng slide 1–3
+  (mục tiêu bài, ràng buộc = "tập vi phạm phải rỗng"). Lượt sau: slide 4–10 (bài ôn RA) hoặc nhảy tới slide 11 (E1), tùy bạn chọn.
+- 29/10/2026: bạn trả lời đúng 3 câu của slide 1–3; bỏ qua slide 4–10 (để dành tới giai đoạn D). Bắt đầu E1: giảng slide 11–13
+  (dị thường, định nghĩa FD, hình minh họa). Lượt sau: slide 14–17.
+- 29/10/2026: bạn hỏi lại định nghĩa FD (nhầm "duy nhất một giá trị Y" với "duy nhất một dòng"), đã giảng lại bằng cách gom nhóm
+  và phân biệt FD với khóa. Giảng tiếp slide 14–17. Trả lời xong câu tự kiểm tra thì E1 xong, tiếp theo E2 (slide 18–22).
+- 29/10/2026: xong E1 (trả lời đúng cả 3 câu; lưu ý khi kiểm tra FD "trên dữ liệu" phải gom nhóm theo vế trái, đừng chỉ suy
+  theo thực tế). Tiếp theo: E2, hệ tiên đề Armstrong (slide 18–22).
+- 29/10/2026: E2: đã giảng slide 18–19 (3 tiên đề, hợp/tách) và slide 19–22 (bắc cầu giả, tích lũy, tổ hợp, ba ví dụ).
+  Bạn có đưa ảnh đề test 8 (FD) lên `DeThi/test8/` nhưng chọn vẫn học đủ theo lộ trình, không rút gọn. Trả lời xong câu tự
+  kiểm tra thì E2 xong, tiếp theo E3.
+- 29/10/2026: xong E2 (4/4 câu đúng ý; cần tập gọi tên quy tắc cho từng bước, nhất là phản xạ). Tiếp theo: E3 (slide 23–26).
+- 29/10/2026: xong E3 (sai câu {title, starName}: tưởng là khóa vì bảng mẫu không có cặp trùng; câu thuộc tính khóa bạn nhờ
+  Claude trả lời luôn). Đã bổ sung khái niệm thuộc tính khóa/không khóa. Bắt đầu E4: giảng slide 28–31.
+- 29/10/2026: E4 bạn bỏ câu tự kiểm tra (đã quen tính bao đóng). E5 giảng gọn L/M/R/N và Claude giải mẫu 2 bài slide 36–37,
+  bạn chưa tự làm bài tìm khóa nào (nên luyện ở bài 1 slide 44). Bắt đầu E6: phủ tối thiểu (slide 39, 42 + thuật toán 3 bước
+  bổ sung). Còn lại: phép chiếu FD (slide 40–41), bài tập slide 44.
+- 29/10/2026: E6 mới giảng phủ tối thiểu (giảng lại bằng hình "đường tắt", thêm tầm thường/không tầm thường, đối chiếu 5 câu
+  test 8); bạn xin sang file 09 nên phép chiếu FD (slide 40–41) và bài tập slide 44 để lại, E6 vẫn 🟨. Bắt đầu F1: slide 1–8.
+- 29/10/2026: xong F1 (giảng slide 9–12; bạn bỏ câu tự kiểm tra). Bạn xin giảng gộp 1NF/2NF/3NF/BCNF trong một lượt
+  (slide 13–34, ví dụ INVOICE và R(A,B,C,D,E)). Trả lời câu tự kiểm tra thì F2, F3 xong; tiếp theo F4 (dùng GhiChep 23/10).
+- 29/10/2026: bạn thấy phần giảng lý thuyết 1NF–BCNF vẫn khó, xin cách "thực dụng" để làm bài slide 48 file 10 (cô vừa gửi PDF,
+  đã lưu vào repo). Chuyển sang dạy theo công thức 4 bước + bảng kiểm tra; làm mẫu bài 1, 3, 11; giao bạn tự làm bài 2 và 6.
