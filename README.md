@@ -30,12 +30,14 @@ BuoiHoc/                          Ghi hình và ghi chú từng buổi (YYYY-MM-
     ├── Anh/                       18 ảnh: slide 36–53 (bản 55 trang) và bảng phấn chữa bài
     └── GhiChep.md                 Phân rã BCNF, tổng hợp 3NF, lời giải 11 bài slide 48
 DeThi/
-├── HUONG_DAN_RA_DE.md            Phong cách ra đề, rút từ 2 đề thật
-├── NganHang_Test1_EER.md
-├── NganHang_Test2_RA.md
+├── HUONG_DAN_RA_DE.md            Phong cách ra đề, rút từ các đề thật
+├── NganHang_Test1_EER.md          Test 1 "Chương 1 và Mô hình EER" (28/9): 43/55 câu
+├── NganHang_Test2_RA.md           Test 2 "RA - ATTT" (9/10): đủ 74 câu
+├── NganHang_Test3_FD.md           Test 3 "FD - ATTT" (16/10): 18/96 câu
 └── AnhGoc/                       Ảnh chụp đề thật (nén)
     ├── Test1_EER_FirstTestCSDL.7z
-    └── Test2_RA_2026-10-09.rar
+    ├── Test2_RA_2026-10-09.rar
+    └── Test3_FD_2026-10-16.7z
 ```
 
 ## Quy ước

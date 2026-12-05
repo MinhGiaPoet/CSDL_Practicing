@@ -1,12 +1,15 @@
-# Hướng dẫn ra đề luyện CSDL (rút ra từ 2 đề thật)
+# Hướng dẫn ra đề luyện CSDL (rút ra từ các đề thật)
 
 Tài liệu này mô tả cách giảng viên ra đề trắc nghiệm môn Cơ sở dữ liệu (PTIT, hệ thống `db.ptit.edu.vn`),
-rút ra từ hai bài kiểm tra thật:
+rút ra từ các bài kiểm tra thật (danh sách "Thi lý thuyết" trên DB-Lab có đúng 3 bài):
 
-| Bài | Tên trên hệ thống | Số câu | Nguồn ảnh | Ngân hàng chép lại |
+| Bài | Tên trên hệ thống (mã) | Số câu | Nguồn ảnh | Ngân hàng chép lại |
 |---|---|---|---|---|
-| Test 1 | "Chương 1 và Mô hình EER" | 55 | `AnhGoc/Test1_EER_FirstTestCSDL.7z` (32 ảnh) | `NganHang_Test1_EER.md` |
-| Test 2 (9/10/2026) | "RA - ATTT" | 74, khoảng 70 phút | `AnhGoc/Test2_RA_2026-10-09.rar` (75 ảnh) | `NganHang_Test2_RA.md` |
+| Test 1 (28/9/2026, 12:15–13:15) | "Chương 1 và Mô hình EER" (`06224658`) | 55 | `AnhGoc/Test1_EER_FirstTestCSDL.7z` (32 ảnh) + bản chép 46 ảnh gửi DeepSeek | `NganHang_Test1_EER.md` (43/55 câu) |
+| Test 2 (9/10/2026, 09:10–10:20) | "RA - ATTT" (`98ece236`) | 74, khoảng 70 phút | `AnhGoc/Test2_RA_2026-10-09.rar` (75 ảnh) | `NganHang_Test2_RA.md` (đủ 74 câu) |
+| Test 3 (16/10/2026, 10:00–11:00) | "FD - ATTT" (`a64d861a`) | 96 | `AnhGoc/Test3_FD_2026-10-16.7z` (18 ảnh) | `NganHang_Test3_FD.md` (18/96 câu) |
+
+Mục 2–5 dưới đây rút từ đề RA, mục 6 từ đề EER. Đề FD (dạng câu, bẫy hay gặp) xem phần "Nhận xét cách ra đề" ở đầu `NganHang_Test3_FD.md`.
 
 Khi được nhờ tạo đề luyện: đọc file này, xem vài câu mẫu trong ngân hàng, rồi ra đề theo đúng các quy tắc dưới đây.
 
