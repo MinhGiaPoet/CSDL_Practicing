@@ -19,9 +19,12 @@ BaiGiang/                         Slide bài giảng, xếp theo chương
     ├── 08_PhuThuocHam.pdf         Bài 6: phụ thuộc hàm (9/10/2026)
     └── 09_ChuanHoa_CacDangChuan.pdf  Chuẩn hóa: 1NF, 2NF, 3NF, BCNF (16/10/2026)
 BaiTap/
-└── RA_NangCao/
-    ├── 07_BaiTapNangCao_DaiSoQuanHe.pdf
-    └── LoiGiai_07_DaiSoQuanHe.docx
+├── RA_NangCao/
+│   ├── 07_BaiTapNangCao_DaiSoQuanHe.pdf
+│   └── LoiGiai_07_DaiSoQuanHe.docx
+└── SQL_DBLab/
+    ├── NganHang_SQL_DBLab.md      39 bài SQL làm trên DB-Lab (chép từ chat Gemini), lời giải đã chạy thử
+    └── ChayThu/                   Script tạo dữ liệu mẫu và chạy lời giải (MySQL/MariaDB)
 BuoiHoc/                          Ghi hình và ghi chú từng buổi (YYYY-MM-DD_ChuDe)
 ├── 2026-10-09_PhuThuocHam/
 │   ├── GhiHinh_19h13.mp4
@@ -38,6 +41,8 @@ DeThi/
     ├── Test1_EER_FirstTestCSDL.7z
     ├── Test2_RA_2026-10-09.rar
     └── Test3_FD_2026-10-16.7z
+TaiLieuGoc/                       Tài liệu gốc tự tổng hợp, chưa chọn lọc
+└── TongHop_Gemini_DeepSeek_2026-12-05.md  Chép 12 chat Gemini (Phần 1) và 64 ảnh đề gửi DeepSeek (Phần 2)
 ```
 
 ## Quy ước
@@ -45,3 +50,4 @@ DeThi/
 - Slide đánh số `NN_` theo thứ tự cô phát, tên file mô tả nội dung (không dấu, không khoảng trắng).
 - Mỗi buổi học có thư mục riêng trong `BuoiHoc/`, tên bắt đầu bằng ngày.
 - Bài tập không gắn với buổi học cụ thể để trong `BaiTap/`; lời giải để cạnh đề.
+- Tài liệu gốc tự tổng hợp (chép lại chat, ảnh) để trong `TaiLieuGoc/`; phần đã chọn lọc và kiểm tra thì chuyển sang `BaiTap/` hoặc `DeThi/`.

@@ -10,6 +10,10 @@ Repo ôn tập môn Cơ sở dữ liệu (PTIT) của người dùng. Trao đổ
   nhưng là phần tiếp của bài FD): bất thường, phân rã, kết nối không mất mát, bảo toàn phụ thuộc, 1NF/2NF/3NF/BCNF
   (ví dụ INVOICE, Movie). Giảng lại theo cùng cách như file 08.
 - `BaiTap/RA_NangCao/`: bài tập nâng cao đại số quan hệ (file 07) và lời giải Word.
+- `BaiTap/SQL_DBLab/NganHang_SQL_DBLab.md`: 39 bài SQL làm trên DB-Lab, chép từ chat Gemini, lời giải đã chạy thử trên
+  MariaDB (script trong `ChayThu/`); đầu file có bảng kinh nghiệm nộp bài (một câu lệnh, tên cột đúng chữ hoa/thường, không
+  thêm ORDER BY thừa). `TaiLieuGoc/TongHop_Gemini_DeepSeek_2026-12-05.md` là bản chép gốc (Phần 1 chat Gemini, Phần 2 ảnh đề
+  gửi DeepSeek); nội dung đã được chuyển vào `BaiTap/SQL_DBLab/` và các ngân hàng trong `DeThi/`.
 - `BuoiHoc/<ngày>_<chủ đề>/`: ghi hình buổi học và `GiaoBai.md` (bài được giao, nơi nộp, deadline).
   `BuoiHoc/2026-10-23_PhanRa_BCNF_3NF/`: buổi cô chiếu bản slide chuẩn hóa mới (55 trang, repo chưa có PDF, chỉ có ảnh
   slide 36–53 trong `Anh/`). `GhiChep.md` ở đó chép lại thuật toán phân rã BCNF, tổng hợp 3NF và giải đủ 11 bài slide 48;
@@ -24,4 +28,4 @@ Khi thêm file mới: đặt đúng thư mục theo quy ước trong `README.md`
 
 **Khi người dùng nhờ tạo đề luyện / đề thi thử:** đọc `DeThi/HUONG_DAN_RA_DE.md` trước, xem vài câu mẫu trong
 `DeThi/NganHang_Test2_RA.md` (đề RA), `DeThi/NganHang_Test1_EER.md` (đề ánh xạ ER) hoặc `DeThi/NganHang_Test3_FD.md`
-(đề phụ thuộc hàm), rồi ra đề đúng phong cách đó.
+(đề phụ thuộc hàm), rồi ra đề đúng phong cách đó. Đề luyện viết SQL thì lấy mẫu từ `BaiTap/SQL_DBLab/NganHang_SQL_DBLab.md`.
