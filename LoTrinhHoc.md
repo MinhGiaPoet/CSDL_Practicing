@@ -89,6 +89,18 @@ Ký hiệu trạng thái: ⬜ chưa học · 🟨 đang học · ✅ xong.
 F4–F6 học buổi 23/10/2026. PDF cô gửi 29/10 là `10_ChuanHoa_PhanRa_BCNF_3NF.pdf` (50 trang, không có các slide lời giải
 bài 1, 3, 11 mà buổi học chiếu); lời giải đủ 11 bài ở `BuoiHoc/2026-10-23_PhanRa_BCNF_3NF/GhiChep.md`.
 
+## Giai đoạn G. SQL truy vấn cơ bản (file 11)
+
+Có bảng tra cứu sẵn: `BaiGiang/Chuong2_MoHinhDuLieu/11_SQL_TruyVanCoBan_BangTraCuu.md`.
+
+| # | Bài | Slide | |
+|---|---|---|---|
+| G1 | Thứ tự xử lý mệnh đề; SELECT, bí danh, DISTINCT; WHERE và các toán tử | 11: 8–18 | ⬜ |
+| G2 | Chuỗi, LIKE, ngày giờ | 11: 19–22 | ⬜ |
+| G3 | NULL và logic ba giá trị; ORDER BY | 11: 23–28 | ⬜ |
+| G4 | Tích Đề-các, inner/theta join, outer join | 11: 29–40 | ⬜ |
+| G5 | Tên trùng, biến bộ; UNION/INTERSECT/EXCEPT; bài tập có lời giải | 11: 41–48 | ⬜ |
+
 ## Nhật ký
 
 - 16/10/2026: lập lộ trình, bắt đầu A1.
@@ -118,3 +130,4 @@ bài 1, 3, 11 mà buổi học chiếu); lời giải đủ 11 bài ở `BuoiHoc
   (slide 13–34, ví dụ INVOICE và R(A,B,C,D,E)). Trả lời câu tự kiểm tra thì F2, F3 xong; tiếp theo F4 (dùng GhiChep 23/10).
 - 29/10/2026: bạn thấy phần giảng lý thuyết 1NF–BCNF vẫn khó, xin cách "thực dụng" để làm bài slide 48 file 10 (cô vừa gửi PDF,
   đã lưu vào repo). Chuyển sang dạy theo công thức 4 bước + bảng kiểm tra; làm mẫu bài 1, 3, 11; giao bạn tự làm bài 2 và 6.
+- 30/10/2026: thêm file 11 (SQL truy vấn cơ bản) và bảng tra cứu cú pháp; thêm giai đoạn G.
