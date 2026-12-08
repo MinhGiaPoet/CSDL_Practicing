@@ -11,6 +11,17 @@ này khi cần ra đề luyện: chọn bài theo phần đang ôn, trộn độ
 | TH | `DeBai_ThucHanhSQL_CST0684.md`: đề cuộc thi "Thực hành SQL - ATTT TN" (CST-0684, 30/10/2026) | 27 có đề / 30 | Chỉ có đề; 13 câu trùng bài đã có lời giải trong ngân hàng (cột "Trùng") |
 | L | `DeLuyen_VanDeThi.md`: 12 đề tự soạn theo văn đề thi | 12 | Đề không kèm lời giải; lời giải đã chạy khớp cả 12 ở `ChayThu/05_DeLuyen_VanDeThi.sql` |
 
+**Theo cuộc thi trên DB-Lab**
+
+| Cuộc thi | Bài trong repo | Ghi chú |
+|---|---|---|
+| ⭐ ATTT - Final test (CST-0778, 4–6/12/2026, 22 câu) | A1–A9, B1–B5, D1, D2, D3, D4, D6, D7, D9, D10 | Bài cuối cô cho luyện, **sát đề cuối kỳ nhất**, ưu tiên ôn. 13 SELECT + 9 UPDATE/DELETE; ★ 1, ★★ 13, ★★★ 8 |
+| ATTT - Update commands (CST-0761, 27/11/2026, 35 câu) | C1–C10 | Mới có trang 1 (câu 1–10) |
+| Group 03 - Select (CST-0717, 6–8/11/2026, 45 câu) | chưa có đề | A10–A12 có thể thuộc bài này, chưa rõ |
+| Thực hành SQL - ATTT TN (CST-0684, 30/10/2026, 30 câu) | TH1–TH30 | A1–A9, D1 cũng xuất hiện ở câu 1–10 của bài này (DB-Lab dùng lại bài) |
+
+Bài thuộc Final test được đánh dấu ⭐ ở cột "Bài" trong bảng A–F bên dưới.
+
 **Độ khó**
 
 - ★ Dễ: một bảng hoặc một phép nối, WHERE/ORDER BY, không bẫy.
@@ -118,25 +129,25 @@ Mỗi câu là "bản sao đổi ngữ cảnh" của một dạng trong đề th
 
 | Bài | Nội dung (rút gọn) | Phần | Kỹ thuật chính | Độ khó |
 |---|---|---|---|---|
-| A1 | Not boring movie | G1 | lọc, ORDER BY | ★ |
-| A2 | Movie rating | G5, H6 | hai top 1 xét hòa + UNION ALL | ★★★ |
-| A3 | Doanh số mỗi mùa một cột | H5 | `SUM(CASE)` | ★★ |
-| A4 | Trưng bày cùng 'Sunflowers' | G5 | tự nối | ★★ |
-| A5 | Doanh thu hai loại thuê bao | G5 | UNION ALL + SUM | ★★ |
-| A6 | Tỷ lệ nữ/nam | H5 | `SUM(CASE)` / COUNT | ★★ |
-| A7 | Top nhà cung cấp điện gió | G4, H5 | nối 4 bảng, LIMIT | ★★ |
-| A8 | Chi ≥ 1000 và có đơn 2024 ≥ 500 | H6 | HAVING có điều kiện | ★★ |
-| A9 | Chi 2024 ≥ 1000, không đơn hủy | H6 | HAVING có điều kiện | ★★ |
+| A1 ⭐ | Not boring movie | G1 | lọc, ORDER BY | ★ |
+| A2 ⭐ | Movie rating | G5, H6 | hai top 1 xét hòa + UNION ALL | ★★★ |
+| A3 ⭐ | Doanh số mỗi mùa một cột | H5 | `SUM(CASE)` | ★★ |
+| A4 ⭐ | Trưng bày cùng 'Sunflowers' | G5 | tự nối | ★★ |
+| A5 ⭐ | Doanh thu hai loại thuê bao | G5 | UNION ALL + SUM | ★★ |
+| A6 ⭐ | Tỷ lệ nữ/nam | H5 | `SUM(CASE)` / COUNT | ★★ |
+| A7 ⭐ | Top nhà cung cấp điện gió | G4, H5 | nối 4 bảng, LIMIT | ★★ |
+| A8 ⭐ | Chi ≥ 1000 và có đơn 2024 ≥ 500 | H6 | HAVING có điều kiện | ★★ |
+| A9 ⭐ | Chi 2024 ≥ 1000, không đơn hủy | H6 | HAVING có điều kiện | ★★ |
 | A10 | Product Sales Analysis I | G4 | JOIN | ★ |
 | A11 | Quản lý có ≥ 5 nhân viên | H5, H6 | GROUP BY managerId HAVING, rồi nối/IN | ★★ |
 | A12 | Giống indica ở Massachusetts, Q4/2022 | G4, H5 | nối, lọc ngày, GROUP BY | ★★ |
 | A13 | Average Selling Price | G4, H5 | nối khoảng ngày, LEFT JOIN, ROUND | ★★★ |
 | A14 | Replace Employee ID | G4 | LEFT JOIN | ★ |
-| B1 | Tăng 10% lương theo doanh số | I1, H6 | UPDATE ... WHERE IN (GROUP BY HAVING) | ★★ |
-| B2 | Payment = 'PAID' khi tổng ≥ 500 | I1, H6 | UPDATE theo tổng của bảng khác | ★★ |
-| B3 | Xóa khách lưu trữ ít mua | I1, H2 | DELETE, bẫy khách chưa có đơn (tổng = 0) | ★★★ |
-| B4 | Xóa log WELCOME_BONUS trùng | I1, G5 | xóa bản trùng, giữ một bản | ★★★ |
-| B5 | Tier = 'TOP_CITY' theo thành phố | I1, H3 | UPDATE theo max của nhóm, xét hòa | ★★★ |
+| B1 ⭐ | Tăng 10% lương theo doanh số | I1, H6 | UPDATE ... WHERE IN (GROUP BY HAVING) | ★★ |
+| B2 ⭐ | Payment = 'PAID' khi tổng ≥ 500 | I1, H6 | UPDATE theo tổng của bảng khác | ★★ |
+| B3 ⭐ | Xóa khách lưu trữ ít mua | I1, H2 | DELETE, bẫy khách chưa có đơn (tổng = 0) | ★★★ |
+| B4 ⭐ | Xóa log WELCOME_BONUS trùng | I1, G5 | xóa bản trùng, giữ một bản | ★★★ |
+| B5 ⭐ | Tier = 'TOP_CITY' theo thành phố | I1, H3 | UPDATE theo max của nhóm, xét hòa | ★★★ |
 | C1 | Tăng vé loại sự kiện phổ biến nhất (đề lỗi) | I1, H1 | UPDATE theo kết quả gom nhóm | ★★★ |
 | C2 | Xóa lô hàng Rio de Janeiro → Brazil | I1 | DELETE theo bảng khác | ★★ |
 | C3 | Thêm 'CBD Tincture' (thiếu dữ kiện) | I1 | INSERT ... SELECT | ★★ |
@@ -147,16 +158,16 @@ Mỗi câu là "bản sao đổi ngữ cảnh" của một dạng trong đề th
 | C8 | diversity_metrics (đề không cho giá trị) | I1 | UPDATE đơn | ★ |
 | C9 | Xóa tàu không có sự cố, trừ 'Island Breeze' | I1, H2 | DELETE ... NOT IN/NOT EXISTS | ★★ |
 | C10 | Nhà cung cấp có sản phẩm từ nước nguy cơ cao | I1 | UPDATE theo bảng khác, đề mơ hồ | ★★ |
-| D1 | Đề 1 câu 7: vật tư bán 02–04/2024 | G4, H4 | LEFT JOIN truy vấn con FROM | ★★ |
-| D2 | Đề 1 câu 8: thêm "O" vào mã khách | I1, I7, H2 | UPDATE khóa chính, `NOT IN` + NULL, lỗi khóa ngoại 1451 | ★★★ |
-| D3 | Đề 2 câu 7: có HĐ tháng 6, không có tháng 8 | H2 | `NOT IN` | ★★ |
-| D4 | Đề 2 câu 8: SLTON = 0 cho vật tư không bán từ 2022 | I1, H2 | UPDATE ... NOT IN | ★★ |
+| D1 ⭐ | Đề 1 câu 7: vật tư bán 02–04/2024 | G4, H4 | LEFT JOIN truy vấn con FROM | ★★ |
+| D2 ⭐ | Đề 1 câu 8: thêm "O" vào mã khách | I1, I7, H2 | UPDATE khóa chính, `NOT IN` + NULL, lỗi khóa ngoại 1451 | ★★★ |
+| D3 ⭐ | Đề 2 câu 7: có HĐ tháng 6, không có tháng 8 | H2 | `NOT IN` | ★★ |
+| D4 ⭐ | Đề 2 câu 8: SLTON = 0 cho vật tư không bán từ 2022 | I1, H2 | UPDATE ... NOT IN | ★★ |
 | D5 | Đề 3 câu 6: viết hoa sách đã được mượn | I1, H2 | UPDATE ... IN | ★ |
-| D6 | Đề 3 câu 7: thêm "O" vào tên tác giả (hai cách hiểu) | I1, H2 | UPDATE ... NOT IN, đề mơ hồ | ★★★ |
-| D7 | Đề 3 câu 8: sách **chỉ** được mượn 02–04/2024 | H6 | HAVING `SUM(điều kiện) = COUNT(*)` | ★★★ |
+| D6 ⭐ | Đề 3 câu 7: thêm "O" vào tên tác giả (hai cách hiểu) | I1, H2 | UPDATE ... NOT IN, đề mơ hồ | ★★★ |
+| D7 ⭐ | Đề 3 câu 8: sách **chỉ** được mượn 02–04/2024 | H6 | HAVING `SUM(điều kiện) = COUNT(*)` | ★★★ |
 | D8 | Đề 4 câu 6: ngày trả cho sách quá hạn | I1 | UPDATE JOIN | ★★ |
-| D9 | Đề 4 câu 7: thêm "X" vào thành viên chưa mượn | I1, H2 | UPDATE ... NOT EXISTS | ★★ |
-| D10 | Đề 4 câu 8: thể loại chưa được mượn 02–04/2024 | H2 | `NOT IN` + chặn NULL | ★★★ |
+| D9 ⭐ | Đề 4 câu 7: thêm "X" vào thành viên chưa mượn | I1, H2 | UPDATE ... NOT EXISTS | ★★ |
+| D10 ⭐ | Đề 4 câu 8: thể loại chưa được mượn 02–04/2024 | H2 | `NOT IN` + chặn NULL | ★★★ |
 | F1 | Lớp có giảng viên dạy | G4 | JOIN, chỉ cột cần | ★ |
 | F2 | 2 lớp của giảng viên có họ lớn nhất | G4 | JOIN, ORDER BY, LIMIT | ★★ |
 | F3 | Giảng viên dạy trong 20 năm gần đây | G2 | hàm ngày, mốc mơ hồ | ★★ |
@@ -168,7 +179,8 @@ Mỗi câu là "bản sao đổi ngữ cảnh" của một dạng trong đề th
 ## Khi ra đề luyện SQL
 
 1. Hỏi (hoặc đọc `LoTrinhHoc.md`) xem đang ôn phần nào; lấy bài từ bảng tổng hợp ở trên.
-2. Trộn độ khó gần với đề thật: khoảng 1/3 ★, 1/2 ★★, phần còn lại ★★★. Đề cuối kỳ dạng "Đề N - câu 6/7/8" thường 1 SELECT + 2 lệnh
+2. **Ưu tiên dạng của Final test (⭐)** vì sát đề cuối kỳ nhất. Trộn độ khó gần Final test: khoảng 1/2 ★★, 1/3 ★★★, ít ★;
+   khoảng 60% SELECT, 40% UPDATE/DELETE. Đề cuối kỳ dạng "Đề N - câu 6/7/8" thường 1 SELECT + 2 lệnh
    UPDATE/DELETE trên một lược đồ 4–7 bảng (xem mục D của ngân hàng).
 3. Viết đề **mới** (đổi ngữ cảnh, đổi tên bảng/cột, đổi dữ liệu) theo văn của `DeLuyen_VanDeThi.md`: câu dẫn, mô tả từng cột,
    yêu cầu, ví dụ bảng dữ liệu, kết quả mong muốn, giải thích các trường hợp biên. Thỉnh thoảng cho tiêu đề lệch nhẹ với yêu cầu như đề thật.

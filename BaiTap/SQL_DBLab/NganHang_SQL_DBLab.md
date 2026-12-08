@@ -14,7 +14,9 @@ Mỗi bài ghi:
 - **Nộp**: kết quả DB-Lab được nhắc trong chat. "không ghi" nghĩa là chat không cho biết kết quả.
 - **Chạy thử**: "khớp ví dụ" (dùng ví dụ của đề), "dữ liệu tự tạo", hoặc "–" (chưa chạy).
 
-Đề gốc của A1–A9, A13, A14, D1 có trong `DeBai_ThucHanhSQL_CST0684.md` (cuộc thi 30/10/2026). Phần và độ khó của từng bài:
+**Theo cuộc thi:** 22 bài của chat 1 (A1–A9, B1–B5, D1, D2, D3, D4, D6, D7, D9, D10) là bài **ATTT - Final test** (CST-0778, 4–6/12/2026), bài cuối cô cho luyện,
+nên sát đề cuối kỳ nhất; bạn xác nhận ngày 08/12/2026 (file gốc không ghi tên cuộc thi). Mục C là **ATTT - Update commands**
+(CST-0761, 27/11/2026). Đề gốc của A1–A9, A13, A14, D1 có trong `DeBai_ThucHanhSQL_CST0684.md` (cuộc thi 30/10/2026). Phần và độ khó của từng bài:
 `PhanLoai_SQL.md`.
 
 Gemini hay đoán bừa lý do bị WA, ví dụ đổ cho bẫy NULL ở một cột NOT NULL. File này chỉ giữ những nhận xét có bằng chứng.
@@ -456,7 +458,7 @@ WHERE t.rnk = 1;
 
 ---
 
-## C. Kỳ thi 35 câu (chat 2, trang 1: câu 1–10)
+## C. Kỳ thi 35 câu "ATTT - Update commands" (CST-0761, 27/11/2026; chat 2, trang 1: câu 1–10)
 
 Trạng thái lấy từ màn hình lúc đó (chat 2 lượt 13): câu 5–9 đúng, câu 1–4 và 10 sai. Các câu còn lại chưa mở.
 Đề bài kiểu "dịch máy", nhiều câu thiếu dữ kiện.
