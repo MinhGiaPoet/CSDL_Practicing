@@ -30,8 +30,11 @@ BaiTap/
 │   ├── 07_BaiTapNangCao_DaiSoQuanHe.pdf
 │   └── LoiGiai_07_DaiSoQuanHe.docx
 ├── SQL_DBLab/
+│   ├── PhanLoai_SQL.md            Mục lục 71 bài SQL theo phần (G/H/I của lộ trình) và độ khó, cách ra đề luyện
 │   ├── NganHang_SQL_DBLab.md      39 bài SQL làm trên DB-Lab (chép từ chat Gemini), lời giải đã chạy thử
-│   └── ChayThu/                   Script tạo dữ liệu mẫu và chạy lời giải (MySQL/MariaDB)
+│   ├── DeBai_ThucHanhSQL_CST0684.md  Đề cuộc thi "Thực hành SQL - ATTT TN" (30/10/2026), 27/30 câu, chỉ có đề
+│   ├── DeLuyen_VanDeThi.md        12 đề luyện tự soạn theo văn đề thi, có script dữ liệu
+│   └── ChayThu/                   Script tạo dữ liệu mẫu và chạy lời giải (MySQL/MariaDB); 05 là lời giải 12 đề luyện
 └── ThucHanh/
     └── MauBaoCao_ThucHanh.docx    Mẫu báo cáo thực hành LAB_01/02 của bộ môn
 BuoiHoc/                          Ghi hình và ghi chú từng buổi (YYYY-MM-DD_ChuDe)

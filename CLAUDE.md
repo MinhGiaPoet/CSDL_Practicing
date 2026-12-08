@@ -48,4 +48,6 @@ Khi thêm file mới: đặt đúng thư mục theo quy ước trong `README.md`
 `DeThi/NganHang_Test2_RA.md` (đề RA), `DeThi/NganHang_Test1_EER.md` (đề ánh xạ ER), `DeThi/NganHang_Test3_FD.md`
 (đề phụ thuộc hàm) hoặc `DeThi/NganHang_GiuaKy_MaDe104.md` (đề giữa kỳ trên giấy, mục 8 của hướng dẫn), rồi ra đề đúng
 phong cách đó. Đề kiểu giữa kỳ: thêm mục mới vào `DeThi/DeLuyen_GiuaKy/nguon/cacDe.py` (mã tiếp theo sau 210) rồi chạy
-`build.sh`. Đề luyện viết SQL thì lấy mẫu từ `BaiTap/SQL_DBLab/NganHang_SQL_DBLab.md`.
+`build.sh`. **Đề luyện viết SQL:** đọc `BaiTap/SQL_DBLab/PhanLoai_SQL.md` (71 bài xếp theo phần G/H/I và độ khó, mục "Khi ra
+đề luyện SQL"), chọn dạng theo phần đang ôn, viết đề mới theo văn `BaiTap/SQL_DBLab/DeLuyen_VanDeThi.md`, chạy thử lời giải
+trên MariaDB trước khi đưa. Thêm bài SQL mới vào repo thì thêm dòng tương ứng vào `PhanLoai_SQL.md`.

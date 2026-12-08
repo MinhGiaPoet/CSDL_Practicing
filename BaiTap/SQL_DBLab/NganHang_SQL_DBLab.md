@@ -14,6 +14,9 @@ Mỗi bài ghi:
 - **Nộp**: kết quả DB-Lab được nhắc trong chat. "không ghi" nghĩa là chat không cho biết kết quả.
 - **Chạy thử**: "khớp ví dụ" (dùng ví dụ của đề), "dữ liệu tự tạo", hoặc "–" (chưa chạy).
 
+Đề gốc của A1–A9, A13, A14, D1 có trong `DeBai_ThucHanhSQL_CST0684.md` (cuộc thi 30/10/2026). Phần và độ khó của từng bài:
+`PhanLoai_SQL.md`.
+
 Gemini hay đoán bừa lý do bị WA, ví dụ đổ cho bẫy NULL ở một cột NOT NULL. File này chỉ giữ những nhận xét có bằng chứng.
 
 ## Kinh nghiệm nộp bài (rút từ lịch sử nộp)

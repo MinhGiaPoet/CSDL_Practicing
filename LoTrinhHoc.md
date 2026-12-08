@@ -92,7 +92,8 @@ bài 1, 3, 11 mà buổi học chiếu); lời giải đủ 11 bài ở `BuoiHoc
 
 ## Giai đoạn G. SQL truy vấn cơ bản (file 11)
 
-Có bảng tra cứu sẵn: `BaiGiang/Chuong2_MoHinhDuLieu/11_SQL_TruyVanCoBan_BangTraCuu.md`.
+Có bảng tra cứu sẵn: `BaiGiang/Chuong2_MoHinhDuLieu/11_SQL_TruyVanCoBan_BangTraCuu.md`. Bài luyện cho từng mục G1–G5, H, I
+xem `BaiTap/SQL_DBLab/PhanLoai_SQL.md`.
 
 | # | Bài | Slide | |
 |---|---|---|---|
@@ -162,3 +163,5 @@ Luyện thêm: phần B (DML) và E (giao dịch) của `BaiTap/SQL_DBLab/NganHa
 - 30/10/2026: thêm file 11 (SQL truy vấn cơ bản) và bảng tra cứu cú pháp; thêm giai đoạn G.
 - 05/12/2026: thêm file 12 (truy vấn con, gom nhóm), file 13 (cập nhật, giao dịch, ràng buộc), bài tập ERD, mẫu báo cáo
   thực hành, đáp án hệ thống Test 1–3 (`DeThi/DapAnChinhThuc/`); thêm giai đoạn H, I. Tiến độ không đổi.
+- 08/12/2026: thêm đề cuộc thi CST-0684 (27/30 câu), 12 đề luyện SQL theo văn đề thi, và `PhanLoai_SQL.md` phân loại 71 bài
+  SQL theo mục G/H/I và độ khó. Tiến độ không đổi.
