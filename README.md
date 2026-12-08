@@ -50,6 +50,7 @@ DeThi/
 ├── NganHang_Test2_RA.md           Test 2 "RA - ATTT" (9/10): đủ 74 câu
 ├── NganHang_Test3_FD.md           Test 3 "FD - ATTT" (16/10): 18/96 câu
 ├── NganHang_GiuaKy_MaDe104.md    Đề giữa kỳ mã 104: đáp án, nhận xét bài làm, biến thể mã 103
+├── NganHang_BoSung_DBLab.md      10 câu trắc nghiệm chép thêm từ DB-Lab (ER, RA, FD, dạng chuẩn), 5 câu mới
 ├── DapAnChinhThuc/               Đáp án của hệ thống cho đủ câu Test 1–3, trích ẩn danh từ file kết quả thi cả lớp
 │   ├── Test1_EER.md               55 câu (ảnh ERD chỉ có link tới server DB-Lab)
 │   ├── Test2_RA.md                73 nội dung câu (đề 74 câu, một câu lặp)
@@ -69,7 +70,8 @@ DeThi/
     ├── Test3_FD_2026-10-16.7z
     └── GiuaKy_MaDe104.7z          7 ảnh đề giữa kỳ (ảnh 04 là trang 3 mã đề 103)
 TaiLieuGoc/                       Tài liệu gốc tự tổng hợp, chưa chọn lọc
-└── TongHop_Gemini_DeepSeek_2026-12-05.md  Chép 12 chat Gemini (Phần 1) và 64 ảnh đề gửi DeepSeek (Phần 2)
+├── TongHop_Gemini_DeepSeek_2026-12-05.md  Chép 12 chat Gemini (Phần 1) và 64 ảnh đề gửi DeepSeek (Phần 2)
+└── Gemini_GiaiDe_TracNghiem_2026-12-08.md  Chat Gemini giải 10 câu trắc nghiệm DB-Lab (bản gốc của NganHang_BoSung_DBLab)
 ```
 
 ## Quy ước

@@ -35,7 +35,8 @@ Repo ôn tập môn Cơ sở dữ liệu (PTIT) của người dùng. Trao đổ
   thi thử mã 201–210 cùng khung, sinh từ `nguon/cacDe.py` bằng `nguon/build.sh` (đáp án tự tính trong `DapAn_DeLuyen_GiuaKy.md`).
   `DeThi/DapAnChinhThuc/`: đáp án **của hệ thống** cho đủ câu Test 1–3 (kèm tỉ lệ lớp làm đúng, phương án sai hay bị chọn),
   trích từ file kết quả thi cả lớp. Đáp án trong các ngân hàng là Claude tự giải; khi hai bên khác nhau thì giải lại để
-  kiểm, nhớ rằng đáp án hệ thống mới là đáp án được chấm.
+  kiểm, nhớ rằng đáp án hệ thống mới là đáp án được chấm. `DeThi/NganHang_BoSung_DBLab.md`: 10 câu trắc nghiệm chép thêm
+  từ DB-Lab (trộn ER, RA, FD, dạng chuẩn; 5 câu mới), đáp án Claude giải lại.
 - Repo công khai: không đưa lên họ tên, mã SV, IP, điểm từng người của bạn cùng lớp. File có dữ liệu như vậy (ví dụ
   `exam_result_*.xlsx`) thì chỉ trích nội dung học, ẩn danh, bằng script như `DeThi/DapAnChinhThuc/nguon/trichDapAn.py`.
 
