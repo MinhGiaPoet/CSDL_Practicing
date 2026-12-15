@@ -37,18 +37,23 @@ Repo ôn tập môn Cơ sở dữ liệu (PTIT) của người dùng. Trao đổ
   trích từ file kết quả thi cả lớp. Đáp án trong các ngân hàng là Claude tự giải; khi hai bên khác nhau thì giải lại để
   kiểm, nhớ rằng đáp án hệ thống mới là đáp án được chấm. `DeThi/NganHang_BoSung_DBLab.md`: 10 câu trắc nghiệm chép thêm
   từ DB-Lab (trộn ER, RA, FD, dạng chuẩn; 5 câu mới), đáp án Claude giải lại.
-- Repo công khai: không đưa lên họ tên, mã SV, IP, điểm từng người của bạn cùng lớp. File có dữ liệu như vậy (ví dụ
-  `exam_result_*.xlsx`) thì chỉ trích nội dung học, ẩn danh, bằng script như `DeThi/DapAnChinhThuc/nguon/trichDapAn.py`.
+- Repo đã để private (từ 12/2026), nhưng vẫn không đưa lên họ tên, mã SV, IP, điểm từng người của bạn cùng lớp. File có
+  dữ liệu như vậy (ví dụ `exam_result_*.xlsx`) thì chỉ trích nội dung học, ẩn danh, bằng script như
+  `DeThi/DapAnChinhThuc/nguon/trichDapAn.py`.
 
-**Học lại từ đầu (từ 16/10/2026):** người dùng đang học theo `LoTrinhHoc.md`. Đầu mỗi phiên đọc file đó để biết đang ở
-bài nào; giảng theo phần "Cách học" trong file; học xong bài nào thì đổi trạng thái và ghi một dòng vào Nhật ký.
+**Ôn thi kết thúc học phần (từ 15/12/2026):** người dùng ôn lại từ đầu theo `LoTrinhHoc.md` (giai đoạn A–I, cột "Luyện" trỏ
+tới bài luyện của từng bài). Khi người dùng ôn bài, đọc file đó để biết đang ở bài nào; ôn theo phần "Cách ôn" trong file
+(tóm tắt → làm bài → chữa); xong bài nào thì đổi trạng thái và ghi một dòng vào Nhật ký. Lộ trình "học lại từ đầu"
+16/10–08/12/2026 cũ nằm trong lịch sử git (commit `12928e9`).
 
-Khi thêm file mới: đặt đúng thư mục theo quy ước trong `README.md` và cập nhật cây thư mục ở đó.
+Khi thêm file mới: đặt đúng thư mục theo quy ước trong `README.md` và cập nhật cây thư mục ở đó. File mới là đề, bài tập,
+câu hỏi hay lời giải thì thêm cả dòng vào `DeThi/NGUON_PRDP.md`.
 
-**Khi người dùng nhờ tạo đề luyện / đề thi thử:** đọc `DeThi/HUONG_DAN_RA_DE.md` trước, xem vài câu mẫu trong
+**Khi người dùng nhờ tạo đề luyện / đề thi thử:** đọc `DeThi/NGUON_PRDP.md` trước (danh mục mọi nguồn đề trong repo, mức tin
+cậy lời giải, giai đoạn, chỗ còn thiếu đề). Sau đó đọc `DeThi/HUONG_DAN_RA_DE.md`, xem vài câu mẫu trong
 `DeThi/NganHang_Test2_RA.md` (đề RA), `DeThi/NganHang_Test1_EER.md` (đề ánh xạ ER), `DeThi/NganHang_Test3_FD.md`
 (đề phụ thuộc hàm) hoặc `DeThi/NganHang_GiuaKy_MaDe104.md` (đề giữa kỳ trên giấy, mục 8 của hướng dẫn), rồi ra đề đúng
-phong cách đó. Đề kiểu giữa kỳ: thêm mục mới vào `DeThi/DeLuyen_GiuaKy/nguon/cacDe.py` (mã tiếp theo sau 210) rồi chạy
+phong cách đó. Đề kiểu giữa kỳ: thêm mục mới vào `DeThi/DeLuyen_GiuaKy/nguon/cacDe.py` (mã tiếp theo: 211) rồi chạy
 `build.sh`. **Đề luyện viết SQL:** đọc `BaiTap/SQL_DBLab/PhanLoai_SQL.md` (71 bài xếp theo phần G/H/I và độ khó, mục "Khi ra
 đề luyện SQL"), chọn dạng theo phần đang ôn, viết đề mới theo văn `BaiTap/SQL_DBLab/DeLuyen_VanDeThi.md`, chạy thử lời giải
 trên MariaDB trước khi đưa. Ưu tiên dạng bài của "ATTT - Final test" (đánh dấu ⭐), bài cuối cô cho luyện, sát đề cuối kỳ nhất.

@@ -1,0 +1,160 @@
+# Nguồn đề luyện (PRDP) trong repo
+
+PRDP (problems for DB practicing) là mọi thứ dùng để luyện: đề kiểm tra thật, đề thi thử, bài tập, câu hỏi thảo luận trong slide,
+trắc nghiệm, đề viết SQL, cùng lời giải và công cụ kiểm đáp án. File này liệt kê hết chúng để một phiên mới lọc và tạo đề.
+
+Cập nhật: 15/12/2026. Đã soát toàn bộ file trong repo, 12 chat Gemini, 64 ảnh DeepSeek và từng trang slide.
+
+**Cách dùng.** Mở phiên mới, gõ: *"Đọc `DeThi/NGUON_PRDP.md` rồi tạo đề: [phần cần ôn / loại đề / số câu]"*.
+Claude lọc nguồn bên dưới, tạo đề **mới** (không chép nguyên câu cũ, trừ khi được xin), có đáp án để tự chấm.
+
+**Giữ file này đúng:** thêm nguồn đề mới vào repo thì thêm dòng ở mục tương ứng và đổi ngày cập nhật.
+
+Bối cảnh: ôn thi kết thúc học phần CSDL (PTIT, cô Đỗ Thanh Hà, lớp tài năng ATTT), đi theo `LoTrinhHoc.md`.
+
+Mã giai đoạn A–I theo `LoTrinhHoc.md`:
+- A: Chương 1
+- B: ER/EER
+- C: mô hình quan hệ, ánh xạ ER
+- D: đại số quan hệ (RA), ràng buộc
+- E: phụ thuộc hàm (FD)
+- F: chuẩn hóa
+- G: SQL cơ bản
+- H: truy vấn con, gom nhóm
+- I: cập nhật, giao dịch, ràng buộc
+
+Mức tin cậy lời giải:
+- **[HT]** đáp án hệ thống DB-Lab (đáp án được chấm)
+- **[CK]** Claude giải và đã kiểm (chạy MariaDB, tính bằng chương trình hoặc khớp HT)
+- **[GV]** lời giải của cô trong slide
+- **[C]** Claude tự giải, chưa đối chiếu HT
+- **[—]** chưa có lời giải
+
+## 1. Trắc nghiệm lý thuyết (đề thật trên DB-Lab)
+
+| Nguồn | Nội dung | Lời giải | Giai đoạn |
+|---|---|---|---|
+| `DapAnChinhThuc/Test1_EER.md`, `Test2_RA.md`, `Test3_FD.md` | 55 + 73 + 66 câu. Có đủ nội dung câu, đáp án hệ thống, % lớp làm đúng, phương án sai hay bị chọn, "10 câu lớp sai nhiều nhất". Đây là ngân hàng trắc nghiệm đầy đủ nhất | [HT] | A–F |
+| `NganHang_Test1_EER.md` | Test 1 "Chương 1 và Mô hình EER" (28/9), 43/55 câu, gần như toàn "ánh xạ ER → quan hệ" | [C] | A, B, C |
+| `NganHang_Test2_RA.md` | Test 2 "RA - ATTT" (9/10), đủ 74 câu, có bảng mã đáp án nhiễu D1–D14 | [C] | D |
+| `NganHang_Test3_FD.md` | Test 3 "FD - ATTT" (16/10), 18/96 câu: bao đóng, khóa, phủ tối thiểu, dạng chuẩn | [CK], khớp HT | E, F |
+| `NganHang_BoSung_DBLab.md` | 10 câu trộn ER/RA/FD/dạng chuẩn, 5 câu mới (2, 3, 8, 9, 10). Câu 3 có hai phương án đúng là A và D | [CK] | B–F |
+
+Khi ngân hàng và HT khác nhau thì giải lại để kiểm, nhưng đáp án HT mới là đáp án được chấm.
+
+## 2. Đề kiểu giữa kỳ trên giấy (90 phút, thang 10)
+
+| Nguồn | Nội dung | Lời giải | Giai đoạn |
+|---|---|---|---|
+| `NganHang_GiuaKy_MaDe104.md` | Đề thật mã 104, kèm trang 3 của mã 103 (cấu trúc bên dưới) | [C] | B–F |
+| `GiuaKy_MaDe104/` | Đề 104 dựng lại thành PDF/Word | | |
+| `DeLuyen_GiuaKy/` | 10 đề thi thử mã 201–210 cùng khung (PDF + docx), đáp án ở `DapAn_DeLuyen_GiuaKy.md` | [CK], tính bằng `nguon/fd.py` | B–F |
+| `DeLuyen_GiuaKy/nguon/nganHangA.py` | Kho 32 câu trắc nghiệm 3 phương án cho Phần A: ánh xạ ER 5, FD 8, khóa 5, phân rã 6, dạng chuẩn 8. Phương án đầu là đáp án, mỗi câu có lý do | [CK] | C, E, F |
+
+Cấu trúc đề mã 104:
+- A: 12 câu trắc nghiệm 3 phương án.
+- B: bao đóng, phân loại K/S/N, phủ tối thiểu.
+- C: phân rã (mất mát? bảo toàn?) + phép chiếu FD.
+- D: ER → 8 quan hệ, điền Đ/S.
+- E: điền ô trống trong biểu thức RA.
+- F: chứng minh 3NF, xét BCNF và phân rã.
+
+## 3. Viết SQL (DB-Lab, cú pháp MySQL, chạy thử bằng MariaDB)
+
+Mục lục chính là `BaiTap/SQL_DBLab/PhanLoai_SQL.md`: 71 bài xếp theo phần G1–G5, H1–H6, I1, I7 và độ khó ★/★★/★★★. File có bảng
+theo cuộc thi và mục "Khi ra đề luyện SQL".
+
+⭐ **Ưu tiên "ATTT - Final test"** (CST-0778, 22 câu). Đây là bài cuối cô cho luyện, sát đề cuối kỳ nhất:
+A1–A9, B1–B5, D1, D2, D3, D4, D6, D7, D9, D10 (13 SELECT + 9 UPDATE/DELETE).
+
+**`BaiTap/SQL_DBLab/NganHang_SQL_DBLab.md`** [CK, đã chạy MariaDB bằng `ChayThu/01`–`04`]. Đầu file có bảng "Kinh nghiệm nộp bài".
+
+| Mục | Nội dung |
+|---|---|
+| A1–A14 | SELECT |
+| B1–B5 | UPDATE/DELETE (bộ DEMO Customer–SaleOrder) |
+| C1–C10 | "Update commands" CST-0761: mới có trang 1 (câu 1–10 trên 35 câu) |
+| D1–D10 | "Đề 1–4, câu 6–8": 1 SELECT + 2 UPDATE/DELETE trên lược đồ 4–7 bảng, đúng dạng đề cuối kỳ |
+| E | Lý thuyết giao dịch: đọc bẩn, đọc không lặp lại |
+| F | 5 bài chỉ còn lời giải |
+
+**Các nguồn SQL khác**
+
+| Nguồn | Nội dung | Lời giải |
+|---|---|---|
+| `DeBai_ThucHanhSQL_CST0684.md` | "Thực hành SQL - ATTT TN", 27/30 câu có đề (TH1–TH30). 13 câu trùng ngân hàng; 14 câu mới: TH11, 13, 14, 15, 17, 18, 20, 21, 24, 25, 26, 29, 30. TH22, TH23 chỉ có tên | [—] với câu mới |
+| `DeLuyen_VanDeThi.md` | 12 đề tự soạn theo văn đề thi (L1–L12) + script dữ liệu. Đây là **mẫu văn phong** khi viết đề SQL mới | [CK] ở `ChayThu/05_DeLuyen_VanDeThi.sql` |
+| `BaiGiang/Chuong2_MoHinhDuLieu/11_SQL_TruyVanCoBan_BangTraCuu.md` | Bảng cú pháp; mục 13 có câu tự kiểm tra (giai đoạn G) | có |
+
+Chưa có đề: "Group 03 - Select" (CST-0717, 45 câu); "Update commands" câu 11–35.
+
+## 4. Bài tập tự luận
+
+| Nguồn | Nội dung | Lời giải | Giai đoạn |
+|---|---|---|---|
+| `BaiTap/RA_NangCao/07_BaiTapNangCao_DaiSoQuanHe.pdf` | 25 bài RA trên lược đồ SOC (an ninh mạng, RBAC), chia 4 phần (bên dưới) | `LoiGiai_07_DaiSoQuanHe.docx` | D |
+| `BaiTap/ERD/BaiTap_MoHinhERD.pdf` | 4 bài: khóa ứng viên; thực thể yếu; IS-A disjoint/total; lực lượng liên kết và vị trí khóa ngoại | [—] | B, C |
+| `BuoiHoc/2026-10-09_PhuThuocHam/GiaoBai.md` | 4 bài cô giao (= slide 08 tr.44), chi tiết bên dưới | [—] | E |
+| `BuoiHoc/2026-10-23_PhanRa_BCNF_3NF/GhiChep.md` | 11 lược đồ slide 48 file 10: tìm khóa, xét BCNF/3NF, phân rã, tổng hợp 3NF. Kèm thuật toán, ví dụ 3NF (1)(2), "bảng công thức cần thuộc" (mục 6). `Anh/` có ảnh slide lời giải bài 1, 3, 11 của cô | [CK], đủ ở mục 7 | F |
+
+- **4 phần của file 07:** A truy vấn cơ bản (bài 1–8) · B phép chia, "tất cả" (9–14) · C chính sách → ràng buộc (15–20) ·
+  D lý thuyết (21–25). Bài ⋆ là bài khó, ⋆⋆ là bài chứng minh.
+- **4 bài trong GiaoBai:**
+  - bao đóng + tìm khóa;
+  - FD theo ngữ nghĩa DonHang và dị thường;
+  - chứng minh bắc cầu giả bằng 3 tiên đề;
+  - NHATKY (bài riêng ATTT).
+
+  File này còn ghi lời cô chữa bài tìm khóa ở slide 08 tr.36–37 (bài 1: khóa AC, BC, CD; bài 2: 4 khóa). Ghi hình buổi đó là
+  `GhiHinh_19h13.mp4`.
+- `BaiTap/ThucHanh/MauBaoCao_ThucHanh.docx` là mẫu báo cáo LAB, không phải đề.
+
+## 5. Bài tập, câu hỏi trong slide (`BaiGiang/`, số trang theo PDF)
+
+| Giai đoạn | Vị trí và nội dung |
+|---|---|
+| A | 02 tr.20: 5 câu thảo luận về thành phần DBMS (metadata, dữ liệu dẫn xuất, xử lý truy vấn, ACID…). 02 tr.26: 4 câu chọn mô hình DBMS. File 01 không có bài tập (tr.29–34 chỉ là hình đọc thêm về Big Data) |
+| B | 03 tr.33: "làm bài theo yêu cầu", không ghi đề. 04 tr.19: kiểm tra lại lược đồ ER COMPANY (3 câu). 04 tr.43–44: câu hỏi về kết hợp. 04 tr.64: danh sách câu hỏi khi tinh chỉnh lược đồ. 04 tr.66: 4 bài ER/EER |
+| C | 05 tr.15: chỉ ra các thể hiện tương đương. 05 tr.57: 3 bài trên lớp (ánh xạ CARD ACCOUNT; DANGKY có học lại; CREATE TABLE THANNHAN/THAMGIA) + 4 câu ôn tập |
+| D | 06 tr.4–5: CSDL ngân hàng Accounts/Customers, câu a–g (lược đồ, khóa, miền giá trị, tìm lỗi thiết kế); gợi ý lời giải ở tr.6–8 [GV]. 06 tr.40–41: 11 câu RA trên Product/PC/Laptop/Printer; lời giải ở 08 tr.4–8, câu a–k [GV]. 06 tr.50–51: biểu diễn ràng buộc bằng RA, bài 1–6; lời giải ở 08 tr.9–10 [GV] |
+| E | 08 tr.14–15: kiểm tra FD trên bảng phim, có trả lời [GV]. 08 tr.26: bài People (FD theo ngữ nghĩa, khóa) [GV]. 08 tr.31: tính bao đóng [GV]. 08 tr.36–37: tìm mọi khóa, bài 1–2 (đáp số trong GiaoBai). 08 tr.44: 4 bài (= GiaoBai) |
+| F | 09 tr.32–34: R(A,B,C,D,E), tìm khóa, xét BCNF, có lời giải [GV]. 10 tr.48: 11 lược đồ (lời giải trong GhiChep) |
+| G | 11 tr.25: câu hỏi NULL ("`length <= 120 OR length > 120`" có trả mọi phim không?). 11 tr.46–48: bài 1–3 có lời giải [GV] (biến bộ; phép toán tập hợp; OR và UNION có như nhau không) |
+| H | 12 tr.25–27: bài 1–3 truy vấn con. 12 tr.42–46: bài 4–8 gom nhóm (bài 7 tìm lỗi sai, bài 8 khách hàng VIP). Các bài có phân tích hoặc gợi ý và câu hỏi mở rộng |
+| I | 13 không có bài tập riêng. Giao dịch luyện bằng mục E của ngân hàng SQL; ràng buộc, khóa ngoại tự ra theo slide 60–93 |
+
+## 6. Nguồn thô (chỉ để tra, nội dung đã chuyển hết vào các file trên)
+
+- `TaiLieuGoc/TongHop_Gemini_DeepSeek_2026-12-05.md`
+  - Phần 1 là 12 chat Gemini:
+    - chat 5 là 11 bài slide 48 (đã có trong GhiChep);
+    - chat 8 là lý thuyết giao dịch (mục E ngân hàng SQL);
+    - các chat còn lại là SQL (đã có trong `NganHang_SQL_DBLab`).
+  - Phần 2 là 64 ảnh gửi DeepSeek: hội thoại 1–2 (46 ảnh) chuyển vào `NganHang_Test1_EER`, hội thoại 3 (18 ảnh) chuyển vào
+    `NganHang_Test3_FD`.
+- `TaiLieuGoc/Gemini_GiaiDe_TracNghiem_2026-12-08.md`: bản gốc của `NganHang_BoSung_DBLab.md`.
+- `DeThi/AnhGoc/`: 4 kho nén ảnh đề gốc (Test 1, Test 2, Test 3, giữa kỳ 104).
+
+## 7. Chỗ còn mỏng (phải tự ra theo slide)
+
+- **A (Chương 1):** chỉ có câu thảo luận và phần Chương 1 lẫn trong Test 1.
+- **I (giao dịch, mức cô lập, CHECK/assertion, khóa ngoại ON DELETE/UPDATE):** chỉ có mục B, C, E của ngân hàng SQL.
+- **Chưa có đề cuối kỳ thật.** Hình thức gần nhất: Final test (SQL), Test 1–3 (trắc nghiệm) và giữa kỳ 104 (giấy).
+
+## 8. Cách tạo đề
+
+- **Đọc trước:** `DeThi/HUONG_DAN_RA_DE.md` (mục 1–7 là trắc nghiệm DB-Lab, mục 8 là đề giấy kiểu giữa kỳ). Xem vài câu mẫu của
+  ngân hàng cùng loại.
+- **Trắc nghiệm:** lấy kiểu câu và kiểu đáp án nhiễu từ `DapAnChinhThuc/`, ưu tiên câu lớp sai nhiều.
+- **Câu FD, khóa, chuẩn hóa:** tính lại đáp án bằng `DeThi/DeLuyen_GiuaKy/nguon/fd.py` (có `closure`, `keys`, `mincover`,
+  `all_mincovers`, `proj`, `preserves`, `lossless`).
+- **Đề kiểu giữa kỳ:** thêm mục vào `DeThi/DeLuyen_GiuaKy/nguon/cacDe.py` (mã tiếp theo: 211), rồi chạy `nguon/build.sh`.
+- **SQL:** làm theo mục "Khi ra đề luyện SQL" của `PhanLoai_SQL.md`:
+  - ưu tiên dạng ⭐ Final test;
+  - độ khó khoảng 1/2 ★★, 1/3 ★★★;
+  - 60% SELECT, 40% UPDATE/DELETE;
+  - viết theo văn `DeLuyen_VanDeThi.md`, kèm script dữ liệu;
+  - chạy lời giải trên MariaDB (`service mariadb start`) trước khi đưa;
+  - viết đáp án theo bảng "Kinh nghiệm nộp bài".
+- **Lưu đề vào repo:** đặt đúng thư mục theo `README.md` và cập nhật cây thư mục. Bài SQL thì thêm dòng vào `PhanLoai_SQL.md`,
+  rồi thêm nguồn vào file này. Không đưa họ tên, mã SV, điểm của bạn cùng lớp.

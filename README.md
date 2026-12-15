@@ -5,7 +5,7 @@ Tài liệu ôn tập môn **Cơ sở dữ liệu** (PTIT, cô Đỗ Thanh Hà).
 ## Cấu trúc
 
 ```
-LoTrinhHoc.md                     Lộ trình học lại từ đầu (từ 16/10/2026), có đánh dấu tiến độ
+LoTrinhHoc.md                     Lộ trình ôn thi kết thúc học phần (từ 15/12/2026): giai đoạn A–I, bài luyện từng bài, tiến độ
 BaiGiang/                         Slide bài giảng, xếp theo chương
 ├── Chuong1_KhaiNiemCoBan/
 │   ├── 01_KhaiNiemCoBan_Phan1.pdf
@@ -45,6 +45,7 @@ BuoiHoc/                          Ghi hình và ghi chú từng buổi (YYYY-MM-
     ├── Anh/                       18 ảnh: slide 36–53 (bản 55 trang chiếu trên lớp) và bảng phấn chữa bài
     └── GhiChep.md                 Phân rã BCNF, tổng hợp 3NF, lời giải 11 bài slide 48
 DeThi/
+├── NGUON_PRDP.md                 Danh mục mọi nguồn đề luyện (đề, bài tập, câu hỏi, trắc nghiệm, SQL) và cách tạo đề
 ├── HUONG_DAN_RA_DE.md            Phong cách ra đề, rút từ 4 đề thật (mục 8: đề giữa kỳ trên giấy)
 ├── NganHang_Test1_EER.md          Test 1 "Chương 1 và Mô hình EER" (28/9): 43/55 câu
 ├── NganHang_Test2_RA.md           Test 2 "RA - ATTT" (9/10): đủ 74 câu
