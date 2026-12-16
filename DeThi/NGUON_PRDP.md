@@ -58,7 +58,8 @@ hai không phải đề của cô; bộ 345 câu thuộc chương trình cũ (20
 Lưu ý khi dùng:
 - Bộ 345 câu dùng thuật ngữ cũ (Ω, khóa dự bị, phép tách, phủ tối tiểu). Khi ra đề thì đổi sang thuật ngữ trong slide của cô.
   Chữ trích từ PDF mất ký hiệu, nên chép câu phải xem ảnh trang.
-- Bộ 250 câu viết SQL theo SQL Server và dùng định nghĩa dạng chuẩn cũ (theo khóa chính). Khi khác slide thì theo slide.
+- Bộ 250 câu viết SQL theo SQL Server (DB-Lab cũng có trình này) và dùng định nghĩa dạng chuẩn cũ (theo khóa chính). Khi
+  định nghĩa khác slide thì theo slide.
 - Câu thuộc phần slide mới không dạy (mô hình phân cấp/mạng, tối ưu hóa, phân quyền) chỉ ôn lướt.
 
 | Nguồn | Nội dung | Lời giải | Giai đoạn |
@@ -119,7 +120,11 @@ Cấu trúc đề mã 104:
 - E: điền ô trống trong biểu thức RA.
 - F: chứng minh 3NF, xét BCNF và phân rã.
 
-## 3. Viết SQL (DB-Lab, cú pháp MySQL, chạy thử bằng MariaDB)
+## 3. Viết SQL (DB-Lab có hai trình MySQL và SQL Server; repo chạy thử bằng MariaDB)
+
+DB-Lab cho mỗi câu một "CSDL mặc định" (MySQL hoặc SQL Server) và menu "Trình SQL" để đổi. Ví dụ đề CST-0684 có 19 câu mặc
+định MySQL, 8 câu mặc định SQL Server. Repo chỉ chạy thử được MariaDB (cú pháp như MySQL). Cú pháp khác nhau giữa hai trình
+xem kinh nghiệm số 4 của `NganHang_SQL_DBLab.md` và bảng cuối `11_SQL_TruyVanCoBan_BangTraCuu.md`.
 
 Mục lục chính là `BaiTap/SQL_DBLab/PhanLoai_SQL.md`: 71 bài xếp theo phần G1–G5, H1–H6, I1, I7 và độ khó ★/★★/★★★. File có bảng
 theo cuộc thi và mục "Khi ra đề luyện SQL".
@@ -228,8 +233,8 @@ hóa truy vấn, an toàn/GRANT/REVOKE) và đổi thuật ngữ cũ sang thuậ
     (EER, RA, FD, dạng chuẩn).
   - Đáp án nhiễu nên mô phỏng "phương án sai hay bị chọn" trong `DapAnChinhThuc/`. Những câu lớp sai nhiều thì nên có mặt.
   - Bộ 345 câu: chưa có đáp án, nên Claude tự giải rồi đổi thuật ngữ sang slide của cô.
-  - Bộ 250 câu: đáp án đã kiểm. Bỏ câu ⚠ và 🖼; với câu ❌ thì dùng đáp án Claude ghi. Câu SQL đổi cú pháp SQL Server sang
-    MySQL/MariaDB.
+  - Bộ 250 câu: đáp án đã kiểm. Bỏ câu ⚠ và 🖼; với câu ❌ thì dùng đáp án Claude ghi. Câu SQL giữ cú pháp SQL Server được
+    (DB-Lab có trình này), nhưng ghi rõ trình; câu nào đáp án đổi theo trình (ví dụ `TOP` không chạy trên MySQL) thì sửa đề.
   - Bạn xin luyện thẳng một bộ thì được dùng nguyên câu; còn khi tạo đề mới thì viết lại câu và đổi số liệu.
 - **Câu FD, khóa, chuẩn hóa:** tính lại đáp án bằng `DeThi/DeLuyen_GiuaKy/nguon/fd.py` (có `closure`, `keys`, `mincover`,
   `all_mincovers`, `proj`, `preserves`, `lossless`).
@@ -239,7 +244,9 @@ hóa truy vấn, an toàn/GRANT/REVOKE) và đổi thuật ngữ cũ sang thuậ
   - độ khó khoảng 1/2 ★★, 1/3 ★★★;
   - 60% SELECT, 40% UPDATE/DELETE;
   - viết theo văn `DeLuyen_VanDeThi.md`, kèm script dữ liệu;
-  - chạy lời giải trên MariaDB (`service mariadb start`) trước khi đưa;
+  - ghi rõ trình SQL (MySQL hoặc SQL Server) cho từng câu như DB-Lab;
+  - chạy lời giải trên MariaDB (`service mariadb start`) trước khi đưa; câu dùng trình SQL Server thì kèm bản T-SQL, ghi là
+    chưa chạy thử;
   - viết đáp án theo bảng "Kinh nghiệm nộp bài".
 - **Lưu đề vào repo:** đặt đúng thư mục theo `README.md` và cập nhật cây thư mục. Bài SQL thì thêm dòng vào `PhanLoai_SQL.md`,
   rồi thêm nguồn vào file này. Không đưa họ tên, mã SV, điểm của bạn cùng lớp.

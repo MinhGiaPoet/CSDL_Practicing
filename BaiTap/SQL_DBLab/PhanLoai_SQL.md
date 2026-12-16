@@ -186,3 +186,6 @@ Mỗi câu là "bản sao đổi ngữ cảnh" của một dạng trong đề th
    yêu cầu, ví dụ bảng dữ liệu, kết quả mong muốn, giải thích các trường hợp biên. Thỉnh thoảng cho tiêu đề lệch nhẹ với yêu cầu như đề thật.
 4. Kèm script tạo dữ liệu, và tự chạy lời giải trên MariaDB để chắc "kết quả mong muốn" đúng trước khi đưa cho người học.
 5. Áp dụng bảng "Kinh nghiệm nộp bài" ở đầu `NganHang_SQL_DBLab.md` khi viết đáp án (đúng tên cột, không thêm ORDER BY thừa, một câu lệnh).
+6. Ghi rõ trình SQL của từng câu như DB-Lab ("CSDL mặc định: MySQL" hoặc "SQL Server"). DB-Lab có cả hai trình, nên nên có
+   vài câu SQL Server để luyện cú pháp riêng (`TOP`, `UPDATE ... FROM ... JOIN`, `ISNULL`). Lời giải chạy thử bằng MariaDB là
+   bản MySQL; câu SQL Server thì kèm bản T-SQL, ghi là chưa chạy thử.

@@ -62,8 +62,9 @@ nên xếp **hàng đầu** cùng Phần A đề giữa kỳ của cô; Test 1�
   - "khóa dự tuyển" = khóa ứng viên;
   - "Boyee-Codd" là lỗi chính tả của Boyce-Codd;
   - "bảo toàn thông tin" = kết nối không mất mát.
-- **SQL** viết theo SQL Server: `TOP`, `cột = biểu thức`, nháy kép. DB-Lab chạy MariaDB, nên khi luyện viết SQL thì đổi sang
-  `LIMIT` và `AS`.
+- **SQL** viết theo SQL Server: `TOP`, `cột = biểu thức`. DB-Lab có cả trình MySQL lẫn SQL Server (mỗi câu một trình mặc
+  định), nên cú pháp này vẫn dùng được; khi ra đề thì ghi rõ trình. Câu nào chỉ đúng trên một trình (ví dụ câu 28 dùng `TOP`)
+  mà đề lại cho trình kia thì sửa đề.
 - **Câu ngoài chương trình mới:** câu 16 và 157 (phân quyền, mật khẩu).
 
 **Khi tạo đề từ bộ này:**

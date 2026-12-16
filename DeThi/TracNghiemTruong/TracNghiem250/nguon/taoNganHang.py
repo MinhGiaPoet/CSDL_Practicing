@@ -183,8 +183,9 @@ def ghi_md(qs):
     for g in 'ABCDEFGHI':
         w(f'| {g}. {ten[g]} | {dem[g]} | {", ".join(GD[g].split())} |')
     w('')
-    w('Không có câu nào về giao dịch (I3–I5). SQL viết theo SQL Server (`TOP`, `cột = biểu thức`), khác MariaDB của '
-      'DB-Lab; câu 16, 157 (phân quyền) ngoài chương trình mới.\n')
+    w('Không có câu nào về giao dịch (I3–I5). SQL viết theo SQL Server (`TOP`, `cột = biểu thức`); DB-Lab có cả '
+      'trình MySQL lẫn SQL Server, câu nào dùng cú pháp riêng một trình thì ghi ở câu đó. Câu 16, 157 (phân quyền) ngoài '
+      'chương trình mới.\n')
     w('## Câu hỏi\n')
     for q in qs:
         n = q['n']

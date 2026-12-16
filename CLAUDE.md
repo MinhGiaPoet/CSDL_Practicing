@@ -47,8 +47,8 @@ Repo ôn tập môn Cơ sở dữ liệu (PTIT) của người dùng. Trao đổ
     phân quyền) chỉ ôn lướt.
   - `TracNghiem250/`: 250 câu có đáp án tô đỏ (anh chị khóa trên chia sẻ, repo công khai Thunga269/CSDL_PTIT), chép thành
     `TracNghiem250_DapAn.md` có giai đoạn A–I. Claude đã kiểm: đáp án gốc sai 7 câu, đề lỗi 8 câu, mất hình 14 câu (ghi ở
-    từng câu). File `.md` sinh từ `nguon/taoNganHang.py`, sửa ở script. SQL viết theo SQL Server (đổi sang MySQL/MariaDB
-    khi ra đề); chỗ định nghĩa dạng chuẩn khác slide thì theo slide.
+    từng câu). File `.md` sinh từ `nguon/taoNganHang.py`, sửa ở script. SQL viết theo SQL Server (DB-Lab cũng có trình
+    này, nên giữ được; khi ra đề ghi rõ trình); chỗ định nghĩa dạng chuẩn khác slide thì theo slide.
 - `TaiLieuThamKhao/ChuongTrinhCu/` (thêm 16/12/2026): giáo trình 2006 và 12 slide khóa trước chép từ repo công khai
   huyinit/CSDL-PTIT. Đây là chương trình cũ, chỉ để tham khảo: bỏ phần ngoài chương trình mới, đổi thuật ngữ cũ sang thuật
   ngữ slide của cô; chi tiết trong `GhiChu_ChuongTrinhCu.md` ở đó.
@@ -73,4 +73,7 @@ nghiệm của trường (`DeThi/TracNghiemTruong/`); Test 1–3 để bổ sung
 `build.sh`. **Đề luyện viết SQL:** đọc `BaiTap/SQL_DBLab/PhanLoai_SQL.md` (71 bài xếp theo phần G/H/I và độ khó, mục "Khi ra
 đề luyện SQL"), chọn dạng theo phần đang ôn, viết đề mới theo văn `BaiTap/SQL_DBLab/DeLuyen_VanDeThi.md`, chạy thử lời giải
 trên MariaDB trước khi đưa. Ưu tiên dạng bài của "ATTT - Final test" (đánh dấu ⭐), bài cuối cô cho luyện, sát đề cuối kỳ nhất.
+DB-Lab có **hai trình SQL**: mỗi câu có "CSDL mặc định" là MySQL hoặc SQL Server, đổi được bằng menu "Trình SQL". Đề luyện
+ghi rõ trình của từng câu. Lời giải viết bản MySQL (chạy thử được trên MariaDB); chỗ cú pháp hai trình khác nhau (`LIMIT`/`TOP`,
+`UPDATE ... JOIN`/`UPDATE ... FROM`, `IFNULL`/`ISNULL`) thì kèm bản SQL Server và ghi là chưa chạy thử.
 Thêm bài SQL mới vào repo thì thêm dòng tương ứng vào `PhanLoai_SQL.md`.

@@ -25,7 +25,7 @@ Tổng kết: đáp án gốc sai 7 câu (15, 45, 48, 80, 98, 191, 227); đề l
 | H. Truy vấn con, gom nhóm | 36 | 2, 3, 15, 20, 32, 34, 38, 39, 48, 49, 50, 52, 53, 57, 59, 61, 62, 63, 64, 67, 68, 69, 71, 73, 74, 75, 76, 107, 116, 117, 139, 140, 173, 213, 223, 250 |
 | I. DDL, cập nhật, ràng buộc | 18 | 16, 24, 33, 51, 104, 105, 106, 127, 130, 133, 141, 185, 204, 205, 208, 219, 221, 222 |
 
-Không có câu nào về giao dịch (I3–I5). SQL viết theo SQL Server (`TOP`, `cột = biểu thức`), khác MariaDB của DB-Lab; câu 16, 157 (phân quyền) ngoài chương trình mới.
+Không có câu nào về giao dịch (I3–I5). SQL viết theo SQL Server (`TOP`, `cột = biểu thức`); DB-Lab có cả trình MySQL lẫn SQL Server, câu nào dùng cú pháp riêng một trình thì ghi ở câu đó. Câu 16, 157 (phân quyền) ngoài chương trình mới.
 
 ## Câu hỏi
 
