@@ -65,7 +65,7 @@ Lưu ý khi dùng:
 | Nguồn | Nội dung | Lời giải | Giai đoạn |
 |---|---|---|---|
 | `TracNghiemTruong/NganHang345/` (PDF + `GhiChu.md`) | Ngân hàng đề thi trắc nghiệm hệ ĐHTX (2007), 345 câu a–d, ba lượt theo chương: hỏi thẳng (1–156), "khẳng định đúng nhất" (157–247), điền khuyết (248–323), bài tính FD/SQL/RA (324–345). Không có đáp án; bạn chọn để nguyên, không chép lại | [—] | A–H |
-| `TracNghiemTruong/TracNghiem250/TracNghiem250_DapAn.md` | 250 câu a–d, chép đủ từ PDF, mỗi câu ghi giai đoạn. Đáp án gốc tô đỏ. Claude đã kiểm từng câu: gốc sai 7 câu (15, 45, 48, 80, 98, 191, 227, có ghi đáp án đúng), đề lỗi/nhiều đáp án 8 câu (⚠), mất hình ER 14 câu (🖼). Mạnh ở FD/chuẩn hóa (87 câu) và đọc hiểu SQL (74 câu); SQL viết theo SQL Server; không có câu giao dịch | [CK] 50 câu FD/dạng chuẩn tính bằng `nguon/kiemFD.py`; còn lại [C] | A–I |
+| `TracNghiemTruong/TracNghiem250/TracNghiem250_DapAn.md` | 250 câu a–d, chép đủ từ PDF, mỗi câu ghi giai đoạn. Đáp án gốc tô đỏ. Claude đã kiểm từng câu: gốc sai 7 câu (15, 45, 48, 80, 98, 191, 227, có ghi đáp án đúng), đề lỗi/nhiều đáp án 8 câu (⚠), mất hình ER 14 câu (🖼). Cùng bộ này có trên web PTIT Quizz (`co-so-du-lieu-01`), trùng cả câu lẫn đáp án. Mạnh ở FD/chuẩn hóa (87 câu) và đọc hiểu SQL (74 câu); SQL viết theo SQL Server; không có câu giao dịch | [CK] 50 câu FD/dạng chuẩn tính bằng `nguon/kiemFD.py`; còn lại [C] | A–I |
 
 Các câu theo giai đoạn của ngân hàng 345 câu:
 - **A:** 1–44, 157–170, 248–264

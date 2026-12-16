@@ -18,6 +18,14 @@ Bạn gửi link ngày 16/12/2026. Thư mục gồm:
 - **Trắc nghiệm của trường do anh chị khóa trên chia sẻ, không phải đề của cô** (bạn xác nhận 16/12/2026). Ví dụ trong đề
   dùng Tp.HCM, Vũng Tàu và cú pháp SQL Server (`TOP`, `cột = biểu thức`), khác văn đề DB-Lab của cô.
 - **Không trùng** câu nào với bộ 345 câu (`../NganHang345/`).
+- **Bản trên web:** cùng bộ này có trên PTIT Quizz (https://ptitquizz.web.app/practice-review/co-so-du-lieu-01, "Đề trắc
+  nghiệm Cơ sở dữ liệu số 1", nhập ngày 12/08/2024). Ngày 16/12/2026 Claude tải về và so với file PDF:
+  - trùng cả 250 câu, cùng thứ tự, cùng đáp án ở mọi câu (kể cả câu 185 có hai phương án trùng chữ);
+  - chỉ khác vài lỗi chính tả, ví dụ "điạ" → "địa";
+  - web cũng không có hình ER.
+
+  Vì vậy bản web không thêm câu mới, và mang đúng 7 đáp án sai đã nêu dưới đây. Đây là bộ CSDL duy nhất trên trang đó;
+  bộ "An toàn Web và CSDL" (170 câu) trên trang là môn khác.
 - **Thiếu hình.** Bản "compress" thay mọi hình bằng ảnh 1×1, nên 14 câu cần hình ER không làm được: 4, 12, 96, 118,
   120–122, 148–153, 155.
 
