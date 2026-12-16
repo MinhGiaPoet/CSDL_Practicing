@@ -15,8 +15,8 @@ Bạn gửi link ngày 16/12/2026. Thư mục gồm:
 - **README của repo đó** có hai video YouTube: "Ôn thi" (https://youtu.be/cBExdZWpOHY) và "Dạng chuẩn hóa 1NF, 2NF, 3NF"
   (https://youtu.be/TKYd6gKF2Cc). Claude không mở được YouTube nên chưa biết nội dung.
 - **Thông tin file PDF:** 53 trang, tạo ngày 14/01/2015 bằng LibreOffice. Người soạn không rõ (trường tác giả chỉ ghi "HK").
-- **Có lẽ không phải đề PTIT.** Ví dụ dùng Tp.HCM, Vũng Tàu, SQL Server (`TOP`, `cột = biểu thức`), giống các bộ câu hỏi lưu
-  hành trên mạng. Đây là suy đoán từ nội dung, chưa kiểm được.
+- **Tài liệu của anh chị khóa trên, không phải của cô** (bạn xác nhận 16/12/2026). Ví dụ trong đề dùng Tp.HCM, Vũng Tàu và
+  cú pháp SQL Server (`TOP`, `cột = biểu thức`), khác văn đề DB-Lab của cô.
 - **Không trùng** câu nào với bộ 345 câu trong `ChuongTrinhCu/`.
 - **Thiếu hình.** Bản "compress" thay mọi hình bằng ảnh 1×1, nên 14 câu cần hình ER không làm được: 4, 12, 96, 118,
   120–122, 148–153, 155.

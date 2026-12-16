@@ -155,8 +155,8 @@ Các câu theo giai đoạn của ngân hàng 345 câu:
 
 ### 6b. Bộ 250 câu có đáp án
 
-Thư mục `TaiLieuThamKhao/TracNghiem250/`, bạn gửi link 16/12/2026. File PDF gốc lấy từ repo công khai Thunga269/CSDL_PTIT,
-làm năm 2015 và có lẽ không phải đề PTIT. Ghi chú đầy đủ ở `GhiChu.md` trong thư mục đó.
+Thư mục `TaiLieuThamKhao/TracNghiem250/`, bạn gửi link 16/12/2026. Đây là tài liệu của anh chị khóa trên (repo công khai
+Thunga269/CSDL_PTIT, file làm năm 2015), không phải của cô. Ghi chú đầy đủ ở `GhiChu.md` trong thư mục đó.
 
 | Nguồn | Nội dung | Lời giải | Giai đoạn |
 |---|---|---|---|

@@ -40,8 +40,8 @@ Repo ôn tập môn Cơ sở dữ liệu (PTIT) của người dùng. Trao đổ
 - `TaiLieuThamKhao/ChuongTrinhCu/` (thêm 16/12/2026): giáo trình 2006, ngân hàng đề trắc nghiệm hệ ĐHTX 345 câu (không đáp án)
   và 12 slide khóa trước chép từ repo công khai huyinit/CSDL-PTIT. Đây là chương trình cũ: chỉ dùng để luyện thêm, bỏ phần
   ngoài chương trình mới, đổi thuật ngữ cũ sang thuật ngữ slide của cô; chi tiết trong `GhiChu_ChuongTrinhCu.md` ở đó.
-  `TaiLieuThamKhao/TracNghiem250/` (thêm 16/12/2026): 250 câu trắc nghiệm có đáp án tô đỏ (repo công khai Thunga269/CSDL_PTIT,
-  file 2015, có lẽ không phải đề PTIT), chép thành `TracNghiem250_DapAn.md` có giai đoạn A–I. Claude đã kiểm: đáp án gốc
+  `TaiLieuThamKhao/TracNghiem250/` (thêm 16/12/2026): 250 câu trắc nghiệm có đáp án tô đỏ của anh chị khóa trên
+  (repo công khai Thunga269/CSDL_PTIT, file 2015; không phải của cô), chép thành `TracNghiem250_DapAn.md` có giai đoạn A–I. Claude đã kiểm: đáp án gốc
   sai 7 câu, đề lỗi 8 câu, mất hình 14 câu (ghi ở từng câu). File `.md` sinh từ `nguon/taoNganHang.py`, sửa ở script.
 - Repo đã để private (từ 12/2026), nhưng vẫn không đưa lên họ tên, mã SV, IP, điểm từng người của bạn cùng lớp. File có
   dữ liệu như vậy (ví dụ `exam_result_*.xlsx`) thì chỉ trích nội dung học, ẩn danh, bằng script như
