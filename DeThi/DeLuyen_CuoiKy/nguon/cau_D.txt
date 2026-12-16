@@ -1,0 +1,436 @@
+%% Giai đoạn D: đại số quan hệ, ràng buộc (slide 06, file 07). Cú pháp xem đầu cau_A.txt.
+%% Phong cách đề Test 2 (HUONG_DAN_RA_DE.md mục 2–4): liệt kê lược đồ trước, yêu cầu sau; mỗi phương án sai dính đúng một lỗi D1–D14.
+
+%% ======================= D-bt: chọn, chiếu, kết (10)
+@@ D-bt | Test 2 câu 1, đổi cách viết; lỗi D2, D1, D13
+STUDENT(SID, Name, Major, GPA): thông tin sinh viên. CLUB(ClubID, ClubName): thông tin câu lạc bộ. MEMBER(SID, ClubID): sinh viên tham gia câu lạc bộ; SID tham chiếu tới SID của STUDENT, ClubID tham chiếu tới ClubID của CLUB.
+Lấy Name của sinh viên có GPA ≥ 3.5 tham gia câu lạc bộ có ClubName = 'AI'.
++ `π_{Name}(σ_{GPA≥3.5}(STUDENT) ⋈ MEMBER ⋈ σ_{ClubName='AI'}(CLUB))`
+- `π_{Name}(σ_{GPA≥3.5 ∧ ClubName='AI'}(STUDENT) ⋈ MEMBER ⋈ CLUB)`
+- `σ_{GPA≥3.5}(π_{Name}(STUDENT ⋈ MEMBER ⋈ σ_{ClubName='AI'}(CLUB)))`
+- `π_{Name}(σ_{GPA≥3.5}(STUDENT) ⋈ σ_{ClubName='AI'}(CLUB))`
+= σ trên STUDENT không có cột ClubName (D2); σ đặt ngoài π khi GPA đã bị chiếu mất (D1); thiếu MEMBER thì STUDENT ⋈ CLUB không có cột chung, thành tích Đề-các (D13).
+
+@@ D-bt | Test 2 câu 53 (lỗi Dept thay Major); lỗi D9, D2, D1
+STUDENT(SID, Name, Major, GPA); COURSE(CID, Title, Dept, Credits); ENROLL(SID, CID, Semester, Grade), SID tham chiếu STUDENT, CID tham chiếu COURSE.
+Lấy Title của các môn mà sinh viên ngành (Major) 'CS' đăng ký trong học kỳ '2025_Fall'.
++ `π_{Title}(σ_{Major='CS'}(STUDENT) ⋈ σ_{Semester='2025_Fall'}(ENROLL) ⋈ COURSE)`
+- `π_{Title}(STUDENT ⋈ σ_{Semester='2025_Fall'}(ENROLL) ⋈ σ_{Dept='CS'}(COURSE))`
+- `π_{Title}(STUDENT ⋈ σ_{Major='CS' ∧ Semester='2025_Fall'}(ENROLL) ⋈ COURSE)`
+- `σ_{Semester='2025_Fall'}(π_{Title}(σ_{Major='CS'}(STUDENT) ⋈ ENROLL ⋈ COURSE))`
+= Ngành của sinh viên là Major (không phải Dept của môn); ENROLL không có Major; σ ngoài π khi Semester đã mất.
+
+@@ D-bt | Test 2 câu 10 (lớp đúng 47%, câu sai nhiều thứ hai)
+INSTRUCTOR(IID, IName, Office); COURSE(CID, Title, Dept, Credits); TEACH(IID, CID, Semester), IID tham chiếu INSTRUCTOR, CID tham chiếu COURSE.
+Lấy IName của giảng viên dạy ít nhất một môn có Credits ≥ 4.
++ `π_{IName}(INSTRUCTOR ⋈ TEACH ⋈ σ_{Credits≥4}(COURSE))`
+- `σ_{Credits≥4}(π_{IName}(INSTRUCTOR ⋈ TEACH ⋈ COURSE))`
+- `π_{IName}(INSTRUCTOR ⋈ TEACH ⋈ π_{Credits≥4}(COURSE))`
+- `π_{IName}(INSTRUCTOR ⋈ σ_{Credits≥4}(COURSE))`
+= Lỗi lần lượt: đảo σ và π (D1, lỗi lớp chọn nhiều nhất ở câu gốc); đặt điều kiện vào π (D14); thiếu bảng TEACH (D13).
+
+@@ D-bt | Claude soạn theo phong cách Test 2 (lược đồ thư viện); lỗi D4, D13, thừa cột
+READER(RID, RName, Faculty): độc giả. BOOK(BookID, Title, Genre): sách. BORROW(RID, BookID, BorrowDate): lượt mượn; RID tham chiếu READER, BookID tham chiếu BOOK.
+Lấy RName của độc giả khoa 'ATTT' đã từng mượn sách thể loại 'Database'.
++ `π_{RName}(σ_{Faculty='ATTT'}(READER) ⋈ BORROW ⋈ σ_{Genre='Database'}(BOOK))`
+- `π_{RName}(σ_{Faculty='ATTT' ∨ Genre='Database'}(READER ⋈ BORROW ⋈ BOOK))`
+- `π_{RName}(σ_{Faculty='ATTT'}(READER) × σ_{Genre='Database'}(BOOK))`
+- `π_{RName, Genre}(σ_{Faculty='ATTT'}(READER) ⋈ BORROW ⋈ σ_{Genre='Database'}(BOOK))`
+= Dùng ∨ thay ∧; bỏ BORROW nên ghép mọi độc giả ATTT với mọi sách Database; chiếu thừa cột Genre làm kết quả khác lược đồ yêu cầu.
+
+@@ D-bt | Test 2 câu 6 (lỗi σ trên ADVISE), đổi yêu cầu
+STUDENT(SID, Name, Major, GPA); ADVISE(SID, IID): giảng viên IID cố vấn sinh viên SID, SID tham chiếu STUDENT.
+Lấy (SID, Name) của các sinh viên do giảng viên IID = 'I01' cố vấn.
++ `π_{SID, Name}(STUDENT ⋈ σ_{IID='I01'}(ADVISE))`
+- `π_{SID, Name}(σ_{IID='I01'}(STUDENT) ⋈ ADVISE)`
+- `σ_{IID='I01'}(π_{SID, Name}(STUDENT ⋈ ADVISE))`
+- `π_{SID, Name}(σ_{IID='I01'}(ADVISE))`
+= STUDENT không có IID (D2); σ sau π khi IID đã mất (D1); ADVISE không có Name (D13).
+
+@@ D-bt | Test 2 câu 19 (lỗi D13), câu 49 (lớp đúng 69%)
+COURSE(CID, Title, Dept, Credits) (giả sử Title là duy nhất); PREREQ(CID, PreCID): môn PreCID là môn tiên quyết của môn CID, cả hai tham chiếu CID của COURSE.
+Lấy Title của các môn là môn tiên quyết của môn có Title = 'Database'.
++ `π_{C2.Title}(σ_{C1.Title='Database'}(ρ_{C1}(COURSE)) ⋈_{C1.CID=PREREQ.CID} PREREQ ⋈_{PREREQ.PreCID=C2.CID} ρ_{C2}(COURSE))`
+- `π_{Title}(σ_{Title='Database'}(COURSE) ⋈ PREREQ)`
+- `π_{C2.Title}(σ_{C1.Title='Database'}(ρ_{C1}(COURSE)) ⋈_{C1.CID=PREREQ.PreCID} PREREQ ⋈_{PREREQ.CID=C2.CID} ρ_{C2}(COURSE))`
+- `π_{C1.Title}(σ_{C1.Title='Database'}(ρ_{C1}(COURSE)) ⋈_{C1.CID=PREREQ.CID} PREREQ ⋈_{PREREQ.PreCID=C2.CID} ρ_{C2}(COURSE))`
+= Cần hai bản sao COURSE (một cho môn Database, một cho môn tiên quyết). Phương án 3 đảo chiều nên ra các môn **nhận** Database làm tiên quyết; phương án 4 chiếu nhầm C1 nên chỉ ra 'Database'; phương án 2 cũng chỉ ra 'Database'.
+
+@@ D-bt | Claude soạn theo phong cách Test 2; lỗi D2, D5, D9
+COURSE(CID, Title, Dept, Credits); ENROLL(SID, CID, Semester, Grade), CID tham chiếu COURSE.
+Lấy CID của các môn khoa (Dept) 'CS' có ít nhất một lượt đăng ký đạt Grade = 'A'.
++ `π_{CID}(σ_{Dept='CS'}(COURSE) ⋈ σ_{Grade='A'}(ENROLL))`
+- `π_{CID}(σ_{Dept='CS' ∧ Grade='A'}(COURSE))`
+- `π_{CID}(σ_{Dept='CS'}(COURSE)) ∪ π_{CID}(σ_{Grade='A'}(ENROLL))`
+- `π_{CID}(σ_{Dept≠'CS'}(COURSE) ⋈ σ_{Grade='A'}(ENROLL))`
+= COURSE không có Grade; ∪ lấy môn thỏa **một trong hai** điều kiện (cần ⋈ hoặc ∩); đổi = thành ≠.
+
+@@ D-bt | Test 2 câu 12, 17 (dạng "lấy X có Z"); lỗi D2, D13, D9
+STUDENT(SID, Name, Major, GPA); COURSE(CID, Title, Dept, Credits); ENROLL(SID, CID, Semester, Grade).
+Lấy Name của các sinh viên đã đăng ký môn có Title = 'AI'.
++ `π_{Name}(STUDENT ⋈ ENROLL ⋈ σ_{Title='AI'}(COURSE))`
+- `π_{Name}(STUDENT ⋈ σ_{Title='AI'}(ENROLL))`
+- `π_{Name}(σ_{Title='AI'}(STUDENT ⋈ COURSE))`
+- `π_{Name}(STUDENT ⋈ ENROLL ⋈ σ_{Title≠'AI'}(COURSE))`
+= ENROLL không có Title; thiếu ENROLL thì STUDENT ⋈ COURSE là tích Đề-các (mọi sinh viên); đổi = thành ≠.
+
+@@ D-bt | Claude soạn theo slide 06 tr.32–36 (kết tự nhiên và tích)
+STUDENT(SID, Name, Major, GPA); COURSE(CID, Title, Dept, Credits); ENROLL(SID, CID, Semester, Grade).
+Lấy các cặp (Name, Title) sao cho sinh viên Name bị điểm 'F' ở môn Title.
++ `π_{Name, Title}(STUDENT ⋈ σ_{Grade='F'}(ENROLL) ⋈ COURSE)`
+- `π_{Name, Title}(STUDENT × σ_{Grade='F'}(ENROLL) × COURSE)`
+- `π_{Name}(STUDENT ⋈ σ_{Grade='F'}(ENROLL)) × π_{Title}(COURSE)`
+- `π_{Name, Title}(σ_{Grade='F'}(STUDENT ⋈ COURSE))`
+= Tích không có điều kiện ghép sinh viên với mọi môn; phương án 3 ghép sinh viên bị F với **mọi** môn; phương án 4 thiếu ENROLL (STUDENT không có Grade).
+
+@@ D-bt | Test 2 câu 45, 63 (dạng chọn + chiếu), đổi đề
+STUDENT(SID, Name, Major, GPA).
+Lấy (SID, Name) của sinh viên ngành 'IS' có GPA từ 2.0 đến 3.0 (tính cả hai đầu).
++ `π_{SID, Name}(σ_{Major='IS' ∧ GPA≥2.0 ∧ GPA≤3.0}(STUDENT))`
+- `π_{SID, Name}(σ_{Major='IS' ∨ (GPA≥2.0 ∧ GPA≤3.0)}(STUDENT))`
+- `σ_{Major='IS' ∧ GPA≥2.0 ∧ GPA≤3.0}(π_{SID, Name}(STUDENT))`
+- `π_{SID, Name}(σ_{Major='IS' ∧ GPA>2.0 ∧ GPA<3.0}(STUDENT))`
+= ∨ thay ∧ (D4); σ sau π (D1); bỏ hai đầu mút (D9).
+
+%% ======================= D-hieu: KHÔNG, CHƯA, CHỈ (10)
+@@ D-hieu | Test 2 câu 2, 3 (lỗi D6, D7)
+STUDENT(SID, Name, Major, GPA); ENROLL(SID, CID, Semester, Grade), SID tham chiếu STUDENT.
+Lấy SID của sinh viên **KHÔNG** đăng ký môn nào trong học kỳ '2025_Spring' (kể cả sinh viên chưa đăng ký môn nào).
++ `π_{SID}(STUDENT) − π_{SID}(σ_{Semester='2025_Spring'}(ENROLL))`
+- `π_{SID}(ENROLL) − π_{SID}(σ_{Semester='2025_Spring'}(ENROLL))`
+- `π_{SID}(σ_{Semester='2025_Spring'}(ENROLL)) − π_{SID}(STUDENT)`
+- `π_{SID}(σ_{Semester≠'2025_Spring'}(ENROLL))`
+= "Tất cả" phải lấy từ bảng gốc STUDENT (D7: lấy từ ENROLL bỏ sót sinh viên chưa đăng ký gì); phép hiệu đảo chiều luôn rỗng (D6); có đăng ký kỳ khác không có nghĩa là không đăng ký Spring.
+
+@@ D-hieu | Test 2 câu 47 (lỗi D7), câu 57 (lỗi D6)
+COURSE(CID, Title, Dept, Credits); ENROLL(SID, CID, Semester, Grade), CID tham chiếu COURSE.
+Lấy CID của các môn khoa 'CS' **CHƯA** có sinh viên nào đăng ký.
++ `π_{CID}(σ_{Dept='CS'}(COURSE)) − π_{CID}(ENROLL)`
+- `π_{CID}(ENROLL) − π_{CID}(σ_{Dept='CS'}(COURSE))`
+- `π_{CID}(σ_{Dept='CS'}(COURSE)) ∩ π_{CID}(ENROLL)`
+- `π_{CID}(σ_{Dept='CS'}(COURSE ⋈ ENROLL)) − π_{CID}(ENROLL)`
+= Đảo chiều hiệu (D6); ∩ thay − cho ra môn đã có người đăng ký (D5); lấy "tất cả" từ bảng kết nên luôn rỗng (D7).
+
+@@ D-hieu | Test 2 câu 11 (dạng CHỈ)
+COURSE(CID, Title, Dept, Credits); ENROLL(SID, CID, Semester, Grade).
+Lấy SID của sinh viên đã đăng ký ít nhất một môn và **CHỈ** đăng ký các môn của khoa 'CS'.
++ `π_{SID}(ENROLL) − π_{SID}(ENROLL ⋈ σ_{Dept≠'CS'}(COURSE))`
+- `π_{SID}(ENROLL ⋈ σ_{Dept='CS'}(COURSE))`
+- `π_{SID}(ENROLL ⋈ σ_{Dept='CS'}(COURSE)) ∩ π_{SID}(ENROLL ⋈ σ_{Dept≠'CS'}(COURSE))`
+- `π_{SID}(ENROLL ⋈ σ_{Dept≠'CS'}(COURSE)) − π_{SID}(ENROLL)`
+= "CHỈ" = có đăng ký, trừ đi những ai có môn ngoài CS. Phương án 2 vẫn giữ người học thêm môn khoa khác; phương án 3 là người học cả hai loại; phương án 4 luôn rỗng.
+
+@@ D-hieu | Claude soạn (lược đồ thư viện); lỗi D6, D12, D7
+BOOK(BookID, Title, Genre); BORROW(RID, BookID, BorrowDate), BookID tham chiếu BOOK.
+Lấy BookID của các sách **CHƯA TỪNG** được mượn.
++ `π_{BookID}(BOOK) − π_{BookID}(BORROW)`
+- `π_{BookID}(BORROW) − π_{BookID}(BOOK)`
+- `π_{BookID}(σ_{BorrowDate IS NULL}(BORROW))`
+- `π_{BookID}(BOOK ⋈ BORROW) − π_{BookID}(BORROW)`
+= Sách chưa mượn không có bộ nào trong BORROW, nên không thể tìm bằng điều kiện NULL trên BORROW (D12). Phương án 2 (hiệu đảo chiều) và phương án 4 (lấy "tất cả" từ bảng kết) luôn rỗng.
+
+@@ D-hieu | Claude soạn; bẫy tên không duy nhất (HUONG_DAN_RA_DE mục 7 bước 5)
+STUDENT(SID, Name, Major, GPA) (Name có thể trùng nhau); MEMBER(SID, ClubID), SID tham chiếu STUDENT.
+Lấy Name của các sinh viên **KHÔNG** tham gia câu lạc bộ nào.
++ `π_{Name}(STUDENT ⋈ (π_{SID}(STUDENT) − π_{SID}(MEMBER)))`
+- `π_{Name}(STUDENT) − π_{Name}(STUDENT ⋈ MEMBER)`
+- `π_{Name}(STUDENT ⋈ MEMBER)`
+- `π_{Name}(σ_{ClubID IS NULL}(STUDENT ⋈ MEMBER))`
+= Phải trừ trên khóa SID rồi mới lấy Name. Trừ trên Name sẽ loại nhầm sinh viên không tham gia nhưng trùng tên với người có tham gia. Kết tự nhiên không sinh NULL nên phương án 4 rỗng.
+
+@@ D-hieu | Test 2 câu 21 (lớp đúng 72%), đổi lược đồ
+INSTRUCTOR(IID, IName, Office); TEACH(IID, CID, Semester), IID tham chiếu INSTRUCTOR.
+Lấy IID của các giảng viên **KHÔNG** dạy môn nào trong học kỳ '2025_Fall'.
++ `π_{IID}(INSTRUCTOR) − π_{IID}(σ_{Semester='2025_Fall'}(TEACH))`
+- `π_{IID}(σ_{Semester≠'2025_Fall'}(TEACH))`
+- `π_{IID}(TEACH) − π_{IID}(σ_{Semester='2025_Fall'}(TEACH))`
+- `π_{IID}(INSTRUCTOR) ∩ π_{IID}(σ_{Semester='2025_Fall'}(TEACH))`
+= Dạy kỳ khác không loại trừ việc dạy kỳ Fall; lấy "tất cả" từ TEACH bỏ sót giảng viên chưa dạy gì (D7); ∩ thay − (D5).
+
+@@ D-hieu | Test 2 câu 7
+Cho R(A, B) và S(B). Biểu thức nào cho các bộ của R có giá trị B **không** xuất hiện trong S?
++ `R − π_{A,B}(R ⋈ S)`
+- `σ_{B∉S}(R)`
+- `R − S`
+- `π_{A}(R) − S`
+= R ⋈ S là các bộ của R có B khớp trong S; trừ đi phần đó. Đại số quan hệ không có điều kiện "∈/∉ quan hệ" trong σ (D14); R − S và π_A(R) − S không khả hợp.
+
+@@ D-hieu | Test 2 câu 25, 41 (dạng "nhưng KHÔNG")
+ENROLL(SID, CID, Semester, Grade).
+Lấy SID của sinh viên đăng ký môn 'C001' nhưng **KHÔNG** đăng ký môn 'C002'.
++ `π_{SID}(σ_{CID='C001'}(ENROLL)) − π_{SID}(σ_{CID='C002'}(ENROLL))`
+- `π_{SID}(σ_{CID='C001' ∧ CID≠'C002'}(ENROLL))`
+- `π_{SID}(σ_{CID='C002'}(ENROLL)) − π_{SID}(σ_{CID='C001'}(ENROLL))`
+- `π_{SID}(σ_{CID='C001'}(ENROLL)) ∩ π_{SID}(σ_{CID='C002'}(ENROLL))`
+= Điều kiện σ chỉ xét từng bộ, nên phương án 2 cho mọi sinh viên học C001; phương án 3 đảo chiều; phương án 4 là học cả hai.
+
+@@ D-hieu | Test 2 câu 26 (lỗi D12), câu 73 (lỗi D10)
+COURSE(CID, Title, Dept, Credits) (giả sử Title là duy nhất); PREREQ(CID, PreCID): PreCID là môn tiên quyết của CID.
+Lấy Title của các môn **không có** môn tiên quyết nào.
++ `π_{Title}(COURSE ⋈ (π_{CID}(COURSE) − π_{CID}(PREREQ)))`
+- `π_{Title}(COURSE ⋈ (π_{CID}(COURSE) − ρ_{CID}(π_{PreCID}(PREREQ))))`
+- `π_{Title}(COURSE ⋈ σ_{PreCID IS NULL}(PREREQ))`
+- `π_{Title}(COURSE) − π_{CID}(PREREQ)`
+= Môn có tiên quyết là các CID xuất hiện ở cột CID của PREREQ. Phương án 2 ra các môn không là tiên quyết của môn nào; phương án 3 là bẫy NULL; phương án 4 không khả hợp (Title với CID).
+
+@@ D-hieu | file 07 phần A–B (dạng "không có … nào"), Claude soạn
+STUDENT(SID, Name, Major, GPA); CLUB(ClubID, ClubName); MEMBER(SID, ClubID).
+Lấy ClubID của các câu lạc bộ **không có** thành viên nào có GPA < 2.0 (câu lạc bộ chưa có thành viên cũng tính).
++ `π_{ClubID}(CLUB) − π_{ClubID}(MEMBER ⋈ σ_{GPA<2.0}(STUDENT))`
+- `π_{ClubID}(MEMBER ⋈ σ_{GPA≥2.0}(STUDENT))`
+- `π_{ClubID}(MEMBER) − π_{ClubID}(MEMBER ⋈ σ_{GPA<2.0}(STUDENT))`
+- `π_{ClubID}(CLUB) − π_{ClubID}(σ_{GPA<2.0}(STUDENT))`
+= Phương án 2 là "có ít nhất một thành viên GPA ≥ 2.0"; phương án 3 bỏ sót câu lạc bộ chưa có thành viên (D7); phương án 4 chiếu ClubID từ STUDENT không có cột này.
+
+%% ======================= D-giao: cả hai, đúng một, ít nhất hai (7)
+@@ D-giao | Test 2 câu 15 (lỗi D3, D5)
+ENROLL(SID, CID, Semester, Grade).
+Lấy SID của sinh viên đăng ký **CẢ HAI** môn 'C001' và 'C002'.
++ `π_{SID}(σ_{CID='C001'}(ENROLL)) ∩ π_{SID}(σ_{CID='C002'}(ENROLL))`
+- `π_{SID}(σ_{CID='C001' ∧ CID='C002'}(ENROLL))`
+- `π_{SID}(σ_{CID='C001'}(ENROLL)) ∪ π_{SID}(σ_{CID='C002'}(ENROLL))`
+- `π_{SID}(σ_{CID='C001' ∨ CID='C002'}(ENROLL))`
+= ∧ trên cùng một cột luôn rỗng (D3); ∪ và ∨ cho người học ít nhất một trong hai.
+
+@@ D-giao | Test 2 câu 22 (lỗi D3); bẫy tên không duy nhất
+STUDENT(SID, Name, Major, GPA) (Name có thể trùng); CLUB(ClubID, ClubName); MEMBER(SID, ClubID).
+Lấy Name của sinh viên tham gia **CẢ HAI** câu lạc bộ 'AI' và 'Robotics'.
++ `π_{Name}(STUDENT ⋈ (π_{SID}(MEMBER ⋈ σ_{ClubName='AI'}(CLUB)) ∩ π_{SID}(MEMBER ⋈ σ_{ClubName='Robotics'}(CLUB))))`
+- `π_{Name}(STUDENT ⋈ MEMBER ⋈ σ_{ClubName='AI' ∧ ClubName='Robotics'}(CLUB))`
+- `π_{Name}(STUDENT ⋈ MEMBER ⋈ σ_{ClubName='AI'}(CLUB)) ∩ π_{Name}(STUDENT ⋈ MEMBER ⋈ σ_{ClubName='Robotics'}(CLUB))`
+- `π_{Name}(STUDENT ⋈ (π_{SID}(MEMBER ⋈ σ_{ClubName='AI'}(CLUB)) ∪ π_{SID}(MEMBER ⋈ σ_{ClubName='Robotics'}(CLUB))))`
+= Giao phải làm trên SID rồi kết lấy tên. Giao trên Name sai khi hai người trùng tên, mỗi người ở một câu lạc bộ. ∧ trên cùng cột luôn rỗng; ∪ là "ít nhất một".
+
+@@ D-giao | Test 2 câu 9 (dạng ĐÚNG 1 trong 2)
+ENROLL(SID, CID, Semester, Grade). Đặt A = π_{SID}(σ_{CID='C001'}(ENROLL)), B = π_{SID}(σ_{CID='C002'}(ENROLL)).
+Lấy SID của sinh viên đăng ký **ĐÚNG MỘT** trong hai môn 'C001', 'C002'.
++ `(A ∪ B) − (A ∩ B)`
+- `A ∪ B`
+- `A − B`
+- `(A ∪ B) ∩ (A ∩ B)`
+= Đúng một = ít nhất một trừ đi cả hai. A − B bỏ sót người chỉ học C002; phương án 4 bằng A ∩ B.
+
+@@ D-giao | Test 2 câu 51 (lỗi D11)
+ENROLL(SID, CID, Semester, Grade).
+Lấy SID của sinh viên đăng ký **ÍT NHẤT HAI** môn khác nhau.
++ `π_{E1.SID}(ρ_{E1}(ENROLL) ⋈_{E1.SID=E2.SID ∧ E1.CID≠E2.CID} ρ_{E2}(ENROLL))`
+- `π_{E1.SID}(ρ_{E1}(ENROLL) ⋈_{E1.SID=E2.SID} ρ_{E2}(ENROLL))`
+- `π_{E1.SID}(ρ_{E1}(ENROLL) ⋈_{E1.SID=E2.SID ∧ E1.CID=E2.CID} ρ_{E2}(ENROLL))`
+- `π_{SID}(ENROLL)`
+= Tự kết cần điều kiện hai môn khác nhau; thiếu nó thì mỗi bộ tự ghép với chính nó, ra mọi sinh viên có đăng ký (giống phương án 4).
+
+@@ D-giao | Test 2 câu 55 (lỗi D8), Claude soạn lại
+INSTRUCTOR(IID, IName, Office); TEACH(IID, CID, Semester); ADVISE(SID, IID).
+Lấy IID của giảng viên dạy môn 'C001' **HOẶC** cố vấn ít nhất một sinh viên.
++ `π_{IID}(σ_{CID='C001'}(TEACH)) ∪ π_{IID}(ADVISE)`
+- `π_{IID}(σ_{CID='C001'}(TEACH)) ∩ π_{IID}(ADVISE)`
+- `π_{IID}(σ_{CID='C001'}(TEACH)) ∪ π_{SID}(ADVISE)`
+- `π_{IID}(σ_{CID='C001'}(TEACH) ⋈ ADVISE)`
+= "Hoặc" → ∪. ∩ và ⋈ (kết theo IID) đều cho giảng viên thỏa **cả hai**; hợp IID với SID là không khả hợp về nghĩa (D8).
+
+@@ D-giao | Claude soạn (lược đồ thư viện); lỗi D3, D4, D5
+BORROW(RID, BookID, BorrowDate).
+Lấy RID của độc giả đã mượn **cả** sách 'B01' **và** sách 'B02'.
++ `π_{RID}(σ_{BookID='B01'}(BORROW)) ∩ π_{RID}(σ_{BookID='B02'}(BORROW))`
+- `π_{RID}(σ_{BookID='B01' ∧ BookID='B02'}(BORROW))`
+- `π_{RID}(σ_{BookID='B01' ∨ BookID='B02'}(BORROW))`
+- `π_{RID}(σ_{BookID='B01'}(BORROW)) − π_{RID}(σ_{BookID='B02'}(BORROW))`
+= ∧ trên cùng cột luôn rỗng; ∨ cho người mượn một trong hai; − cho người mượn B01 mà không mượn B02.
+
+@@ D-giao | slide 06 tr.47, 52 (đổi tên để tự kết); Test 2 câu 24
+STUDENT(SID, Name, Major, GPA).
+Lấy các cặp (SID1, SID2) của **hai sinh viên khác nhau cùng ngành**, mỗi cặp chỉ xuất hiện một lần.
++ `π_{S1.SID, S2.SID}(ρ_{S1}(STUDENT) ⋈_{S1.Major=S2.Major ∧ S1.SID<S2.SID} ρ_{S2}(STUDENT))`
+- `π_{S1.SID, S2.SID}(ρ_{S1}(STUDENT) ⋈_{S1.Major=S2.Major} ρ_{S2}(STUDENT))`
+- `π_{S1.SID, S2.SID}(ρ_{S1}(STUDENT) ⋈_{S1.Major=S2.Major ∧ S1.SID≠S2.SID} ρ_{S2}(STUDENT))`
+- `π_{SID}(STUDENT ⋈ STUDENT)`
+= Thiếu điều kiện SID thì ghép mỗi người với chính mình; dùng ≠ thì cặp (a, b) và (b, a) đều xuất hiện; kết tự nhiên một quan hệ với chính nó không đổi tên chỉ ra lại chính nó.
+
+%% ======================= D-td: tương đương, SQL ↔ RA (4)
+@@ D-td | Test 2 câu 32, 5 (tính chất RA)
+Đẳng thức nào **luôn đúng** với mọi quan hệ khả hợp R, S?
++ `σ_θ(R ∪ S) = σ_θ(R) ∪ σ_θ(S)`
+- `π_{A}(R − S) = π_{A}(R) − π_{A}(S)`
+- `R − S = S − R`
+- `π_{A}(R ∩ S) = π_{A}(R) ∩ π_{A}(S)`
+= σ phân phối qua ∪. π không phân phối qua − và ∩: hai bộ khác nhau có thể trùng phần A (ví dụ R = {(1,x)}, S = {(1,y)}: π_A(R − S) = {1} nhưng π_A(R) − π_A(S) = ∅).
+
+@@ D-td | TN250 câu 99, 100, viết lại; slide 06 tr.37–39, 52
+Câu SQL `SELECT DISTINCT S.Name FROM STUDENT S, ENROLL E WHERE S.SID = E.SID AND E.Grade = 'A'` tương đương biểu thức nào?
++ `π_{Name}(STUDENT ⋈ σ_{Grade='A'}(ENROLL))`
+- `σ_{Grade='A'}(π_{Name}(STUDENT ⋈ ENROLL))`
+- `π_{Name}(STUDENT × σ_{Grade='A'}(ENROLL))`
+- `π_{Name}(σ_{Grade='A'}(STUDENT)) ⋈ ENROLL`
+= Mệnh đề FROM hai bảng + điều kiện S.SID = E.SID là phép kết; DISTINCT ứng với π (phép chiếu khử trùng, còn SQL thì không nếu thiếu DISTINCT). Thiếu điều kiện kết là tích Đề-các.
+
+@@ D-td | Test 2 câu 37
+Câu SQL nào tương ứng với biểu thức đại số quan hệ R ∪ S (R, S khả hợp)?
++ `SELECT * FROM R UNION SELECT * FROM S`
+- `SELECT * FROM R UNION ALL SELECT * FROM S`
+- `SELECT * FROM R, S`
+- `SELECT * FROM R JOIN S`
+= Phép hợp trong RA có ngữ nghĩa tập hợp (khử trùng) nên ứng với UNION; UNION ALL giữ bộ trùng.
+
+@@ D-td | Test 2 câu 23, 34
+Biểu thức nào **KHÔNG** tương đương với `σ_{A=1 ∧ B=2}(R)`?
++ `σ_{A=1}(R) ∪ σ_{B=2}(R)`
+- `σ_{A=1}(σ_{B=2}(R))`
+- `σ_{B=2}(σ_{A=1}(R))`
+- `σ_{A=1}(R) ∩ σ_{B=2}(R)`
+= σ_a(σ_b(E)) = σ_{a∧b}(E) và hai phép chọn giao hoán; ∩ cũng tương ứng với ∧. ∪ ứng với ∨ nên khác.
+
+%% ======================= D-pt: định nghĩa phép toán (4)
+@@ D-pt | TN250 câu 198, viết lại; slide 06 tr.25–28
+Những phép toán nào đòi hỏi hai quan hệ phải **khả hợp** (cùng số thuộc tính, miền tương ứng giống nhau)?
++ Hợp, giao, hiệu
+- Kết tự nhiên, tích Đề-các, chiếu
+- Chia, giao, tích Đề-các
+- Chọn, chiếu, đổi tên
+= Chỉ các phép tập hợp ∪, ∩, − cần khả hợp.
+
+@@ D-pt | slide 06 tr.32
+Quan hệ R có 3 thuộc tính và 4 bộ; S có 2 thuộc tính (tên khác với các thuộc tính của R) và 5 bộ. R × S có:
++ 5 thuộc tính, 20 bộ
+- 6 thuộc tính, 20 bộ
+- 5 thuộc tính, 9 bộ
+- 3 thuộc tính, 20 bộ
+= Tích Đề-các ghép mọi bộ của R với mọi bộ của S: bậc cộng lại (3 + 2), số bộ nhân lên (4 × 5).
+
+@@ D-pt | Test 2 câu 40
+Phép kết theta `R ⋈_θ S` được định nghĩa bằng:
++ `σ_θ(R × S)`
+- `π_θ(R × S)`
+- `σ_θ(R) × σ_θ(S)`
+- `σ_θ(R ∪ S)`
+= Kết theta là tích Đề-các rồi chọn theo điều kiện θ.
+
+@@ D-pt | slide 06 tr.52
+Theo slide, tập năm phép toán cơ sở của đại số quan hệ (mọi phép khác dẫn xuất được từ chúng) là:
++ σ, π, ×, ∪, −
+- σ, π, ⋈, ∩, ÷
+- σ, π, ×, ∩, ÷
+- ∪, ∩, −, ×, ÷
+= Ví dụ ∩ = R − (R − S), ⋈ = π(σ(×)), ÷ cũng biểu diễn qua π, ×, −.
+
+%% ======================= D-chia: phép chia, "tất cả" (6)
+@@ D-chia | GK104 Phần E5 (câu "mọi" → ÷); file 07 phần B
+COURSE(CID, Title, Dept, Credits); ENROLL(SID, CID, Semester, Grade).
+Lấy SID của sinh viên đã đăng ký **TẤT CẢ** các môn của khoa 'CS'.
++ `π_{SID,CID}(ENROLL) ÷ π_{CID}(σ_{Dept='CS'}(COURSE))`
+- `ENROLL ÷ π_{CID}(σ_{Dept='CS'}(COURSE))`
+- `π_{SID}(ENROLL ⋈ σ_{Dept='CS'}(COURSE))`
+- `π_{CID}(σ_{Dept='CS'}(COURSE)) ÷ π_{SID,CID}(ENROLL)`
+= Phải chiếu ENROLL về (SID, CID) trước khi chia, nếu không thương còn chứa Semester, Grade. Phương án 3 là "ít nhất một môn"; phương án 4 chia ngược.
+
+@@ D-chia | file 07 phần D; slide 06 tr.52
+Với R(A, B) và S(B), biểu thức nào bằng R ÷ S?
++ `π_{A}(R) − π_{A}((π_{A}(R) × S) − R)`
+- `π_{A}(R) − π_{A}(R − (π_{A}(R) × S))`
+- `π_{A}(R ⋈ S)`
+- `π_{A}(R) − π_{A}((π_{A}(R) × S) ∩ R)`
+= π_A(R) × S là mọi cặp "lẽ ra phải có"; trừ R đi được các cặp còn thiếu; những a có cặp thiếu bị loại.
+
+@@ D-chia | Claude soạn theo định nghĩa phép chia
+R(A, B) = {(a1, b1), (a1, b2), (a2, b1), (a3, b1), (a3, b2), (a3, b3)}; S(B) = {(b1), (b2)}. R ÷ S bằng:
++ {(a1), (a3)}
+- {(a1), (a2), (a3)}
+- {(a3)}
+- {(a2)}
+= a1 có cả b1, b2; a3 có b1, b2 (và thêm b3, không sao); a2 thiếu b2.
+
+@@ D-chia | Claude soạn (lược đồ thư viện); lỗi giống Test 2
+BOOK(BookID, Title, Genre); BORROW(RID, BookID, BorrowDate).
+Lấy RID của độc giả đã mượn **tất cả** các sách thể loại 'Database'.
++ `π_{RID,BookID}(BORROW) ÷ π_{BookID}(σ_{Genre='Database'}(BOOK))`
+- `π_{RID}(BORROW ⋈ σ_{Genre='Database'}(BOOK))`
+- `BORROW ÷ π_{BookID}(σ_{Genre='Database'}(BOOK))`
+- `π_{RID,BookID}(BORROW) ÷ π_{Genre}(σ_{Genre='Database'}(BOOK))`
+= Phương án 2 là "ít nhất một"; phương án 3 quên chiếu bỏ BorrowDate; phương án 4 chia cho thuộc tính Genre không có trong số bị chia.
+
+@@ D-chia | file 07 phần B (phân biệt "mọi" và "chỉ")
+SUPPLY(SID, PID): nhà cung cấp SID cung cấp mặt hàng PID; PART(PID, Color).
+Lấy SID của nhà cung cấp cung cấp **mọi** mặt hàng màu đỏ.
++ `π_{SID,PID}(SUPPLY) ÷ π_{PID}(σ_{Color='Red'}(PART))`
+- `π_{SID}(SUPPLY ⋈ σ_{Color='Red'}(PART))`
+- `π_{SID}(SUPPLY) − π_{SID}(SUPPLY ⋈ σ_{Color≠'Red'}(PART))`
+- `π_{SID}(SUPPLY) − π_{SID}(SUPPLY ⋈ σ_{Color='Red'}(PART))`
+= Phương án 3 là "CHỈ cung cấp hàng đỏ" (dùng −), khác "MỌI hàng đỏ" (dùng ÷); phương án 2 là "ít nhất một"; phương án 4 là "không cung cấp hàng đỏ nào".
+
+@@ D-chia | Claude soạn theo định nghĩa phép chia
+Nếu khoa 'CS' **không có** môn nào (π_{CID}(σ_{Dept='CS'}(COURSE)) rỗng) thì kết quả của `π_{SID,CID}(ENROLL) ÷ π_{CID}(σ_{Dept='CS'}(COURSE))` là:
++ Mọi SID có trong ENROLL
+- Rỗng
+- Mọi SID có trong STUDENT
+- Lỗi vì chia cho quan hệ rỗng
+= Theo định nghĩa π_A(R) − π_A((π_A(R) × S) − R): với S rỗng, phần trừ đi rỗng nên kết quả là π_SID(ENROLL) (điều kiện "với mọi môn CS" đúng hiển nhiên).
+
+%% ======================= D-dem: tính kết quả trên bảng nhỏ (3)
+@@ D-dem | Claude soạn theo slide 06 tr.33–34 | so
+Cho R(A, B) và S(B, C):
+
+{{bang RS.R}}
+
+{{bang RS.S}}
+
+Kết tự nhiên `R ⋈ S` có bao nhiêu bộ?
++ 3
+- 2
+- 4
+- 12
+= Kết theo B: hai bộ B = x của R ghép với (x, 10); bộ B = y ghép với (y, 20); bộ B = z không có cặp. 12 là số bộ của R × S.
+!dem RS SELECT * FROM R JOIN S ON R.B = S.B
+
+@@ D-dem | Claude soạn theo slide 06 tr.25–28
+Cho R(A, B) và T(A, B):
+
+{{bang RS.R}}
+
+{{bang RS.T}}
+
+Kết quả của `R − T` là:
++ (2, y), (3, x), (4, z)
+- (1, x)
+- (3, x), (4, z)
+- (2, y), (3, x), (4, z), (2, w), (5, y)
+= Chỉ bộ (1, x) có ở cả R và T. Bộ (2, y) khác (2, w) nên vẫn giữ lại (so sánh cả bộ, không chỉ A).
+!kq RS SELECT A, B FROM R EXCEPT SELECT A, B FROM T
+
+@@ D-dem | Claude soạn theo slide 06 tr.52 (phép hợp khử trùng) | so
+Với R, T như sau:
+
+{{bang RS.R}}
+
+{{bang RS.T}}
+
+Biểu thức `π_{B}(R) ∪ π_{B}(T)` cho bao nhiêu bộ?
++ 4
+- 3
+- 6
+- 7
+= π_B(R) = {x, y, z}, π_B(T) = {x, w, y}; hợp khử trùng còn {x, y, z, w}. 7 là đếm như UNION ALL.
+!dem RS SELECT B FROM R UNION SELECT B FROM T
+
+%% ======================= D-rb: ràng buộc bằng RA (3)
+@@ D-rb | slide 06 tr.43–46
+COURSE(CID, Title, Dept, Credits); ENROLL(SID, CID, Semester, Grade). Ràng buộc "mọi CID xuất hiện trong ENROLL phải có trong COURSE" được viết bằng đại số quan hệ là:
++ `π_{CID}(ENROLL) − π_{CID}(COURSE) = ∅`
+- `π_{CID}(COURSE) − π_{CID}(ENROLL) = ∅`
+- `π_{CID}(ENROLL) ∩ π_{CID}(COURSE) = ∅`
+- `ENROLL ⋈ COURSE = ∅`
+= Ràng buộc khóa ngoại: π_A(R) ⊆ π_B(S), tương đương π_A(R) − π_B(S) = ∅. Phương án 2 đòi mọi môn phải có người đăng ký.
+
+@@ D-rb | slide 06 tr.50 (bài 1), tr.49
+PC(Model, Speed, RAM, HDD, Price). Ràng buộc "một PC có tốc độ dưới 3.00 thì không được bán với giá trên $800" được viết là:
++ `σ_{Speed<3.00 ∧ Price>800}(PC) = ∅`
+- `σ_{Speed<3.00 ∨ Price>800}(PC) = ∅`
+- `σ_{Speed<3.00 ∧ Price≤800}(PC) = ∅`
+- `σ_{Speed≥3.00 ∧ Price>800}(PC) = ∅`
+= Với "nếu P thì Q", tình huống vi phạm là P ∧ ¬Q, và tập vi phạm phải rỗng.
+
+@@ D-rb | slide 06 tr.47–48
+Orders(OrderID, Customer). Ràng buộc "OrderID là khóa" được viết bằng đại số quan hệ là (R1, R2 là hai bản sao đổi tên của Orders):
++ `σ_{R1.OrderID=R2.OrderID ∧ R1.Customer≠R2.Customer}(R1 × R2) = ∅`
+- `σ_{R1.OrderID=R2.OrderID}(R1 × R2) = ∅`
+- `σ_{R1.OrderID≠R2.OrderID ∧ R1.Customer=R2.Customer}(R1 × R2) = ∅`
+- `σ_{OrderID=OrderID ∧ Customer≠Customer}(Orders × Orders) = ∅`
+= Không tồn tại hai bộ cùng OrderID mà khác nhau ở thuộc tính khác. Phương án 2 không bao giờ rỗng (mỗi bộ ghép với chính nó); phương án 4 thiếu ρ nên không so sánh được hai bộ.

@@ -21,6 +21,8 @@ Bản trước là lộ trình "học lại từ đầu" (16/10–08/12/2026), c
 - **Trắc nghiệm** theo thứ bậc ở đầu mục 1 `DeThi/NGUON_PRDP.md`:
   - hàng đầu là Phần A đề giữa kỳ (GK104) và hai bộ trắc nghiệm của trường (NH345, TN250);
   - Test 1–3 và nganHangA để luyện riêng từng chương.
+- **Đề tổng hợp:** 10 đề trắc nghiệm luyện cuối kỳ mã 301–310 (`DeThi/DeLuyen_CuoiKy/`), 40 câu rải đều A–I. Ba đề 301–303
+  phủ đủ mọi dạng câu; làm xen kẽ khi đã ôn qua vài giai đoạn, câu thuộc giai đoạn chưa ôn thì để sau.
 - **Cuối mỗi giai đoạn** có một đề ngắn kiểu đề thật.
   - Nguồn đề và cách tạo đề: `DeThi/NGUON_PRDP.md`.
   - Đáp án hệ thống (đủ câu) của Test 1–3 ở `DeThi/DapAnChinhThuc/`, kèm tỉ lệ lớp làm đúng từng câu.
@@ -215,3 +217,4 @@ Trắc nghiệm của trường: TN250 18 câu giai đoạn I (DDL, UPDATE/DELET
   không đổi.
 - 16/12/2026: thêm bộ 250 câu có đáp án (ký hiệu TN250). Coi NH345 và TN250 là trắc nghiệm của trường, xếp hàng đầu cùng
   Phần A đề giữa kỳ; Test 1–3 chuyển sang vai trò luyện theo chương (không phải tham khảo), chuyển sang `DeThi/TracNghiemTruong/`; dòng "Trắc nghiệm của trường" dưới mỗi giai đoạn. Tiến độ không đổi.
+- 16/12/2026: thêm 10 đề trắc nghiệm luyện cuối kỳ mã 301–310 (`DeThi/DeLuyen_CuoiKy/`). Tiến độ không đổi.

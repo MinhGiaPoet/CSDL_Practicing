@@ -1,0 +1,363 @@
+%% Giai đoạn C: mô hình quan hệ, ánh xạ ER → quan hệ (slide 05). Cú pháp xem đầu cau_A.txt.
+%% Quy ước viết lược đồ như đề Test 1: PK = khóa chính, FK→X = khóa ngoại tham chiếu bảng X.
+
+%% ======================= C-axlk: ánh xạ liên kết nhị phân (10)
+@@ C-axlk | Test 1 DM_000026 (lớp đúng 92%), viết lại bằng lời
+ERD: DEPARTMENT(DeptID, DeptName) — WORKS_IN (1:N, thuộc tính SinceDate) — EMPLOYEE(EmpID, EmpName). Mỗi nhân viên thuộc **đúng một** phòng; một phòng có nhiều nhân viên. Ánh xạ đúng là:
++ DEPARTMENT(DeptID PK, DeptName); EMPLOYEE(EmpID PK, EmpName, DeptID FK→DEPARTMENT NOT NULL, SinceDate)
+- DEPARTMENT(DeptID PK, DeptName, EmpID FK→EMPLOYEE); EMPLOYEE(EmpID PK, EmpName, SinceDate)
+- DEPARTMENT(DeptID PK, DeptName); EMPLOYEE(EmpID PK, EmpName); WORKS_IN(DeptID FK, EmpID FK, SinceDate, PK(DeptID, EmpID))
+- DEPARTMENT(DeptID PK, DeptName); EMPLOYEE(EmpID PK, EmpName, DeptID FK→DEPARTMENT, SinceDate), DeptID cho phép NULL
+= 1:N: khóa ngoại và thuộc tính của liên kết đặt ở phía N; nhân viên tham gia toàn bộ nên DeptID NOT NULL. Không cần bảng mới (slide 05 tr.28).
+
+@@ C-axlk | Test 1 DO_000029 (lớp đúng 97%) và ERD MAPPING_719370 (lớp đúng 72%)
+ERD: CITIZEN(CID, Name) — HOLDS (1:1) — PASSPORT(PassportNo, IssueDate). Mỗi hộ chiếu thuộc đúng một công dân; một công dân có nhiều nhất một hộ chiếu, có thể chưa có. Ánh xạ đúng là:
++ CITIZEN(CID PK, Name); PASSPORT(PassportNo PK, IssueDate, CID FK→CITIZEN NOT NULL UNIQUE)
+- CITIZEN(CID PK, Name, PassportNo FK→PASSPORT UNIQUE); PASSPORT(PassportNo PK, IssueDate)
+- CITIZEN(CID PK, Name); PASSPORT(PassportNo PK, IssueDate, CID FK→CITIZEN NOT NULL)
+- CITIZEN(CID PK, Name); PASSPORT(PassportNo PK, IssueDate); HOLDS(CID FK, PassportNo FK, PK(CID, PassportNo))
+= 1:1: đặt khóa ngoại ở phía tham gia toàn bộ (PASSPORT) để không bao giờ NULL, kèm UNIQUE để giữ tỉ lệ 1:1. Thiếu UNIQUE thì thành 1:N. Phương án đặt ở CITIZEN là phương án sai lớp hay chọn.
+
+@@ C-axlk | Test 1 ERD MAPPING_009348 (lớp đúng 67%, câu sai nhiều thứ hai)
+ERD: COURSE(CID, Title) — HAS (1:1) — SYLLABUS(SID, Content). Mỗi đề cương thuộc đúng một môn; mỗi môn có nhiều nhất một đề cương. Cách đặt khóa ngoại đúng là:
++ SYLLABUS(SID PK, Content, CID FK→COURSE UNIQUE NOT NULL)
+- COURSE(CID PK, Title, SID FK→SYLLABUS UNIQUE)
+- COURSE_SYLLABUS(CID, SID, PK(CID, SID))
+- SYLLABUS(SID PK, Content, CID FK→COURSE) không UNIQUE
+= Phía tham gia toàn bộ là SYLLABUS. Đặt ở COURSE thì cột sẽ NULL với môn chưa có đề cương (lớp chọn nhầm 9/36). Bảng nối với PK(CID, SID) không giữ được tỉ lệ 1:1.
+
+@@ C-axlk | Test 1 S5_810131 (lớp đúng 100%); slide 05 tr.30–31
+ERD: SUPPLIER(SID, Name) — SUPPLY (M:N, thuộc tính Price) — PART(PID, PName). Ánh xạ liên kết SUPPLY đúng là:
++ SUPPLY(SID FK→SUPPLIER, PID FK→PART, Price, PK(SID, PID))
+- SUPPLY(SID FK→SUPPLIER, PID FK→PART, Price, PK(SID, PID, Price))
+- PART(PID PK, PName, SID FK→SUPPLIER, Price)
+- SUPPLY(SID FK→SUPPLIER, PID FK→PART, Price, PK(SID))
+= M:N bắt buộc tạo bảng nối, khóa chính = hợp hai khóa, thuộc tính riêng là thuộc tính thường (GK104 câu A1).
+
+@@ C-axlk | Test 1 DM_000027 (lớp đúng 83%); slide 05 tr.41
+ERD: DOCTOR(DID, Name) — TREATS (M:N; VisitDate, DiagnosisNote) — PATIENT(PID, Name). Một bác sĩ có thể khám **cùng** một bệnh nhân nhiều lần, mỗi lần một ngày khác nhau. Lược đồ TREATS đúng là:
++ TREATS(DID FK, PID FK, VisitDate, DiagnosisNote, PK(DID, PID, VisitDate))
+- TREATS(DID FK, PID FK, VisitDate, DiagnosisNote, PK(DID, PID))
+- TREATS(DID FK, PID FK, VisitDate, DiagnosisNote, PK(VisitDate))
+- PATIENT(PID PK, Name, DID FK→DOCTOR, VisitDate, DiagnosisNote)
+= Cặp (DID, PID) lặp lại được nên phải đưa VisitDate vào khóa; slide 05 tr.41: "luôn tự hỏi cặp/bộ này có thể lặp lại không".
+
+@@ C-axlk | slide 05 tr.30
+Vì sao liên kết M:N **không** thể ánh xạ bằng cách thêm một khóa ngoại vào một trong hai bảng như liên kết 1:N?
++ Vì mỗi ô chỉ chứa được một giá trị nguyên tố, mà mỗi thực thể ở cả hai phía đều có thể liên kết với nhiều thực thể phía kia
+- Vì khóa ngoại không được tham chiếu tới bảng có khóa chính
+- Vì liên kết M:N không có thuộc tính riêng
+- Vì hệ quản trị không cho phép hai khóa ngoại trong một bảng
+= Đặt khóa ngoại vào bảng nào cũng phải chứa nhiều giá trị trong một ô; vì vậy phải tạo bảng nối.
+
+@@ C-axlk | slide 05 tr.28
+Liên kết 1:N giữa PHÒNG BAN và NHÂN VIÊN, nhưng một nhân viên mới có thể **chưa** được xếp vào phòng nào. Khi ánh xạ thì:
++ Đặt MaPB vào NHÂN VIÊN làm khóa ngoại, cho phép NULL
+- Đặt MaPB vào NHÂN VIÊN làm khóa ngoại, khai báo NOT NULL
+- Đặt MaNV vào PHÒNG BAN làm khóa ngoại, cho phép NULL
+- Bắt buộc tạo bảng nối vì có nhân viên chưa thuộc phòng
+= Ràng buộc tham gia quyết định NULL: phía N tham gia một phần thì khóa ngoại cho phép NULL.
+
+@@ C-axlk | Test 1 DT_000026 (lớp đúng 89%)
+ERD: VEHICLE(VID, Model) — ASSIGNED_TO (1:1, thuộc tính AssignedDate) — DRIVER(DID, Name). Mỗi xe phải được giao cho đúng một tài xế; mỗi tài xế lái nhiều nhất một xe. Ánh xạ đúng là:
++ VEHICLE(VID PK, Model, DID FK→DRIVER NOT NULL UNIQUE, AssignedDate); DRIVER(DID PK, Name)
+- VEHICLE(VID PK, Model); DRIVER(DID PK, Name, VID FK→VEHICLE NOT NULL UNIQUE, AssignedDate)
+- VEHICLE(VID PK, Model, DID FK→DRIVER, AssignedDate); DRIVER(DID PK, Name)
+- VEHICLE(VID PK, Model); DRIVER(DID PK, Name); ASSIGNED_TO(VID FK, DID FK, AssignedDate, PK(VID, DID))
+= VEHICLE tham gia toàn bộ nên mang khóa ngoại (NOT NULL) cùng thuộc tính của liên kết; UNIQUE giữ 1:1.
+
+@@ C-axlk | Test 1 DO_000026 (lớp đúng 94%)
+ERD: PROFESSOR(ProfID, Name) — CHAIRS (1:1) — DEPARTMENT(DeptID, DeptName). Mỗi khoa phải có đúng một trưởng khoa là một giáo sư; mỗi giáo sư làm trưởng nhiều nhất một khoa. Ánh xạ đúng là:
++ PROFESSOR(ProfID PK, Name); DEPARTMENT(DeptID PK, DeptName, ChairProfID FK→PROFESSOR NOT NULL UNIQUE)
+- PROFESSOR(ProfID PK, Name, DeptID FK→DEPARTMENT UNIQUE); DEPARTMENT(DeptID PK, DeptName)
+- PROFESSOR(ProfID PK, Name); DEPARTMENT(DeptID PK, DeptName, ChairProfID FK→PROFESSOR NOT NULL)
+- PROFESSOR(ProfID PK, Name); DEPARTMENT(DeptID PK, DeptName, ChairProfID FK→PROFESSOR UNIQUE)
+= Khoa tham gia toàn bộ: khóa ngoại ở DEPARTMENT, NOT NULL (bắt buộc có trưởng khoa) và UNIQUE (mỗi giáo sư làm trưởng ≤ 1 khoa).
+
+@@ C-axlk | Test 1 DO_000027 (lớp đúng 89%)
+ERD: CATEGORY(CatID, Name) — CATEGORIZED (1:N, thuộc tính AddedOn) — PRODUCT(ProdID, Name). Mỗi sản phẩm thuộc đúng một danh mục. Ánh xạ đúng là:
++ CATEGORY(CatID PK, Name); PRODUCT(ProdID PK, Name, CatID FK→CATEGORY NOT NULL, AddedOn)
+- CATEGORY(CatID PK, Name); PRODUCT(ProdID PK, Name); CATEGORIZED(CatID FK, ProdID FK, AddedOn, PK(CatID, ProdID))
+- CATEGORY(CatID PK, Name, AddedOn); PRODUCT(ProdID PK, Name, CatID FK→CATEGORY NOT NULL)
+- CATEGORY(CatID PK, Name, ProdID FK→PRODUCT, AddedOn); PRODUCT(ProdID PK, Name)
+= Thuộc tính AddedOn của liên kết 1:N đi theo khóa ngoại sang phía N. Bảng nối là phương án sai lớp hay chọn ở câu này.
+
+%% ======================= C-ax1: ánh xạ thuộc tính của thực thể mạnh (7)
+@@ C-ax1 | Test 1 ERD LY THUYET_550016 (lớp đúng 100%); slide 05 tr.25
+Thuộc tính phức hợp Address{Street, City, Zip} của CUSTOMER khi ánh xạ sang mô hình quan hệ nên được biểu diễn thế nào?
++ Tách thành các cột riêng Street, City, Zip trong bảng CUSTOMER, không có cột Address
+- Một cột Address kiểu chuỗi chứa cả ba thành phần
+- Một bảng mới CUSTOMER_ADDRESS(CustID, Address, PK(CustID, Address))
+- Một bảng ADDRESS riêng với khóa ngoại từ CUSTOMER
+= Chỉ các thành phần đơn được đưa vào quan hệ; tên thuộc tính phức hợp biến mất. Gộp vào một chuỗi vi phạm giá trị nguyên tố.
+
+@@ C-ax1 | Test 1 ERD_468274 (lớp đúng 100%); slide 05 tr.26
+Thuộc tính đa trị Phone của thực thể EMPLOYEE(EID, Name) được ánh xạ thế nào?
++ Tạo bảng EMP_PHONE(EID FK→EMPLOYEE, Phone, PK(EID, Phone))
+- Tạo bảng EMP_PHONE(EID FK→EMPLOYEE, Phone, PK(Phone))
+- Thêm các cột Phone1, Phone2, Phone3 vào EMPLOYEE
+- Thêm cột Phone vào EMPLOYEE, lưu các số cách nhau bởi dấu phẩy
+= Một nhân viên có nhiều số (EID một mình không đủ) và một số có thể dùng chung (Phone một mình không đủ) nên khóa là (EID, Phone).
+
+@@ C-ax1 | Test 1 ERD LY THUYET_558070 (lớp đúng 97%); slide 05 tr.24
+Thuộc tính dẫn xuất của ER (ví dụ Age tính từ BirthDate) thường được xử lý thế nào khi ánh xạ sang quan hệ?
++ Không đưa vào bảng; tính bằng truy vấn hoặc khung nhìn khi cần (nếu lưu vì hiệu năng thì phải có cơ chế cập nhật)
+- Bắt buộc lưu thành một cột NOT NULL
+- Tạo một bảng riêng cho thuộc tính dẫn xuất
+- Lưu vào bảng và dùng làm khóa chính
+= Slide 05 tr.24: thuộc tính dẫn xuất thường không được đưa vào. Phương án NOT NULL là phương án sai có người chọn.
+
+@@ C-ax1 | Test 1 DO_000030 (lớp đúng 97%); Test 2 DB_000030 (lớp đúng 77%)
+MARKET(MarketID, Name) có thuộc tính **đa trị, phức hợp** ContactPhone(PhoneType, PhoneNumber). Ánh xạ đúng là:
++ MARKET(MarketID PK, Name); MARKET_PHONE(MarketID FK→MARKET, PhoneType, PhoneNumber, PK(MarketID, PhoneNumber))
+- MARKET(MarketID PK, Name, PhoneType, PhoneNumber)
+- MARKET(MarketID PK, Name); MARKET_PHONE(MarketID FK→MARKET, PhoneType, PhoneNumber, PK(PhoneType))
+- MARKET(MarketID PK, Name, ContactPhone)
+= Đa trị → bảng riêng; phức hợp → tách thành các cột đơn trong bảng đó. Khóa gồm khóa chủ và số điện thoại (một chợ có thể có hai số cùng loại).
+
+@@ C-ax1 | slide 05 tr.26
+Khi ánh xạ thuộc tính đa trị KyNang của NHANVIEN thành bảng NHANVIEN_KYNANG(MaNV, KyNang), vì sao khóa chính phải gồm **cả hai** cột?
++ Vì một nhân viên có nhiều kỹ năng và một kỹ năng có thể thuộc nhiều nhân viên
+- Vì mọi bảng đều phải có khóa hai cột
+- Vì KyNang là thuộc tính khóa của NHANVIEN
+- Vì MaNV có thể NULL
+= Đúng lý giải ở slide 05 tr.26; tương ứng câu er3 của nganHangA (khóa chính KT).
+
+@@ C-ax1 | slide 05 tr.24
+Thực thể NHÂN VIÊN có thuộc tính khóa MaNV và thuộc tính SoCCCD cũng duy nhất cho mỗi người. Chọn MaNV làm khóa chính; khi tạo bảng, SoCCCD nên được khai báo:
++ UNIQUE (khóa dự bị còn lại)
+- PRIMARY KEY thứ hai
+- FOREIGN KEY tham chiếu MaNV
+- Không cần ràng buộc gì
+= Thuộc tính khóa → khóa chính; các khóa dự bị còn lại khai báo UNIQUE. Một bảng chỉ có một PRIMARY KEY.
+
+@@ C-ax1 | Test 2 DA_000005 (lớp đúng 83%)
+Mỗi EMPLOYEE có thể có nhiều Skill, một Skill có thể thuộc nhiều Employee; Skill chỉ là tên kỹ năng, không có thuộc tính khác. Thiết kế nào hợp lý nhất, tránh dư thừa?
++ EMP(EID PK, Name); EMP_SKILL(EID FK→EMP, Skill, PK(EID, Skill))
+- SKILL(Skill PK); EMP(EID PK, Name, Skill FK→SKILL)
+- EMP(EID PK, Name, Skill1, Skill2, Skill3)
+- EMP(EID PK, Name, Skills) với Skills = 'SQL,Java,Python'
+= Phương án khóa ngoại Skill trong EMP chỉ cho mỗi nhân viên một kỹ năng (5/36 lượt chọn). Skill1–3 giới hạn số lượng và sinh NULL; chuỗi gộp vi phạm giá trị nguyên tố.
+
+%% ======================= C-tn: thuật ngữ (4)
+@@ C-tn | slide 05 tr.4–6
+Quan hệ SinhVien có 5 thuộc tính và hiện chứa 120 bộ. Bậc (degree) và lực lượng (cardinality) của nó là:
++ Bậc 5, lực lượng 120
+- Bậc 120, lực lượng 5
+- Bậc 5, lực lượng 5
+- Bậc 1, lực lượng 120
+= Bậc đo theo chiều ngang (số thuộc tính), lực lượng đo theo chiều dọc (số bộ).
+
+@@ C-tn | TN250 câu 202, viết lại; slide 05 tr.8
+Quan hệ, bộ, thuộc tính lần lượt tương ứng với cách gọi kiểu tệp nào?
++ Tệp (file), bản ghi (record), trường (field)
+- Bảng (table), cột (column), hàng (row)
+- Bản ghi, tệp, trường
+- Hàng, cột, giá trị
+= Bảng thuật ngữ tương đương ở slide 05 tr.8: quan hệ – bảng – tệp; bộ – hàng – bản ghi; thuộc tính – cột – trường.
+
+@@ C-tn | slide 05 tr.4
+Theo định nghĩa hình thức, một quan hệ r trên lược đồ R(A1:D1, …, An:Dn) là:
++ Một tập con hữu hạn của tích Đề-các D1 × D2 × … × Dn
+- Chính tích Đề-các D1 × D2 × … × Dn
+- Một danh sách có thứ tự các bộ, cho phép trùng lặp
+- Một hàm từ tập thuộc tính vào tập miền giá trị
+= Mỗi bộ ⟨v1, …, vn⟩ có vi ∈ Di; quan hệ là một tập (không trùng, không thứ tự) các bộ như vậy.
+
+@@ C-tn | slide 05 tr.3, 7
+Phát biểu nào về mô hình quan hệ là **đúng**?
++ Do E. F. Codd đề xuất năm 1970, dựa trên lý thuyết tập hợp và logic vị từ; miền giá trị gồm cả khuôn dạng và tập giá trị hợp lệ, không chỉ là kiểu dữ liệu
+- Là mô hình ở mức khái niệm, cùng mức với mô hình ER
+- Miền giá trị chính là kiểu dữ liệu của cột, không có gì khác
+- Do IBM xây dựng cho hệ IMS năm 1960
+= Mô hình quan hệ ở mức logic, hướng bản ghi. Phần "tập giá trị hợp lệ" của miền về sau cài bằng CHECK.
+
+%% ======================= C-axyeu: ánh xạ thực thể yếu (7)
+@@ C-axyeu | Test 1 S5_112937 (lớp đúng 97%)
+ERD: EMPLOYEE(EID, Name) định danh thực thể yếu DEPENDENT(DepName, BirthDate), khóa bộ phận DepName. Ánh xạ DEPENDENT đúng là:
++ DEPENDENT(EID FK→EMPLOYEE, DepName, BirthDate, PK(EID, DepName))
+- DEPENDENT(DepName PK, BirthDate)
+- DEPENDENT(EID FK→EMPLOYEE, DepName, BirthDate, PK(DepName))
+- EMP_DEP(EID, DepName) không có khóa chính
+= Khóa chính quan hệ thực thể yếu = khóa của thực thể chủ (khóa ngoại) + khóa bộ phận (slide 05 tr.27).
+
+@@ C-axyeu | slide 05 tr.27, 57 (câu ôn 4)
+Khi tạo bảng THANNHAN(MaNV, TenTN, QuanHe, PK(MaNV, TenTN)) từ thực thể yếu, ràng buộc nào **nên** khai báo cho khóa ngoại MaNV?
++ NOT NULL và ON DELETE CASCADE
+- Cho phép NULL và ON DELETE SET NULL
+- UNIQUE và ON DELETE SET NULL
+- Không cần khai báo khóa ngoại
+= MaNV nằm trong khóa chính nên NOT NULL; xóa nhân viên thì thân nhân của họ không còn ý nghĩa nên CASCADE. SET NULL không dùng được với cột trong khóa chính.
+
+@@ C-axyeu | Test 1 DT_000028 (lớp đúng 92%)
+STUDENT(SID, Name) định danh thực thể yếu TRANSCRIPT(Term, GPA) (khóa bộ phận Term); TRANSCRIPT lại định danh thực thể yếu TRANSCRIPT_NOTE(NoteNo, Text) (khóa bộ phận NoteNo). Khóa chính của bảng TRANSCRIPT_NOTE là:
++ (SID, Term, NoteNo)
+- NoteNo
+- (Term, NoteNo)
+- (SID, NoteNo)
+= Thực thể yếu của thực thể yếu: khóa chủ của nó là (SID, Term), cộng thêm khóa bộ phận NoteNo.
+
+@@ C-axyeu | Test 1 DB_000028 (lớp đúng 92%)
+COMPANY(CompID) định danh thực thể yếu EMPLOYEE (khóa bộ phận EmpID); EMPLOYEE định danh thực thể yếu DEPENDENT (khóa bộ phận DepName). Ánh xạ DEPENDENT đúng là:
++ DEPENDENT(CompID, EmpID, DepName, FK(CompID, EmpID)→EMPLOYEE, PK(CompID, EmpID, DepName))
+- DEPENDENT(EmpID FK→EMPLOYEE, DepName, PK(EmpID, DepName))
+- DEPENDENT(CompID FK→COMPANY, DepName, PK(CompID, DepName))
+- DEPENDENT(DepName PK, EmpID FK→EMPLOYEE)
+= Khóa của EMPLOYEE là (CompID, EmpID), nên khóa ngoại của DEPENDENT phải gồm cả hai cột.
+
+@@ C-axyeu | Test 1 DM_000028 (lớp đúng 94%)
+HOTEL(HotelID, Name) định danh thực thể yếu ROOM(RoomNo, Type); số phòng chỉ duy nhất trong một khách sạn. Ánh xạ ROOM đúng là:
++ ROOM(HotelID FK→HOTEL, RoomNo, Type, PK(HotelID, RoomNo))
+- ROOM(RoomNo PK, Type, HotelID FK→HOTEL)
+- ROOM(RoomNo PK, Type)
+- HOTEL(HotelID PK, Name, RoomNo, Type)
+= RoomNo một mình không định danh được phòng (hai khách sạn đều có phòng 101).
+
+@@ C-axyeu | Test 1 DT_000029 (lớp đúng 97%)
+ORDERS(OrderID, OrderDate) định danh thực thể yếu LINE(LineNo, Qty, UnitPrice); mỗi dòng đơn hàng ghi đúng một sản phẩm của PRODUCT(ProdID, ProdName). Ánh xạ LINE đúng là:
++ LINE(OrderID FK→ORDERS, LineNo, ProdID FK→PRODUCT NOT NULL, Qty, UnitPrice, PK(OrderID, LineNo))
+- LINE(LineNo PK, ProdID FK→PRODUCT, Qty, UnitPrice)
+- LINE(OrderID FK→ORDERS, LineNo, ProdID FK→PRODUCT, Qty, UnitPrice, PK(OrderID, LineNo, ProdID))
+- LINE(OrderID FK→ORDERS, ProdID FK→PRODUCT, Qty, UnitPrice, PK(OrderID, ProdID))
+= Khóa = OrderID + khóa bộ phận LineNo; ProdID là khóa ngoại thường (mỗi dòng đúng một sản phẩm nên NOT NULL).
+
+@@ C-axyeu | slide 04 tr.25–28; slide 05 tr.27
+LOAN(loan-number, amount) định danh thực thể yếu PAYMENT(payment-number, payment-date, payment-amount). Ánh xạ PAYMENT đúng là:
++ PAYMENT(loan-number FK→LOAN, payment-number, payment-date, payment-amount, PK(loan-number, payment-number))
+- PAYMENT(payment-number PK, payment-date, payment-amount)
+- PAYMENT(payment-number PK, loan-number FK→LOAN, payment-date, payment-amount)
+- LOAN(loan-number PK, amount, payment-number, payment-date, payment-amount)
+= payment-number đánh lại từ 1 cho từng khoản vay nên phải ghép với loan-number.
+
+%% ======================= C-dem: đếm số quan hệ sau ánh xạ (4)
+@@ C-dem | TN250 câu 115, viết lại | so
+Hai tập thực thể SINH VIÊN và MÔN HỌC (mỗi tập có khóa và vài thuộc tính đơn trị) nối với nhau bằng liên kết ĐĂNG KÝ tỉ lệ M:N có thuộc tính Điểm. Ánh xạ sang mô hình quan hệ được bao nhiêu quan hệ?
++ 3
+- 2
+- 1
+- 4
+= Mỗi thực thể một quan hệ, liên kết M:N thêm một bảng nối (thuộc tính Điểm nằm trong bảng nối). Nếu là 1:N thì chỉ 2 quan hệ (TN250 câu 114).
+
+@@ C-dem | Claude soạn theo slide 05 tr.22–30 | so
+ERD gồm: NHÂN VIÊN (có thuộc tính đa trị KỹNăng), PHÒNG BAN, DỰ ÁN; liên kết LÀM VIỆC giữa NHÂN VIÊN và PHÒNG BAN tỉ lệ N:1; liên kết THAM GIA giữa NHÂN VIÊN và DỰ ÁN tỉ lệ M:N có thuộc tính SốGiờ; liên kết PHỤ TRÁCH giữa PHÒNG BAN và DỰ ÁN tỉ lệ 1:N. Sau khi ánh xạ có bao nhiêu quan hệ?
++ 5
+- 3
+- 6
+- 7
+= NHANVIEN, PHONGBAN, DUAN, NHANVIEN_KYNANG, THAMGIA. Hai liên kết 1:N chỉ thêm khóa ngoại, không thêm bảng.
+
+@@ C-dem | Claude soạn theo slide 05 tr.27, 32, 37 | so
+ERD gồm: KHÁCH HÀNG; TÀI KHOẢN; liên kết SỞ HỮU giữa KHÁCH HÀNG và TÀI KHOẢN tỉ lệ 1:N; thực thể yếu GIAO DỊCH được định danh bởi TÀI KHOẢN; liên kết đệ quy GIỚI THIỆU 1:N trên KHÁCH HÀNG (một khách hàng giới thiệu nhiều khách hàng khác). Sau khi ánh xạ có bao nhiêu quan hệ?
++ 3
+- 4
+- 5
+- 2
+= KHACHHANG (có khóa ngoại đệ quy người giới thiệu), TAIKHOAN (khóa ngoại MaKH), GIAODICH (khóa = số tài khoản + khóa bộ phận). Đệ quy 1:N và 1:N không sinh bảng mới.
+
+@@ C-dem | Claude soạn theo slide 05 tr.44–45 | so
+ERD gồm: lớp cha NGƯỜI với hai lớp con SINH VIÊN và GIẢNG VIÊN (giao nhau, ánh xạ theo cách A ở slide 05 tr.45: một quan hệ cho lớp cha và một cho mỗi lớp con); MÔN HỌC; liên kết DẠY giữa GIẢNG VIÊN và MÔN HỌC tỉ lệ M:N; liên kết HỌC giữa SINH VIÊN và MÔN HỌC tỉ lệ M:N. Sau khi ánh xạ có bao nhiêu quan hệ?
++ 6
+- 4
+- 5
+- 7
+= NGUOI, SINHVIEN, GIANGVIEN, MONHOC, DAY, HOC.
+
+%% ======================= C-dt: đặc tính quan hệ (3)
+@@ C-dt | slide 05 tr.9
+Phát biểu nào **KHÔNG** phải là đặc tính của một quan hệ trong mô hình quan hệ?
++ Thứ tự các bộ quyết định ý nghĩa của dữ liệu
+- Mỗi ô chứa một giá trị nguyên tố
+- Không có hai bộ giống hệt nhau
+- Mỗi thuộc tính có tên riêng trong quan hệ và xác định trên một miền
+= Về lý thuyết thứ tự bộ và thứ tự thuộc tính đều không quan trọng (slide 05 tr.9).
+
+@@ C-dt | slide 05 tr.10
+Điểm khác nhau giữa quan hệ (lý thuyết) và bảng trong SQL là:
++ Bảng SQL cho phép bộ trùng lặp nếu không khai báo PRIMARY KEY/UNIQUE và có NULL; quan hệ không có bộ trùng và mô hình gốc không có NULL
+- Quan hệ cho phép bộ trùng lặp, bảng SQL thì không
+- Thứ tự hàng trong bảng SQL luôn được bảo đảm kể cả khi không có ORDER BY
+- Hai khái niệm giống hệt nhau
+= "SQL là xấp xỉ kỹ thuật của mô hình quan hệ"; thứ tự hàng chỉ được bảo đảm khi có ORDER BY.
+
+@@ C-dt | TN250 câu 197, viết lại; slide 05 tr.11
+Lược đồ nào sau đây **không** phải là một lược đồ quan hệ hợp lệ (mỗi ô phải chứa giá trị nguyên tố)?
++ Z(J, K(L, M))
+- Y(D, E, F)
+- X(B, C)
+- W(A)
+= K(L, M) là thuộc tính lồng (phức hợp) trong một ô, vi phạm giá trị nguyên tố. Lược đồ một thuộc tính vẫn hợp lệ.
+
+%% ======================= C-axdq: đệ quy, nhiều ngôi, thực thể kết hợp (3)
+@@ C-axdq | Test 1 DM_000030 (lớp đúng 97%); slide 05 tr.37
+ERD: CUSTOMER(CustID, Name) có liên kết đệ quy REFERS tỉ lệ 1:N (một khách hàng giới thiệu nhiều khách hàng; mỗi khách được giới thiệu bởi nhiều nhất một người). Ánh xạ đúng là:
++ CUSTOMER(CustID PK, Name, ReferrerID FK→CUSTOMER, cho phép NULL)
+- CUSTOMER(CustID PK, Name, ReferrerID FK→CUSTOMER NOT NULL)
+- CUSTOMER(CustID PK, Name); REFERS(CustID FK, RefCustID FK, PK(RefCustID))
+- CUSTOMER(CustID PK, Name, CustID FK→CUSTOMER)
+= Khóa ngoại đệ quy gần như luôn phải cho phép NULL: người đầu tiên không có ai giới thiệu, NOT NULL sẽ không chèn được bộ đầu (slide 05 tr.37). Cần đặt tên khác CustID.
+
+@@ C-axdq | Test 1 S5_427602, ERD MAPPING_459526 (lớp đúng 100%); slide 05 tr.39–41
+Liên kết tam phân PRESCRIBES giữa DOCTOR(DoctorID), PATIENT(PatientID), MEDICINE(MedID) có thuộc tính Dose, Date; cùng một bác sĩ có thể kê cùng thuốc cho cùng bệnh nhân vào nhiều ngày. Ánh xạ đúng là:
++ PRESC(DoctorID FK, PatientID FK, MedID FK, Dose, Date, PK(DoctorID, PatientID, MedID, Date))
+- PRESC(DoctorID FK, PatientID FK, MedID FK, Dose, Date, PK(DoctorID, PatientID, MedID))
+- Ba bảng nối DOCTOR_PATIENT, PATIENT_MEDICINE, DOCTOR_MEDICINE
+- PATIENT(PatientID PK, DoctorID FK, MedID FK, Dose, Date)
+= Khóa tổng quát = K1 ∪ K2 ∪ K3; bộ ba lặp lại được theo ngày nên thêm Date vào khóa. Ba bảng nối nhị phân không giữ được ngữ nghĩa tam phân.
+
+@@ C-axdq | Test 1 DN_000026 (lớp đúng 97%); slide 05 tr.38
+COURSE(CID, Title) có liên kết đệ quy M:N PREREQ (môn tiên quyết) với thuộc tính MinGrade. Ánh xạ PREREQ đúng là:
++ PREREQ(CID FK→COURSE, PreCID FK→COURSE, MinGrade, PK(CID, PreCID))
+- COURSE(CID PK, Title, PreCID FK→COURSE, MinGrade)
+- PREREQ(CID FK→COURSE, CID FK→COURSE, MinGrade, PK(CID))
+- PREREQ(CID FK→COURSE, PreCID FK→COURSE, MinGrade, PK(CID))
+= Đệ quy M:N cần một quan hệ liên kết, khóa gồm hai cột cùng miền nhưng tên khác nhau để phân biệt vai trò.
+
+%% ======================= C-khoa: khóa và ràng buộc toàn vẹn (3)
+@@ C-khoa | slide 05 tr.17
+Ràng buộc "không thuộc tính nào thuộc khóa chính được nhận giá trị NULL" là:
++ Toàn vẹn thực thể
+- Toàn vẹn tham chiếu
+- Ràng buộc miền giá trị
+- Ràng buộc phụ thuộc hàm
+= Khóa chính dùng để định danh; một bộ không định danh được thì vô nghĩa. Tham chiếu là về khóa ngoại; miền là giá trị thuộc miền và nguyên tố.
+
+@@ C-khoa | Test 3 DE_000003 (lớp đúng 86%); slide 05 tr.17
+Bảng CHILD có khóa ngoại trỏ đến bảng PARENT. Phát biểu nào **đúng**?
++ Mỗi giá trị khóa ngoại khác NULL trong CHILD phải tồn tại trong khóa được tham chiếu của PARENT
+- Mỗi giá trị khóa chính trong PARENT phải xuất hiện ít nhất một lần trong CHILD
+- Khóa ngoại trong CHILD không được nhận giá trị NULL
+- Khóa ngoại phải là khóa chính của CHILD
+= Toàn vẹn tham chiếu: khóa ngoại là NULL hoặc trỏ tới một bộ đang tồn tại. Không đòi bộ cha nào cũng có con.
+
+@@ C-khoa | TN250 câu 172, viết lại; slide 05 tr.16
+Quan hệ có hai khóa dự bị {MaSV} và {SoCCCD}; chọn MaSV làm khóa chính. Khi đó SoCCCD được gọi là:
++ Khóa thay thế (alternate key)
+- Khóa ngoại
+- Siêu khóa không tối thiểu
+- Khóa bộ phận
+= Các khóa dự bị còn lại sau khi chọn khóa chính là khóa thay thế (slide 05 tr.16).
+
+%% ======================= C-axisa: ánh xạ lớp cha / lớp con (3)
+@@ C-axisa | Test 1 DH_000028 (lớp đúng 81%)
+ERD: PERSON(PID, Name, DOB) với hai lớp con STUDENT(Major) và TEACHER(Salary), **giao nhau** (một người có thể vừa là sinh viên vừa là giáo viên). Ánh xạ đúng là:
++ PERSON(PID PK, Name, DOB); STUDENT(PID PK/FK→PERSON, Major); TEACHER(PID PK/FK→PERSON, Salary)
+- PERSON(PID PK, Name, DOB, Type) với Type ∈ {'S', 'T'}, Major, Salary trong cùng bảng
+- STUDENT(PID PK, Name, DOB, Major); TEACHER(PID PK, Name, DOB, Salary), không có bảng PERSON
+- PERSON(PID PK, Name, DOB); STUDENT(SID PK, Major); TEACHER(TID PK, Salary)
+= Một cột phân biệt Type chỉ dùng được khi các lớp con rời nhau; chỉ có bảng lớp con thì lặp dữ liệu người vừa học vừa dạy. Đây là cách A ở slide 05 tr.45: khóa lớp con vừa là PK vừa là FK về lớp cha.
+
+@@ C-axisa | slide 05 tr.45
+Phương án ánh xạ lớp cha/lớp con "chỉ tạo quan hệ cho các lớp con, mỗi lớp con chứa cả thuộc tính của lớp cha" (cách B ở slide 05 tr.45) dùng được khi nào?
++ Chỉ khi cụ thể hóa là toàn bộ và các lớp con rời nhau
+- Khi các lớp con giao nhau
+- Trong mọi trường hợp
+- Khi cụ thể hóa là một phần
+= Một phần thì mất các thực thể cha không thuộc lớp con nào; giao nhau thì lặp dữ liệu. Cách A (bảng cha + bảng con) dùng được mọi trường hợp.
+
+@@ C-axisa | slide 05 tr.44–46
+Lớp cha LINH_KIEN có hai lớp con TU_SAN_XUAT và MUA_NGOAI, **giao nhau** (một linh kiện có thể vừa tự sản xuất vừa mua ngoài), lớp con ít thuộc tính riêng. Muốn dùng **một** quan hệ duy nhất thì cách đúng là:
++ Một quan hệ LINH_KIEN với nhiều cột luận lý độc lập: is_manufactured, is_purchased
+- Một quan hệ LINH_KIEN với một cột phân biệt loai CHECK (loai IN ('SX', 'MN'))
+- Hai quan hệ cho hai lớp con, không có bảng lớp cha
+- Không thể dùng một quan hệ duy nhất cho trường hợp giao nhau
+= Một cột phân biệt chỉ ghi được một lớp con (dùng khi rời nhau). Giao nhau → cách D: nhiều cột luận lý (slide 05 tr.45–46).

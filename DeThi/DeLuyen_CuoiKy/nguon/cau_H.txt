@@ -1,0 +1,597 @@
+%% Giai đoạn H: truy vấn con, gom nhóm (slide 12). Cú pháp xem đầu cau_A.txt.
+%% !dem@maria …: SQLite không có ALL/ANY nên chỉ kiểm trên MariaDB (chạy taoDe.py --mariadb).
+
+%% ======================= H-in: IN, EXISTS, ALL, ANY (10)
+@@ H-in | slide 12 tr.12; slide 11 tr.26 (NOT IN gặp NULL) | so
+Cho bảng:
+
+{{bang NV.NhanVien}}
+
+Truy vấn sau (ý định: tìm nhân viên **không** quản lý ai) trả về bao nhiêu hàng?
+```sql
+SELECT MaNV FROM NhanVien WHERE MaNV NOT IN (SELECT MaQL FROM NhanVien)
+```
++ 0
+- 4
+- 2
+- 6
+= Truy vấn con chứa NULL nên với mọi MaNV không có trong danh sách, NOT IN cho UNKNOWN (¬(F ∨ … ∨ U) = U). Kết quả rỗng dù dữ liệu bình thường.
+!dem NV
+
+@@ H-in | slide 12 tr.12, 27 (dùng NOT EXISTS thay NOT IN) | so
+Cho bảng:
+
+{{bang NV.NhanVien}}
+
+Truy vấn sau trả về bao nhiêu hàng?
+```sql
+SELECT N.MaNV FROM NhanVien N
+WHERE NOT EXISTS (SELECT * FROM NhanVien Q WHERE Q.MaQL = N.MaNV)
+```
++ 4
+- 0
+- 2
+- 6
+= NOT EXISTS chỉ đếm dòng nên không bị NULL làm hỏng: NV02, NV03, NV05, NV06 không là người quản lý của ai.
+!dem NV
+
+@@ H-in | slide 12 tr.10
+Cho các bảng:
+
+{{bang SV.SinhVien}}
+
+{{bang SV.DangKy}}
+
+Kết quả của truy vấn sau là:
+```sql
+SELECT HoTen FROM SinhVien
+WHERE MaSV IN (SELECT MaSV FROM DangKy WHERE MaMH = 'ATTT')
+```
++ Bình; Chi
+- Chi
+- An; Bình; Chi
+- (rỗng)
+= SV2 (Bình, điểm ATTT là NULL nhưng vẫn có dòng đăng ký) và SV3 (Chi). Điểm NULL không ảnh hưởng vì truy vấn con chỉ lấy MaSV.
+!kq SV
+
+@@ H-in | slide 12 tr.10 | so
+Cho bảng:
+
+{{bang NV.NhanVien}}
+
+Truy vấn sau trả về bao nhiêu hàng?
+```sql
+SELECT MaNV FROM NhanVien
+WHERE Luong > ALL (SELECT Luong FROM NhanVien WHERE MaPB = 'P1')
+```
++ 1
+- 0
+- 2
+- 3
+= Lương phòng P1 là 1500 và 1200; chỉ NV04 (2000) lớn hơn mọi giá trị đó. NV03 (Luong NULL) cho UNKNOWN.
+!dem@maria NV
+
+@@ H-in | slide 12 tr.11 (ALL không bao giờ ĐÚNG khi R chứa NULL) | so
+Cho bảng:
+
+{{bang NV.NhanVien}}
+
+Truy vấn sau trả về bao nhiêu hàng?
+```sql
+SELECT MaNV FROM NhanVien
+WHERE Luong > ALL (SELECT Luong FROM NhanVien WHERE MaPB = 'P2')
+```
++ 0
+- 1
+- 2
+- 5
+= Lương phòng P2 là NULL và 2000. Khi R chứa NULL, "> ALL" không bao giờ cho ĐÚNG (chỉ SAI hoặc UNKNOWN), nên không hàng nào được chọn.
+!dem@maria NV
+
+@@ H-in | slide 12 tr.10–11 (ALL trên tập rỗng là ĐÚNG) | so
+Cho các bảng:
+
+{{bang NV.PhongBan}}
+
+{{bang NV.NhanVien}}
+
+Truy vấn sau trả về bao nhiêu hàng?
+```sql
+SELECT MaNV FROM NhanVien
+WHERE Luong > ALL (SELECT Luong FROM NhanVien WHERE MaPB = 'P4')
+```
++ 6
+- 0
+- 5
+- 1
+= Phòng P4 không có nhân viên nên truy vấn con rỗng; "> ALL" trên tập rỗng cho ĐÚNG với mọi dòng, kể cả NV03 có Luong NULL. Với "> ANY" thì được 0 hàng.
+!dem@maria NV
+
+@@ H-in | slide 12 tr.27 (bài 3: EXISTS)
+Cho các bảng:
+
+{{bang NV.PhongBan}}
+
+{{bang NV.NhanVien}}
+
+Kết quả của truy vấn sau là:
+```sql
+SELECT TenPB FROM PhongBan P
+WHERE EXISTS (SELECT * FROM NhanVien N WHERE N.MaPB = P.MaPB)
+```
++ Kỹ thuật; Kinh doanh; Nhân sự
+- Kỹ thuật; Kinh doanh; Nhân sự; Pháp chế
+- Pháp chế
+- Kỹ thuật; Kinh doanh
+= EXISTS đúng khi truy vấn con có ít nhất một dòng: các phòng có ít nhất một nhân viên.
+!kq NV
+
+@@ H-in | slide 12 tr.13–14
+Câu `SELECT studioName FROM movies WHERE (title, year) IN (SELECT movieTitle, movieYear FROM starsIn WHERE starName = 'Harrison Ford')` dùng điều kiện trên bộ giá trị. Phát biểu nào **đúng**?
++ Chạy được trên Oracle, PostgreSQL, MySQL, DB2 nhưng SQL Server không hỗ trợ; ở SQL Server phải viết lại bằng EXISTS
+- Chạy được trên mọi hệ quản trị
+- Không hệ nào chạy được vì IN chỉ so một cột
+- So sánh (title, year) với từng cột một cách độc lập, không theo thứ tự
+= Phép so sánh bộ theo từng thành phần, đúng thứ tự; slide 12 tr.14 ghi chú tính khả chuyển.
+
+@@ H-in | slide 12 tr.10–11
+Khi truy vấn con R **rỗng**, biểu thức nào cho kết quả ĐÚNG?
++ `s > ALL R`
+- `EXISTS R`
+- `s IN R`
+- `s > ANY R`
+= "Mọi phần tử của tập rỗng đều thỏa" là đúng theo quy ước; "tồn tại phần tử thỏa" thì không thể đúng.
+
+@@ H-in | slide 12 tr.12; slide 11 tr.26
+Câu `SELECT MaNV FROM NhanVien WHERE MaNV NOT IN (SELECT MaQL FROM NhanVien)` trả về rỗng vì cột MaQL có NULL. Cách sửa nào **đúng**?
++ Dùng NOT EXISTS với điều kiện tương quan, hoặc thêm WHERE MaQL IS NOT NULL vào truy vấn con
+- Thêm DISTINCT vào truy vấn con
+- Đổi NOT IN thành <> ALL
+- Đổi NOT IN thành IN
+= <> ALL tương đương NOT IN nên gặp cùng vấn đề; DISTINCT không loại được NULL.
+
+%% ======================= H-gb: GROUP BY, HAVING (10)
+@@ H-gb | slide 12 tr.32, 35 (khi tạo nhóm NULL là một nhóm) | so
+Cho bảng:
+
+{{bang NV.NhanVien}}
+
+Truy vấn sau trả về bao nhiêu hàng?
+```sql
+SELECT MaPB, COUNT(*) FROM NhanVien GROUP BY MaPB
+```
++ 4
+- 3
+- 5
+- 6
+= Các nhóm P1, P2, P3 và một nhóm NULL (NV05). Khi tạo nhóm, NULL được coi như một giá trị bình thường.
+!dem NV
+
+@@ H-gb | slide 12 tr.37 | so
+Cho bảng:
+
+{{bang SV.DangKy}}
+
+Truy vấn sau trả về bao nhiêu hàng?
+```sql
+SELECT MaSV FROM DangKy GROUP BY MaSV HAVING COUNT(*) >= 2
+```
++ 3
+- 2
+- 4
+- 1
+= SV1 (2 môn), SV2 (2 môn, kể cả môn chưa có điểm vì COUNT(*) đếm dòng), SV3 (3 môn).
+!dem SV
+
+@@ H-gb | slide 12 tr.45 (bài 7: tìm lỗi sai)
+Cho SanPham(MaSP, TenSP, LoaiSP, Gia). Câu nào **chạy đúng** theo chuẩn SQL?
++ `SELECT LoaiSP, AVG(Gia) FROM SanPham GROUP BY LoaiSP HAVING AVG(Gia) > 500`
+- `SELECT TenSP, LoaiSP, MAX(Gia) FROM SanPham GROUP BY LoaiSP`
+- `SELECT LoaiSP, AVG(Gia) FROM SanPham WHERE AVG(Gia) > 500 GROUP BY LoaiSP`
+- `SELECT Gia * 1.1 AS GiaMoi FROM SanPham WHERE GiaMoi > 1000`
+= Ba câu sai của bài 7: TenSP không nằm trong GROUP BY; WHERE chạy trước khi nhóm nên không dùng hàm tổng hợp; WHERE chưa biết bí danh GiaMoi.
+
+@@ H-gb | slide 12 tr.44 (bài 6)
+Cho DonHang(MaDH, SanPham, SoLuong, TrangThai). Tính tổng số lượng của từng sản phẩm có trạng thái 'Da Giao', chỉ hiện sản phẩm có tổng trên 100. Câu đúng là:
++ `SELECT SanPham, SUM(SoLuong) FROM DonHang WHERE TrangThai = 'Da Giao' GROUP BY SanPham HAVING SUM(SoLuong) > 100`
+- `SELECT SanPham, SUM(SoLuong) FROM DonHang WHERE TrangThai = 'Da Giao' AND SUM(SoLuong) > 100 GROUP BY SanPham`
+- `SELECT SanPham, SUM(SoLuong) FROM DonHang GROUP BY SanPham HAVING SUM(SoLuong) > 100`
+- `SELECT SanPham, SUM(SoLuong) FROM DonHang GROUP BY SanPham HAVING TrangThai = 'Da Giao' AND SUM(SoLuong) > 100`
+= Điều kiện trên từng dòng (TrangThai) vào WHERE, lọc trước khi nhóm; điều kiện trên nhóm (SUM) vào HAVING. Phương án 3 cộng cả đơn chưa giao; phương án 4 dùng cột không nhóm trong HAVING.
+
+@@ H-gb | slide 12 tr.37
+Cho bảng:
+
+{{bang SV.DangKy}}
+
+Kết quả của truy vấn sau là:
+```sql
+SELECT MaMH FROM DangKy GROUP BY MaMH HAVING COUNT(*) > 2
+```
++ CSDL; MMT
+- CSDL; MMT; ATTT
+- CSDL
+- (rỗng)
+= CSDL và MMT có 3 lượt đăng ký; ATTT có 2 (> 2 là lớn hơn thực sự).
+!kq SV
+
+@@ H-gb | slide 12 tr.46 (bài 8: khách hàng VIP)
+Cho các bảng:
+
+{{bang BH.KhachHang}}
+
+{{bang BH.DonHang}}
+
+Tìm tên khách hàng ở 'Hà Nội' có **tổng** giá trị đơn hàng trên 600 **và** có từ 2 đơn trở lên. Câu đúng là:
++ `SELECT K.TenKH FROM KhachHang K JOIN DonHang D ON K.MaKH = D.MaKH WHERE K.ThanhPho = 'Hà Nội' GROUP BY K.MaKH, K.TenKH HAVING SUM(D.TongTien) > 600 AND COUNT(*) >= 2`
+- `SELECT K.TenKH FROM KhachHang K JOIN DonHang D ON K.MaKH = D.MaKH WHERE K.ThanhPho = 'Hà Nội' GROUP BY K.MaKH, K.TenKH HAVING SUM(D.TongTien) > 600 OR COUNT(*) >= 2`
+- `SELECT K.TenKH FROM KhachHang K JOIN DonHang D ON K.MaKH = D.MaKH GROUP BY K.MaKH, K.TenKH HAVING SUM(D.TongTien) > 600 AND COUNT(*) >= 2`
+- `SELECT K.TenKH FROM KhachHang K JOIN DonHang D ON K.MaKH = D.MaKH WHERE K.ThanhPho = 'Hà Nội' GROUP BY K.MaKH, K.TenKH HAVING SUM(D.TongTien) > 600 AND COUNT(D.TongTien) >= 2`
+= Kết quả đúng: Lan, Nga. OR lấy thêm Sơn (một đơn 1200); bỏ điều kiện Hà Nội lấy thêm Minh; COUNT(D.TongTien) không đếm đơn D4 có TongTien NULL nên mất Nga.
+!chon BH SELECT TenKH FROM KhachHang WHERE MaKH IN ('K1', 'K3')
+
+@@ H-gb | slide 12 tr.31, 33
+Phát biểu nào về GROUP BY là **đúng**?
++ Mọi cột xuất hiện trong SELECT mà không nằm trong hàm tổng hợp đều phải có trong GROUP BY; cột nhóm thì không bắt buộc phải có trong SELECT
+- Mọi cột trong GROUP BY bắt buộc phải xuất hiện trong SELECT
+- Có thể SELECT bất kỳ cột nào, hệ quản trị tự chọn giá trị đại diện theo chuẩn SQL
+- GROUP BY chỉ dùng được với một cột
+= Chiều "cột trong SELECT → GROUP BY" mới là bắt buộc. GROUP BY nhiều cột tạo nhóm theo tổ hợp giá trị.
+
+@@ H-gb | slide 12 tr.34 (GROUP BY nhiều cột) | so
+Cho bảng:
+
+{{bang NV.NhanVien}}
+
+Truy vấn sau trả về bao nhiêu hàng?
+```sql
+SELECT MaPB, Luong, COUNT(*) FROM NhanVien GROUP BY MaPB, Luong
+```
++ 6
+- 4
+- 5
+- 3
+= Hai dòng cùng nhóm chỉ khi cả MaPB lẫn Luong giống nhau. Ở đây mọi cặp (MaPB, Luong) đều khác nhau (NV02 và NV06 cùng lương nhưng khác phòng).
+!dem NV
+
+@@ H-gb | slide 12 tr.39 (HAVING không phân biệt nhóm NULL) | so
+Cho bảng:
+
+{{bang NV.NhanVien}}
+
+Truy vấn sau trả về bao nhiêu hàng?
+```sql
+SELECT MaPB, MAX(Luong) FROM NhanVien GROUP BY MaPB HAVING MAX(Luong) > 1000
+```
++ 3
+- 4
+- 2
+- 1
+= Bốn nhóm: P1 (1500), P2 (2000, NULL bị bỏ qua), P3 (1200), nhóm NULL (900). HAVING loại nhóm NULL vì 900 ≤ 1000.
+!dem NV
+
+@@ H-gb | slide 12 tr.35 (COUNT(cột) trên nhóm toàn NULL)
+Cho các bảng:
+
+{{bang NV.PhongBan}}
+
+{{bang NV.NhanVien}}
+
+Trong kết quả của truy vấn sau, giá trị ở hàng của phòng P4 là:
+```sql
+SELECT P.MaPB, COUNT(N.MaNV)
+FROM PhongBan P LEFT JOIN NhanVien N ON P.MaPB = N.MaPB
+GROUP BY P.MaPB
+```
++ 0
+- 1
+- NULL
+- Không có hàng của P4
+= LEFT JOIN giữ P4 với MaNV NULL; COUNT(N.MaNV) không đếm NULL nên ra 0. Dùng COUNT(*) sẽ ra 1 (đếm nhầm).
+!gt NV SELECT COUNT(N.MaNV) FROM PhongBan P LEFT JOIN NhanVien N ON P.MaPB = N.MaPB WHERE P.MaPB = 'P4'
+
+%% ======================= H-vh: truy vấn con vô hướng (4)
+@@ H-vh | slide 12 tr.5 (lương cao hơn lương của Abel); slide 12 tr.25 (bài 1)
+Cho bảng:
+
+{{bang NV.NhanVien}}
+
+Kết quả của truy vấn sau là:
+```sql
+SELECT HoTen FROM NhanVien
+WHERE Luong > (SELECT Luong FROM NhanVien WHERE HoTen = 'Bình')
+```
++ An; Dũng
+- An; Dũng; Khoa
+- Dũng
+- An; Bình; Dũng; Khoa
+= Truy vấn con trả về một giá trị 1200; Khoa cũng 1200 nên không lớn hơn.
+!kq NV
+
+@@ H-vh | slide 12 tr.5, 7
+Chạy trên **MySQL**, câu sau gặp chuyện gì?
+```sql
+SELECT HoTen FROM NhanVien
+WHERE Luong = (SELECT Luong FROM NhanVien WHERE MaPB = 'P1')
+```
+(phòng P1 có hai nhân viên)
++ Báo lỗi vì truy vấn con dùng với = phải trả về nhiều nhất một giá trị, ở đây trả về hai
+- Chạy được, so sánh với giá trị đầu tiên của truy vấn con
+- Chạy được, tự hiểu = như IN
+- Chạy được, trả về rỗng
+= Truy vấn con vô hướng phải cho một dòng một cột; trả về nhiều dòng thì lỗi (MySQL: "Subquery returns more than 1 row"). Muốn so với tập thì dùng IN/ANY/ALL.
+
+@@ H-vh | slide 12 tr.9 (truy vấn con chứa hàm tổng hợp)
+Cho bảng:
+
+{{bang NV.NhanVien}}
+
+Kết quả của truy vấn sau là:
+```sql
+SELECT HoTen FROM NhanVien WHERE Luong = (SELECT MIN(Luong) FROM NhanVien)
+```
++ Hà
+- Chi
+- Chi; Hà
+- (rỗng)
+= MIN bỏ qua NULL nên MIN(Luong) = 900; truy vấn con hàm tổng hợp luôn trả đúng một dòng nên dùng = an toàn.
+!kq NV
+
+@@ H-vh | slide 12 tr.7 (truy vấn con vô hướng không trả dòng nào) | so
+Cho bảng:
+
+{{bang NV.NhanVien}}
+
+Truy vấn sau trả về bao nhiêu hàng (không có nhân viên tên 'Zoe')?
+```sql
+SELECT HoTen FROM NhanVien WHERE Luong > (SELECT Luong FROM NhanVien WHERE HoTen = 'Zoe')
+```
++ 0
+- 1
+- 5
+- 6
+= Truy vấn con vô hướng không có dòng nào thì được coi là NULL; so sánh với NULL cho UNKNOWN nên không hàng nào được chọn (không báo lỗi).
+!dem NV
+
+%% ======================= H-max: lớn nhất theo nhóm, "tất cả" (4)
+@@ H-max | slide 12 tr.26 (bài 2)
+Cho bảng:
+
+{{bang BH.DonHang}}
+
+Kết quả của truy vấn sau là:
+```sql
+SELECT MaDH FROM DonHang D1
+WHERE TongTien = (SELECT MAX(TongTien) FROM DonHang D2 WHERE D2.MaKH = D1.MaKH)
+```
++ D1; D3; D6; D7
+- D7
+- D1; D3; D4; D6; D7
+- D1; D3; D6
+= Với mỗi đơn, so với đơn lớn nhất của chính khách hàng đó: K1 → D1, K2 → D3, K3 → D6 (D4 có TongTien NULL), K6 → D7.
+!kq BH
+
+@@ H-max | TN250 câu 2, viết lại; slide 12 tr.11
+Cho bảng:
+
+{{bang SV.DangKy}}
+
+Câu nào tìm đúng MaSV có điểm môn 'ATTT' cao nhất?
++ `SELECT MaSV FROM DangKy WHERE MaMH = 'ATTT' AND Diem = (SELECT MAX(Diem) FROM DangKy WHERE MaMH = 'ATTT')`
+- `SELECT MaSV FROM DangKy WHERE MaMH = 'ATTT' AND Diem >= ALL (SELECT Diem FROM DangKy WHERE MaMH = 'ATTT')`
+- `SELECT MaSV FROM DangKy WHERE MaMH = 'ATTT' AND Diem > ANY (SELECT Diem FROM DangKy WHERE MaMH = 'ATTT')`
+- `SELECT MaSV FROM DangKy WHERE MaMH = 'ATTT' AND Diem = MAX(Diem)`
+= Môn ATTT có một điểm NULL: MAX bỏ qua NULL nên cho 9 (SV3). ">= ALL" gặp NULL không bao giờ ĐÚNG nên ra rỗng; "> ANY" cũng rỗng; hàm tổng hợp không được đặt trong WHERE.
+!chon@maria SV SELECT 'SV3'
+
+@@ H-max | slide 12 tr.20, 37 (câu "tất cả" bằng đếm)
+Cho các bảng:
+
+{{bang SV.MonHoc}}
+
+{{bang SV.DangKy}}
+
+Câu nào tìm MaSV của sinh viên đã đăng ký **tất cả** các môn có 3 tín chỉ?
++ `SELECT D.MaSV FROM DangKy D JOIN MonHoc M ON D.MaMH = M.MaMH WHERE M.SoTC = 3 GROUP BY D.MaSV HAVING COUNT(*) = (SELECT COUNT(*) FROM MonHoc WHERE SoTC = 3)`
+- `SELECT D.MaSV FROM DangKy D JOIN MonHoc M ON D.MaMH = M.MaMH WHERE M.SoTC = 3 GROUP BY D.MaSV HAVING COUNT(*) >= 1`
+- `SELECT MaSV FROM DangKy GROUP BY MaSV HAVING COUNT(*) = (SELECT COUNT(*) FROM MonHoc WHERE SoTC = 3)`
+- `SELECT D.MaSV FROM DangKy D WHERE D.MaMH IN (SELECT MaMH FROM MonHoc WHERE SoTC = 3)`
+= Hai môn 3 tín chỉ là CSDL, MMT; đúng là SV1, SV3. Phương án 2 và 4 là "ít nhất một môn"; phương án 3 đếm mọi môn nên ra SV1, SV2 (SV2 học CSDL và ATTT).
+!chon SV SELECT MaSV FROM SinhVien WHERE MaSV IN ('SV1', 'SV3')
+
+@@ H-max | slide 12 tr.26 (câu hỏi mở rộng: đồng hạng)
+Muốn tìm môn có **nhiều** sinh viên đăng ký nhất, vì sao `SELECT MaMH FROM DangKy GROUP BY MaMH ORDER BY COUNT(*) DESC LIMIT 1` có thể cho kết quả sai?
++ Nếu nhiều môn cùng đạt số lượt lớn nhất thì LIMIT 1 chỉ giữ một môn và bỏ sót các môn đồng hạng
+- Vì không được dùng COUNT(*) trong ORDER BY
+- Vì LIMIT phải đứng trước ORDER BY
+- Vì GROUP BY không dùng được với ORDER BY
+= Cách an toàn: HAVING COUNT(*) >= ALL (SELECT COUNT(*) FROM DangKy GROUP BY MaMH), hoặc so với MAX qua bảng dẫn xuất. Ở dữ liệu mẫu CSDL và MMT cùng có 3 lượt.
+
+%% ======================= H-tq: truy vấn con tương quan (3)
+@@ H-tq | slide 12 tr.17
+Cho bảng:
+
+{{bang NV.NhanVien}}
+
+Kết quả của truy vấn sau là:
+```sql
+SELECT N1.HoTen FROM NhanVien N1
+WHERE N1.Luong > (SELECT AVG(N2.Luong) FROM NhanVien N2 WHERE N2.MaPB = N1.MaPB)
+```
++ An
+- An; Dũng
+- An; Dũng; Khoa
+- An; Hà
+= Trung bình riêng từng phòng: P1 = 1350, P2 = 2000 (NULL bị bỏ qua), P3 = 1200. Hà có MaPB NULL nên N2.MaPB = NULL không khớp dòng nào, AVG là NULL và Hà bị loại.
+!kq NV
+
+@@ H-tq | slide 12 tr.6, 15–16
+Phát biểu nào về truy vấn con **tương quan** là đúng?
++ Nó tham chiếu tới cột của bảng ở truy vấn ngoài, nên không chạy độc lập được và phải tính lại cho từng dòng của truy vấn ngoài
+- Nó được tính một lần duy nhất trước truy vấn ngoài và dùng như hằng số
+- Nó chỉ được đặt trong mệnh đề FROM
+- Nó luôn nhanh hơn phép kết tương đương
+= Phương án 2 mô tả truy vấn con không tương quan. Truy vấn tương quan có thể rất chậm khi bảng ngoài lớn.
+
+@@ H-tq | slide 12 tr.20
+Cho các bảng:
+
+{{bang NV.NhanVien}}
+
+{{bang NV.ThamGia}}
+
+Kết quả của truy vấn sau là:
+```sql
+SELECT N.MaNV FROM NhanVien N
+WHERE 2 <= (SELECT COUNT(*) FROM ThamGia T WHERE T.MaNV = N.MaNV)
+```
++ NV01
+- NV01; NV02
+- NV01; NV02; NV03; NV04; NV06
+- (rỗng)
+= Chỉ NV01 tham gia 2 dự án. COUNT(*) trên tập rỗng cho 0 nên nhân viên chưa tham gia dự án nào bị loại đúng như mong muốn.
+!kq NV
+
+%% ======================= H-tt: thứ tự thực thi logic (3)
+@@ H-tt | slide 12 tr.38
+Thứ tự thực thi logic của câu SELECT có đủ các mệnh đề là:
++ FROM → WHERE → GROUP BY → HAVING → SELECT → ORDER BY
+- SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY
+- FROM → GROUP BY → WHERE → HAVING → SELECT → ORDER BY
+- FROM → WHERE → SELECT → GROUP BY → HAVING → ORDER BY
+= Từ sơ đồ này suy ra: không dùng bí danh của SELECT trong WHERE và HAVING; không đặt hàm tổng hợp trong WHERE.
+
+@@ H-tt | slide 12 tr.37, 45 (bài 7 câu b)
+Vì sao câu `SELECT LoaiSP, AVG(Gia) FROM SanPham WHERE AVG(Gia) > 500 GROUP BY LoaiSP` bị lỗi?
++ WHERE lọc từng dòng trước khi chia nhóm, lúc đó chưa có giá trị trung bình nên không dùng được hàm tổng hợp; phải chuyển điều kiện sang HAVING
+- Vì AVG chỉ dùng được với cột kiểu chuỗi
+- Vì GROUP BY phải đứng trước WHERE
+- Vì SELECT có hàm tổng hợp thì không được có GROUP BY
+= WHERE lọc dòng, HAVING lọc nhóm sau khi đã tính tổng hợp.
+
+@@ H-tt | slide 12 tr.41
+Câu `SELECT MAX(AVG(Luong)) FROM NhanVien GROUP BY MaPB` (hàm tổng hợp lồng nhau) chạy được trên hệ quản trị nào?
++ Chỉ Oracle; MySQL, SQL Server, PostgreSQL báo lỗi
+- Mọi hệ quản trị
+- MySQL và SQL Server
+- Không hệ nào, kể cả Oracle
+= Để chạy mọi nơi, viết qua bảng dẫn xuất: SELECT MAX(tb) FROM (SELECT AVG(Luong) AS tb FROM NhanVien GROUP BY MaPB) AS g.
+
+%% ======================= H-agg: hàm tổng hợp và NULL (6)
+@@ H-agg | slide 12 tr.29–30
+Cho bảng:
+
+{{bang NV.NhanVien}}
+
+Kết quả của truy vấn sau là:
+```sql
+SELECT COUNT(*), COUNT(Luong), COUNT(DISTINCT Luong) FROM NhanVien
+```
++ (6, 5, 4)
+- (6, 6, 5)
+- (5, 5, 4)
+- (6, 5, 5)
+= COUNT(*) đếm mọi dòng; COUNT(Luong) bỏ NULL của NV03; COUNT(DISTINCT Luong) đếm 1500, 1200, 2000, 900.
+!kq NV
+
+@@ H-agg | slide 12 tr.30, 35
+Cho bảng:
+
+{{bang SV.DangKy}}
+
+Giá trị của `SELECT AVG(Diem) FROM DangKy WHERE MaMH = 'ATTT'` là:
++ 9
+- 4.5
+- NULL
+- 0
+= Môn ATTT có hai dòng: 9 và NULL. AVG bỏ qua NULL nên chia cho 1, không phải cho 2.
+!gt SV SELECT AVG(Diem) FROM DangKy WHERE MaMH = 'ATTT'
+
+@@ H-agg | slide 12 tr.35 (quy tắc 4: trên tập rỗng)
+Cho bảng:
+
+{{bang NV.NhanVien}}
+
+Kết quả của truy vấn sau (phòng P4 không có nhân viên) là:
+```sql
+SELECT COUNT(*), SUM(Luong) FROM NhanVien WHERE MaPB = 'P4'
+```
++ (0, NULL)
+- (0, 0)
+- Không có hàng nào
+- (NULL, NULL)
+= Không có GROUP BY nên luôn có đúng một hàng. Trên tập rỗng COUNT cho 0, các hàm còn lại cho NULL.
+!kq NV
+
+@@ H-agg | slide 12 tr.36
+Bảng R(A, B) chỉ có một dòng (NULL, NULL). Kết quả của `SELECT A, COUNT(B) FROM R GROUP BY A` là:
++ Một dòng (NULL, 0)
+- Một dòng (NULL, 1)
+- Một dòng (NULL, NULL)
+- Không có dòng nào
+= NULL ở cột A vẫn tạo một nhóm; COUNT(B) không đếm NULL nên là 0. Với SUM(B) thì được NULL, với COUNT(*) thì được 1.
+
+@@ H-agg | slide 12 tr.29 (MIN/MAX dùng được với chuỗi, ngày)
+Cho bảng:
+
+{{bang BH.DonHang}}
+
+Kết quả của truy vấn sau là:
+```sql
+SELECT MIN(NgayDat), MAX(TongTien) FROM DonHang
+```
++ (2026-10-02, 1200)
+- (2026-12-08, 1200)
+- (2026-10-02, NULL)
+- Báo lỗi vì MIN không dùng được với ngày
+= MIN/MAX dùng được với số, chuỗi, ngày; MAX bỏ qua dòng D4 có TongTien NULL.
+!kq BH
+
+@@ H-agg | slide 12 tr.30, 35
+Với bảng DonHang ở trên (7 đơn, đơn D4 có TongTien NULL), `AVG(TongTien)` cho khoảng 633,33 nhưng `SUM(TongTien) / COUNT(*)` cho khoảng 542,86. Vì sao?
++ AVG và SUM bỏ qua dòng NULL (chia cho 6), còn COUNT(*) đếm cả dòng NULL (chia cho 7)
+- Vì SUM coi NULL là 0 còn AVG coi NULL là trung bình các giá trị khác
+- Vì AVG làm tròn còn phép chia thì không
+- Hai giá trị lẽ ra phải bằng nhau; đây là lỗi của hệ quản trị
+= Tổng 3800; AVG = 3800 / 6, còn SUM/COUNT(*) = 3800 / 7. Muốn bằng nhau phải chia cho COUNT(TongTien).
+
+%% ======================= H-from: truy vấn con trong FROM (3)
+@@ H-from | slide 12 tr.22
+Chạy trên **MySQL**, câu sau báo lỗi. Nguyên nhân là:
+```sql
+SELECT MAX(tb) FROM (SELECT MaPB, AVG(Luong) AS tb FROM NhanVien GROUP BY MaPB)
+```
++ Bảng dẫn xuất trong FROM chưa có bí danh
+- Không được dùng AVG trong truy vấn con
+- Không được dùng GROUP BY trong truy vấn con
+- MAX không dùng được với cột bí danh
+= MySQL, SQL Server, PostgreSQL ≤ 15 bắt buộc đặt bí danh cho bảng dẫn xuất: … GROUP BY MaPB) AS g.
+
+@@ H-from | slide 12 tr.22–23, 41
+Cho bảng:
+
+{{bang NV.NhanVien}}
+
+Giá trị trả về của truy vấn sau là:
+```sql
+SELECT MAX(tb) FROM (SELECT MaPB, AVG(Luong) AS tb FROM NhanVien GROUP BY MaPB) AS g
+```
++ 2000
+- 1360
+- 1350
+- 1500
+= Trung bình theo nhóm: P1 1350, P2 2000 (bỏ NULL), P3 1200, nhóm NULL 900; lớn nhất là 2000. 1360 là trung bình của cả bảng.
+!gt NV SELECT MAX(tb) FROM (SELECT MaPB, AVG(Luong) AS tb FROM NhanVien GROUP BY MaPB) AS g
+
+@@ H-from | slide 12 tr.19 (viết lại truy vấn tương quan bằng bảng dẫn xuất)
+Cho bảng:
+
+{{bang NV.NhanVien}}
+
+Câu nào tìm HoTen nhân viên có lương **cao hơn lương trung bình của phòng mình**, viết bằng bảng dẫn xuất và phép kết?
++ `SELECT N.HoTen FROM NhanVien N JOIN (SELECT MaPB, AVG(Luong) AS tb FROM NhanVien GROUP BY MaPB) g ON g.MaPB = N.MaPB WHERE N.Luong > g.tb`
+- `SELECT N.HoTen FROM NhanVien N WHERE N.Luong > (SELECT AVG(Luong) FROM NhanVien)`
+- `SELECT N.HoTen FROM NhanVien N JOIN (SELECT MaPB, AVG(Luong) AS tb FROM NhanVien GROUP BY MaPB) g ON g.MaPB = N.MaPB WHERE N.Luong >= g.tb`
+- `SELECT N.HoTen FROM NhanVien N, (SELECT AVG(Luong) AS tb FROM NhanVien) g WHERE N.Luong > g.tb`
+= Kết quả đúng chỉ có An. Phương án 2 và 4 so với trung bình cả công ty (1360) nên ra An, Dũng; dùng >= thì thêm Dũng (bằng trung bình P2) và Khoa (bằng trung bình P3).
+!chon NV SELECT HoTen FROM NhanVien WHERE MaNV = 'NV01'

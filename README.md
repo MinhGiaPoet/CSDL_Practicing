@@ -65,6 +65,11 @@ DeThi/
 │   ├── DeLuyen_GiuaKy_MaDe201.pdf, .docx … DeLuyen_GiuaKy_MaDe210.pdf, .docx
 │   ├── DapAn_DeLuyen_GiuaKy.md    Đáp án 10 đề (tính tự động, có lý do)
 │   └── nguon/                     cacDe.py (đặc tả đề), nganHangA.py (câu trắc nghiệm), taoDe.py, taoDocx.js, build.sh
+├── DeLuyen_CuoiKy/               10 đề trắc nghiệm luyện cuối kỳ mã 301–310, 40 câu rải đều giai đoạn A–I
+│   ├── DeLuyen_CuoiKy_MaDe301.md, .pdf … DeLuyen_CuoiKy_MaDe310.md, .pdf
+│   ├── DapAn_DeLuyen_CuoiKy.md    Đáp án, lời giải, nguồn từng câu, ba công thức đề và bảng phủ 73 dạng câu
+│   └── nguon/                     congThuc.py (dạng câu, công thức), cau_A–I.txt (câu viết tay), cauTinh.py + fdgen.py
+│                                  (câu FD/chuẩn hóa tính bằng fd.py), duLieu.py (bảng mẫu cho câu SQL), taoDe.py, inPdf.js, build.sh
 ├── TracNghiemTruong/             Trắc nghiệm của trường, xếp hàng đầu cùng Phần A đề giữa kỳ
 │   ├── NganHang345/               Ngân hàng đề hệ ĐHTX (2007), 345 câu, không đáp án; GhiChu.md xếp câu theo giai đoạn
 │   └── TracNghiem250/             250 câu có đáp án tô đỏ (anh chị khóa trên chia sẻ)

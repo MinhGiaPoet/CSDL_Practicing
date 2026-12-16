@@ -1,0 +1,399 @@
+%% Giai đoạn I: SQL cập nhật, giao dịch, ràng buộc (slide 13). Cú pháp xem đầu cau_A.txt.
+%% Hai bộ trắc nghiệm của trường không có câu giao dịch: phần này Claude soạn theo slide 13 (ghi số trang).
+
+%% ======================= I-acid: giao dịch, ACID, COMMIT/ROLLBACK/SAVEPOINT (10)
+@@ I-acid | slide 13 tr.26–28, 31
+Giao dịch chuyển 500 từ tài khoản tiết kiệm sang tài khoản thanh toán gồm: trừ tiền, cộng tiền, ghi nhật ký. Hệ thống mất điện ngay sau lệnh trừ tiền. Tính chất nào bảo đảm khi khởi động lại, lệnh trừ tiền bị hoàn tác?
++ Tính nguyên tử (Atomicity)
+- Tính nhất quán (Consistency)
+- Tính cô lập (Isolation)
+- Tính bền vững (Durability)
+= "Tất cả hoặc không gì": giao dịch chưa COMMIT thì mọi lệnh đã chạy của nó bị hoàn tác, CSDL không bao giờ bị quan sát ở trạng thái dở dang.
+
+@@ I-acid | slide 13 tr.36, 56
+Phát biểu nào về tính bền vững (Durability) và ghi nhật ký trước (WAL) là **đúng**?
++ Trước khi báo COMMIT thành công, chỉ cần ghi bản ghi nhật ký xuống đĩa; trang dữ liệu có thể ghi xuống muộn hơn
+- COMMIT phải chờ mọi trang dữ liệu bị sửa được ghi xuống đĩa
+- Bền vững nghĩa là dữ liệu không bao giờ bị sửa sau khi COMMIT
+- WAL ghi dữ liệu trước, ghi nhật ký sau
+= Nhờ vậy COMMIT nhanh; khi khởi động lại sau sự cố, hệ quản trị đọc nhật ký để làm lại (redo) phần đã COMMIT.
+
+@@ I-acid | slide 13 tr.28, 32, 34
+"Tổng số dư của hai tài khoản không đổi sau khi chuyển khoản" là một bất biến nghiệp vụ. Phát biểu nào **đúng**?
++ Không khai báo được bằng CHECK hay khóa ngoại; giao dịch là công cụ để trạng thái trung gian vi phạm bất biến không bao giờ bị nhìn thấy
+- Khai báo bằng một ràng buộc CHECK trên bảng tài khoản là đủ
+- Khai báo bằng khóa ngoại giữa hai tài khoản
+- Hệ quản trị tự kiểm tra mọi bất biến nghiệp vụ khi COMMIT
+= "Ràng buộc bảo vệ những gì HQT hiểu được; giao dịch bảo vệ những gì chỉ lập trình viên hiểu được" (slide 13 tr.34).
+
+@@ I-acid | slide 13 tr.57–58
+Chạy trong một giao dịch:
+```sql
+START TRANSACTION;
+INSERT INTO Products(ProductCode, Name) VALUES ('P07', 'Product 7');
+SAVEPOINT SP1;
+INSERT INTO Products(ProductCode, Name) VALUES ('P08', 'Product 8');
+ROLLBACK TO SAVEPOINT SP1;
+COMMIT;
+```
+Sau khi chạy xong, bảng Products có thêm:
++ Chỉ P07
+- Cả P07 và P08
+- Không bộ nào
+- Chỉ P08
+= Lùi về điểm lưu chỉ hủy phần việc sau SP1; giao dịch vẫn mở và COMMIT ghi nhận P07.
+
+@@ I-acid | slide 13 tr.24, 53
+Ở chế độ **autocommit** (mặc định của SQL Server, MySQL, PostgreSQL):
++ Mỗi câu lệnh là một giao dịch riêng, tự COMMIT khi chạy xong; muốn gộp nhiều lệnh phải mở giao dịch tường minh
+- Mọi câu lệnh từ lúc kết nối đến lúc ngắt là một giao dịch duy nhất
+- Câu lệnh đầu tiên sau COMMIT trước đó tự mở một giao dịch mới, người dùng phải tự COMMIT
+- Không câu lệnh nào được COMMIT cho tới khi gõ COMMIT
+= Phương án 3 là chế độ giao dịch ngầm, mặc định của Oracle.
+
+@@ I-acid | slide 13 tr.25, 53, 57
+Cách viết nào **không** phải cú pháp giao dịch của hệ quản trị nào trong bài?
++ `OPEN TRANSACTION … CLOSE TRANSACTION`
+- `START TRANSACTION; … COMMIT;` (chuẩn SQL, MySQL, PostgreSQL)
+- `BEGIN TRANSACTION … COMMIT TRANSACTION` (SQL Server)
+- `SAVE TRANSACTION SP1 … ROLLBACK TRANSACTION SP1` (điểm lưu trong SQL Server)
+= Ba cách còn lại đều có trong slide 13 tr.25, 57.
+
+@@ I-acid | slide 13 tr.55
+Trong khối `BEGIN CATCH … END CATCH` của T-SQL, vì sao phải kiểm tra `IF @@TRANCOUNT > 0` trước khi `ROLLBACK TRANSACTION`?
++ Vì một số lỗi đã tự hủy giao dịch, khi đó không còn giao dịch nào đang mở để ROLLBACK
+- Vì @@TRANCOUNT cho biết số dòng bị ảnh hưởng
+- Vì ROLLBACK chỉ chạy được khi có ít nhất hai giao dịch lồng nhau
+- Vì TRY…CATCH tự COMMIT trước khi vào CATCH
+= @@TRANCOUNT cho biết còn giao dịch nào đang mở hay không.
+
+@@ I-acid | slide 13 tr.36, 56
+Mất điện khi đang có một giao dịch T1 đã COMMIT (trang dữ liệu chưa kịp ghi xuống đĩa) và một giao dịch T2 chưa COMMIT. Khi khởi động lại, hệ quản trị dùng nhật ký để:
++ Làm lại (redo) T1 và hoàn tác (undo) T2
+- Hoàn tác cả T1 và T2
+- Làm lại cả T1 và T2
+- Bỏ qua T1 vì trang dữ liệu chưa được ghi
+= T1 đã COMMIT thì phải bền vững (redo); T2 dở dang thì phải nguyên tử (undo).
+
+@@ I-acid | slide 13 tr.30, 32
+Phát biểu nào về bốn tính chất ACID là **đúng**?
++ Chúng không độc lập: tính nhất quán chỉ được bảo đảm khi đã có tính nguyên tử và tính cô lập
+- Bốn tính chất hoàn toàn độc lập với nhau
+- Trong suốt giao dịch, CSDL không bao giờ được tạm thời vi phạm ràng buộc nghiệp vụ
+- Tính nhất quán do hệ quản trị chịu trách nhiệm hoàn toàn
+= Giữa giao dịch, CSDL được phép tạm thời không nhất quán, miễn là khi COMMIT mọi ràng buộc lại thỏa. Trách nhiệm nhất quán chia đôi giữa HQT và lập trình viên.
+
+@@ I-acid | slide 13 tr.31
+Hệ quản trị hiện thực tính nguyên tử bằng cách nào?
++ Ghi ảnh cũ của dữ liệu vào nhật ký giao dịch trước khi sửa, để khôi phục khi cần hoàn tác
+- Khóa toàn bộ CSDL trong suốt giao dịch
+- Kiểm tra ràng buộc CHECK sau mỗi câu lệnh
+- Sao lưu CSDL mỗi ngày
+= Nếu chỉ một phần giao dịch được ghi bền vững, tính nguyên tử bị vi phạm; nhật ký cho phép hoàn tác phần đó.
+
+%% ======================= I-fk: khóa ngoại, chính sách, PRIMARY KEY và UNIQUE (10)
+@@ I-fk | slide 13 tr.79–80
+Có khóa ngoại Sells(beer) → Beers(name), không khai báo chính sách. Phát biểu nào **đúng**?
++ Chèn vào Sells một loại bia không có trong Beers luôn bị từ chối; xóa một loại bia đang được Sells tham chiếu thì xử lý theo chính sách đã chọn (mặc định là từ chối)
+- Chèn vào Sells một loại bia không có trong Beers thì Beers tự thêm loại bia đó
+- Xóa ở Beers luôn được phép, các bộ Sells liên quan tự đổi thành NULL
+- Hai kiểu vi phạm đều được chọn chính sách CASCADE/SET NULL như nhau
+= Vi phạm kiểu (1) ở bảng tham chiếu luôn bị từ chối; chỉ kiểu (2) ở bảng được tham chiếu mới có chính sách.
+
+@@ I-fk | slide 13 tr.81–82 | so
+Cho bảng ThamGia (khóa ngoại MaNV → NhanVien(MaNV) **ON DELETE CASCADE**):
+
+{{bang NV.ThamGia}}
+
+Sau lệnh `DELETE FROM NhanVien WHERE MaNV = 'NV01'`, bảng ThamGia còn bao nhiêu dòng?
++ 4
+- 6
+- 5
+- 0
+= CASCADE xóa lan hai lượt tham gia của NV01 (DA1, DA2); còn 4 dòng.
+
+@@ I-fk | slide 13 tr.81
+NhanVien(MaPB) là khóa ngoại tham chiếu PhongBan(MaPB) với **ON DELETE SET NULL**. Xóa phòng P1 (đang có hai nhân viên NV01, NV02) thì:
++ P1 bị xóa; MaPB của NV01, NV02 thành NULL
+- Lệnh bị từ chối vì còn nhân viên thuộc P1
+- P1 bị xóa cùng NV01, NV02
+- P1 bị xóa; MaPB của NV01, NV02 vẫn là 'P1'
+= SET NULL phù hợp khi bộ con vẫn có nghĩa dù mất liên kết (nhân viên mất phòng ban).
+
+@@ I-fk | slide 13 tr.81–82; Ngân hàng SQL D2 (lỗi 1451)
+Khóa ngoại NhanVien(MaPB) → PhongBan(MaPB) được khai báo **không kèm** ON DELETE. Chạy `DELETE FROM PhongBan WHERE MaPB = 'P2'` khi còn nhân viên thuộc P2 thì:
++ Lệnh bị từ chối (chính sách mặc định NO ACTION)
+- P2 bị xóa, nhân viên thuộc P2 bị xóa theo
+- P2 bị xóa, MaPB của nhân viên đó thành NULL
+- P2 bị xóa, còn nhân viên giữ MaPB 'P2' (bộ treo)
+= Không khai báo gì thì mặc định là từ chối; MySQL báo lỗi 1451 (Cannot delete or update a parent row).
+
+@@ I-fk | slide 13 tr.83
+Sells(bar, beer, price) có PRIMARY KEY (bar, beer) và khóa ngoại beer → Beers(name) **ON DELETE SET NULL**. Điều gì xảy ra khi xóa một loại bia đang được bán?
++ Lỗi khi chạy: beer nằm trong khóa chính nên ngầm định NOT NULL, không gán NULL được
+- Các bộ Sells của loại bia đó có beer = NULL
+- Các bộ Sells của loại bia đó bị xóa
+- Không có gì xảy ra
+= SET NULL không dùng được với cột NOT NULL hoặc nằm trong khóa chính; PostgreSQL vẫn cho khai báo lúc CREATE TABLE nhưng báo lỗi khi xóa.
+
+@@ I-fk | slide 13 tr.77
+Phát biểu nào về khóa ngoại là **đúng**?
++ Cột được tham chiếu phải là PRIMARY KEY hoặc UNIQUE; giá trị khóa ngoại được phép NULL (trừ khi khai báo NOT NULL)
+- Cột được tham chiếu có thể là cột bất kỳ, kể cả có giá trị trùng
+- Khóa ngoại không bao giờ được NULL
+- Khóa ngoại phải trùng tên với cột được tham chiếu
+= Nếu cột được tham chiếu không duy nhất thì một giá trị khóa ngoại ứng với nhiều bộ, quan hệ trở nên vô nghĩa. Khóa ngoại NULL nghĩa là bộ đó không liên kết với bộ nào.
+
+@@ I-fk | slide 13 tr.64, 86
+So sánh PRIMARY KEY và UNIQUE, phát biểu nào **đúng**?
++ Một bảng có nhiều nhất một PRIMARY KEY nhưng có thể có nhiều UNIQUE; UNIQUE cho phép NULL, PRIMARY KEY thì không
+- Cả hai đều cho phép NULL
+- Một bảng có thể có nhiều PRIMARY KEY
+- UNIQUE không thể làm đích cho khóa ngoại
+= Số NULL cho phép trong cột UNIQUE tùy hệ: PostgreSQL, Oracle, MySQL cho nhiều; SQL Server chỉ cho đúng một.
+
+@@ I-fk | TN250 câu 133, viết lại
+Lệnh nào thiết lập khóa ngoại MaPB của bảng NhanVien tham chiếu PhongBan?
++ `ALTER TABLE NhanVien ADD FOREIGN KEY (MaPB) REFERENCES PhongBan(MaPB)`
+- `ADD FOREIGN KEY MaPB TO TABLE NhanVien`
+- `CREATE FOREIGN KEY (MaPB) REFERENCES NhanVien`
+- `INSERT MaPB INTO TABLE NhanVien`
+= Có thể đặt tên ràng buộc: ALTER TABLE NhanVien ADD CONSTRAINT fk_nv_pb FOREIGN KEY (MaPB) REFERENCES PhongBan(MaPB).
+
+@@ I-fk | TN250 câu 33, viết lại; slide 13 tr.87
+Bảng DonHang(MaDH, MaSP, SoLuong, GiaBan) cần khóa chính gồm hai cột MaDH, MaSP. Lệnh đúng là:
++ `ALTER TABLE DonHang ADD PRIMARY KEY (MaDH, MaSP)`
+- `ALTER TABLE DonHang ADD PRIMARY KEY (DonHang, MaDH, MaSP)`
+- `ALTER TABLE DonHang ADD PRIMARY (MaDH, MaSP)`
+- `ALTER TABLE DonHang ADD PRIMARY KEY MaDH, PRIMARY KEY MaSP`
+= Khóa nhiều thuộc tính phải viết thành một phần tử riêng PRIMARY KEY (a, b); khai báo hai PRIMARY KEY là sai vì mỗi bảng chỉ có một.
+
+@@ I-fk | slide 13 tr.81
+Chọn chính sách khóa ngoại phù hợp nghiệp vụ: (1) DongHoaDon → HoaDon; (2) NhanVien → PhongBan.
++ (1) ON DELETE CASCADE; (2) ON DELETE SET NULL
+- (1) ON DELETE SET NULL; (2) ON DELETE CASCADE
+- Cả hai ON DELETE CASCADE
+- Cả hai ON DELETE SET NULL
+= Dòng hóa đơn không có ý nghĩa độc lập nên xóa lan; nhân viên vẫn có nghĩa khi mất phòng nên gán NULL. Chọn chính sách là quyết định nghiệp vụ.
+
+%% ======================= I-cl: bốn mức cô lập (7)
+@@ I-cl | slide 13 tr.44, 49
+Theo chuẩn SQL-92, mức cô lập **thấp nhất** ngăn được hiện tượng đọc không lặp lại là:
++ Repeatable Read
+- Read Uncommitted
+- Read Committed
+- Serializable
+= Read Committed chỉ ngăn đọc bẩn; Repeatable Read ngăn thêm đọc không lặp lại (theo chuẩn vẫn cho phép hàng ảo); Serializable ngăn cả ba.
+
+@@ I-cl | slide 13 tr.44, 50
+Mức cô lập nào ngăn được **cả ba** hiện tượng đọc bẩn, đọc không lặp lại và hàng ảo theo chuẩn SQL-92?
++ Serializable
+- Repeatable Read
+- Read Committed
+- Read Uncommitted
+= Serializable bảo đảm khả tuần tự: kết quả chạy đồng thời tương đương một thứ tự chạy tuần tự nào đó.
+
+@@ I-cl | slide 13 tr.45, 48
+Mức cô lập **mặc định** của các hệ quản trị là:
++ PostgreSQL, SQL Server, Oracle: Read Committed; MySQL/InnoDB: Repeatable Read
+- Tất cả đều là Serializable
+- Tất cả đều là Read Uncommitted
+- PostgreSQL: Repeatable Read; MySQL: Read Committed
+= Bảng ở slide 13 tr.45.
+
+@@ I-cl | slide 13 tr.44
+Bảng bốn mức cô lập của chuẩn SQL-92 mô tả:
++ Mức bảo đảm tối thiểu; hệ quản trị được phép chặt hơn (PostgreSQL không bao giờ cho đọc bẩn, Repeatable Read của nó ngăn luôn hàng ảo)
+- Hành vi chính xác của mọi hệ quản trị
+- Mức tối đa, hệ quản trị không được chặt hơn
+- Chỉ áp dụng cho Oracle
+= Ví dụ trên PostgreSQL 16: Read Uncommitted chạy y hệt Read Committed.
+
+@@ I-cl | slide 13 tr.49, 51
+Hệ quản trị nào **không** có mức Repeatable Read (viết mức này sẽ lỗi cú pháp)?
++ Oracle
+- PostgreSQL
+- MySQL
+- SQL Server
+= Oracle chỉ nhận Read Committed, Serializable và mức riêng Read Only.
+
+@@ I-cl | slide 13 tr.45
+Bảng acc ban đầu có (1, 100) và (2, 100). Giao dịch T1 đọc `bal` của id = 1 và đếm số bộ có bal > 0; giữa hai lần đọc, T2 sửa bal của id = 1 thành 777, chèn (3, 50) rồi COMMIT; T1 đọc lại lần hai. Trên PostgreSQL ở mức **REPEATABLE READ**, lần đọc thứ hai của T1 cho:
++ bal = 100, số bộ = 2
+- bal = 777, số bộ = 3
+- bal = 777, số bộ = 2
+- bal = 100, số bộ = 3
+= Repeatable Read của PostgreSQL dùng ảnh chụp ổn định suốt giao dịch. Ở Read Committed thì được 777 và 3 (đọc không lặp lại và hàng ảo).
+
+@@ I-cl | slide 13 tr.51
+Lệnh `SET TRANSACTION ISOLATION LEVEL …` phải đặt ở đâu?
++ PostgreSQL: bên trong khối giao dịch (sau BEGIN); SQL Server: trước BEGIN TRANSACTION, có hiệu lực cho cả phiên
+- Ở mọi hệ đều phải đặt sau COMMIT
+- PostgreSQL: trước BEGIN; SQL Server: sau BEGIN TRANSACTION
+- Chỉ đặt được trong tệp cấu hình máy chủ
+= Đặt ngoài khối giao dịch trên PostgreSQL chỉ nhận cảnh báo và không có tác dụng.
+
+%% ======================= I-ht: các hiện tượng tranh chấp (7)
+@@ I-ht | slide 13 tr.39
+T1: `UPDATE acc SET bal = 900 WHERE id = 1` (chưa COMMIT). T2 đọc bal của id = 1 được 900. Sau đó T1 `ROLLBACK`, bal trở lại 100. Hiện tượng T2 gặp là:
++ Đọc bẩn (dirty read)
+- Đọc không lặp lại (non-repeatable read)
+- Hàng ảo (phantom read)
+- Mất cập nhật (lost update)
+= T2 đọc dữ liệu chưa COMMIT; giá trị 900 chưa từng tồn tại thật.
+
+@@ I-ht | slide 13 tr.40
+T1 đọc bal của id = 1 được 100. T2 sửa bal thành 777 và COMMIT. T1 đọc lại cùng bộ đó được 777. Hiện tượng T1 gặp là:
++ Đọc không lặp lại
+- Đọc bẩn
+- Hàng ảo
+- Mất cập nhật
+= Dữ liệu đọc được đã COMMIT (hợp lệ); vấn đề là T1 không còn thấy một ảnh chụp ổn định.
+
+@@ I-ht | slide 13 tr.41
+T1 chạy `SELECT count(*) FROM acc WHERE bal > 0` được 2. T2 chèn (3, 50) và COMMIT. T1 chạy lại câu đó được 3. Hiện tượng T1 gặp là:
++ Hàng ảo (phantom read)
+- Đọc không lặp lại
+- Đọc bẩn
+- Mất cập nhật
+= Số bộ thỏa điều kiện thay đổi vì có bộ mới lọt vào; khác đọc không lặp lại (giá trị của một bộ đã có thay đổi).
+
+@@ I-ht | slide 13 tr.38
+bal ban đầu 100. T1 và T2 cùng `SELECT bal` được 100; T1 ghi `UPDATE lu SET bal = 150` (100 + 50) rồi COMMIT; T2 ghi `UPDATE lu SET bal = 120` (100 + 20) rồi COMMIT. Giá trị cuối và tên hiện tượng là:
++ 120; mất cập nhật (lost update)
+- 170; không có hiện tượng gì
+- 150; đọc bẩn
+- 120; đọc không lặp lại
+= Phần +50 của T1 bị ghi đè. Chuẩn SQL-92 không liệt kê hiện tượng này và Read Committed không ngăn được nó.
+
+@@ I-ht | slide 13 tr.38
+Cách đơn giản và đúng nhất để tránh mất cập nhật khi cộng/trừ số dư là:
++ Viết `UPDATE lu SET bal = bal + 50`, để hệ quản trị tự đọc lại giá trị mới nhất
+- Đọc bal ra ứng dụng, cộng thêm rồi ghi lại bằng giá trị đã tính
+- Hạ mức cô lập xuống Read Uncommitted
+- Bỏ giao dịch, dùng chế độ autocommit
+= Với cùng kịch bản, cách này cho đúng 170. Nâng mức cô lập chỉ biến lỗi âm thầm thành lỗi báo ra; ứng dụng vẫn phải thử lại.
+
+@@ I-ht | slide 13 tr.42
+Điểm khác nhau giữa **đọc không lặp lại** và **hàng ảo** là:
++ Đọc không lặp lại: giá trị của một bộ đã có bị UPDATE và COMMIT; hàng ảo: tập bộ thỏa điều kiện thay đổi do INSERT/DELETE
+- Đọc không lặp lại: đọc dữ liệu chưa COMMIT; hàng ảo: đọc dữ liệu đã COMMIT
+- Hai hiện tượng là một, chỉ khác tên gọi
+- Hàng ảo chỉ xảy ra ở mức Serializable
+= Phát hiện đọc không lặp lại bằng cách đọc lại cùng một bộ; phát hiện hàng ảo bằng cách chạy lại cùng một truy vấn có điều kiện.
+
+@@ I-ht | slide 13 tr.37, 42
+Sắp xếp ba hiện tượng theo mức nghiêm trọng **giảm dần** theo slide:
++ Đọc bẩn → đọc không lặp lại → hàng ảo
+- Hàng ảo → đọc không lặp lại → đọc bẩn
+- Đọc không lặp lại → đọc bẩn → hàng ảo
+- Đọc bẩn → hàng ảo → đọc không lặp lại
+= Đọc bẩn dùng giá trị không có thật; đọc không lặp lại thấy một bộ đổi giá trị; hàng ảo thấy tập bộ đổi.
+
+%% ======================= I-dml: nhóm lệnh, INSERT (4)
+@@ I-dml | slide 13 tr.5–6, 59
+Cách phân nhóm nào **đúng** theo slide?
++ TRUNCATE thuộc DDL; COMMIT thuộc TCL; GRANT thuộc DCL
+- TRUNCATE thuộc DML; COMMIT thuộc DCL; GRANT thuộc DDL
+- TRUNCATE thuộc DDL; COMMIT thuộc DML; GRANT thuộc TCL
+- TRUNCATE thuộc DML; COMMIT thuộc TCL; GRANT thuộc DML
+= DDL: CREATE, ALTER, DROP, TRUNCATE; DML: SELECT, INSERT, UPDATE, DELETE; DCL: GRANT, REVOKE; TCL: COMMIT, ROLLBACK, SAVEPOINT.
+
+@@ I-dml | slide 13 tr.8, 10
+Bảng Persons(P_Id, LastName, FirstName, Address, City). Chạy `INSERT INTO Persons (P_Id, LastName, FirstName) VALUES (5, 'Tjessem', 'Jakob')`; cột Address không có DEFAULT và không NOT NULL, cột City có NOT NULL và không có DEFAULT. Kết quả là:
++ Câu lệnh bị từ chối vì City là NOT NULL mà không có giá trị mặc định
+- Chèn được, Address và City đều nhận NULL
+- Chèn được, City nhận chuỗi rỗng
+- Chèn được, Address và City nhận giá trị của bộ trước đó
+= Cột không được liệt kê nhận giá trị mặc định: NULL nếu không có DEFAULT và không bị NOT NULL; nếu NOT NULL mà không có DEFAULT thì lệnh bị từ chối.
+
+@@ I-dml | slide 13 tr.11
+Câu `INSERT INTO Studio(Name) SELECT DISTINCT studioName FROM Movies WHERE studioName NOT IN (SELECT Name FROM Studio)` có thể **không chèn được gì** dù có hãng phim mới. Khi nào?
++ Khi cột Studio.Name có chứa NULL: NOT IN trả về UNKNOWN cho mọi hàng; nên dùng NOT EXISTS
+- Khi thiếu từ khóa VALUES
+- Khi có DISTINCT trong SELECT
+- Khi bảng Movies có nhiều hơn một phim của cùng hãng
+= DISTINCT là cần thiết để không chèn lặp (một hãng có nhiều phim); INSERT … SELECT không dùng VALUES.
+
+@@ I-dml | TN250 câu 141, viết lại; slide 13 tr.8
+Lệnh nào chèn đúng một bộ vào bảng Publishers(pub_id, pub_name, city) theo dạng 1 (không liệt kê cột)?
++ `INSERT INTO Publishers VALUES ('0010', 'Pragmatics', 'Chicago')`
+- `INSERT INTO Publishers DATA ('0010', 'Pragmatics', 'Chicago')`
+- `INSERT INTO Publishers TUPLES ('0010', 'Pragmatics', 'Chicago')`
+- `INSERT Publishers SET ('0010', 'Pragmatics', 'Chicago')`
+= Dạng 1 phải ghi giá trị cho mọi cột theo đúng thứ tự khai báo; slide khuyên dùng dạng 2 (liệt kê tên cột) để không phụ thuộc thứ tự cột.
+
+%% ======================= I-ud: UPDATE, DELETE (3)
+@@ I-ud | TN250 câu 130, 219; slide 13 tr.12–15
+Phát biểu nào về UPDATE và DELETE là **đúng**?
++ Bỏ mệnh đề WHERE thì UPDATE sửa (DELETE xóa) mọi bộ của bảng; cấu trúc bảng vẫn còn
+- Bỏ WHERE thì câu lệnh báo lỗi cú pháp
+- Bỏ WHERE thì hệ quản trị hỏi người dùng nhập điều kiện
+- `DELETE * FROM Persons` là cú pháp chuẩn để xóa mọi bộ
+= DELETE * chỉ có trong MS Access. Thói quen an toàn: chạy SELECT với đúng WHERE đó trước, hoặc đặt trong giao dịch.
+
+@@ I-ud | slide 13 tr.17
+Xóa mọi sinh viên thuộc lớp có Name = 'Software Engineering' (Students(StudentID, …, ClassID), Classes(ClassID, Name, Teacher)). Cách viết nào chạy được trên **mọi** hệ quản trị?
++ `DELETE FROM Students WHERE ClassID IN (SELECT ClassID FROM Classes WHERE Name = 'Software Engineering')`
+- `DELETE S FROM Students AS S INNER JOIN Classes AS C ON S.ClassID = C.ClassID WHERE C.Name = 'Software Engineering'`
+- `DELETE FROM Students, Classes WHERE Students.ClassID = Classes.ClassID AND Classes.Name = 'Software Engineering'`
+- `DELETE Students WHERE Classes.Name = 'Software Engineering'`
+= Phương án 2 là mở rộng riêng của SQL Server (T-SQL); MySQL dùng DELETE t1 FROM t1 JOIN t2, PostgreSQL dùng USING. Dạng truy vấn con là chuẩn.
+
+@@ I-ud | TN250 câu 51, viết lại; slide 13 tr.12
+Tăng lương 10% cho các nhân viên tham gia dự án 'DA3' (NhanVien(MaNV, …, Luong), ThamGia(MaNV, MaDA, SoGio)). Câu đúng theo chuẩn là:
++ `UPDATE NhanVien SET Luong = Luong * 1.1 WHERE MaNV IN (SELECT MaNV FROM ThamGia WHERE MaDA = 'DA3')`
+- `UPDATE NhanVien SET Luong = Luong * 1.1 WHERE ThamGia.MaDA = 'DA3'`
+- `UPDATE NhanVien SET Luong = Luong * 10% WHERE MaNV IN (SELECT MaNV FROM ThamGia WHERE MaDA = 'DA3')`
+- `UPDATE NhanVien SET Luong * 1.1 WHERE MaNV IN (SELECT MaNV FROM ThamGia WHERE MaDA = 'DA3')`
+= Biểu thức bên phải dấu = tính trên giá trị cũ của bộ nên Luong = Luong * 1.1 hợp lệ. Không tham chiếu được ThamGia khi nó không có trong câu lệnh.
+
+%% ======================= I-check: NOT NULL, CHECK, khẳng định (3)
+@@ I-check | slide 13 tr.65, 67
+Bảng Sells có `price REAL CHECK (price <= 5.00)`. Lệnh `INSERT INTO Sells(bar, beer, price) VALUES ('Joe''s Bar', 'Bud', NULL)`:
++ Được chấp nhận, vì điều kiện cho UNKNOWN chứ không SAI
+- Bị từ chối vì NULL không thỏa price <= 5.00
+- Bị từ chối vì thiếu giá trị cho cột có CHECK
+- Được chấp nhận và price được gán 0
+= CHECK chỉ chặn bộ làm điều kiện chắc chắn SAI. Muốn cấm NULL phải thêm NOT NULL.
+
+@@ I-check | slide 13 tr.62, 71–75
+Ràng buộc "số quán bar không được nhiều hơn số người uống", liên quan hai bảng Bars và Drinkers, đúng ra phải khai báo bằng gì theo chuẩn SQL?
++ Một khẳng định: CREATE ASSERTION … CHECK ((SELECT COUNT(*) FROM Bars) <= (SELECT COUNT(*) FROM Drinkers)); nhưng chưa hệ quản trị phổ biến nào cài đặt, thực tế dùng trigger
+- Một CHECK mức bộ trên bảng Bars
+- Một CHECK mức thuộc tính trên cột name của Drinkers
+- Một khóa ngoại từ Bars sang Drinkers
+= CHECK gắn vào một bảng và chỉ được kiểm khi chính bảng đó thay đổi (xóa bớt Drinkers cũng làm vi phạm); khẳng định là đối tượng độc lập của lược đồ.
+
+@@ I-check | slide 13 tr.89–92
+Toàn vẹn **miền** được thực thi trong SQL bằng:
++ Kiểu dữ liệu của cột, NOT NULL, CHECK và DEFAULT
+- PRIMARY KEY
+- FOREIGN KEY
+- Giao dịch và mức cô lập
+= Ba loại toàn vẹn: thực thể (khóa chính duy nhất, không NULL), tham chiếu (khóa ngoại), miền (kiểu, NOT NULL, CHECK, DEFAULT).
+
+%% ======================= I-trunc: DELETE, TRUNCATE, DROP (3)
+@@ I-trunc | slide 13 tr.19, 22
+Phát biểu nào về TRUNCATE TABLE là **đúng**?
++ Là lệnh DDL, xóa mọi bộ nhưng giữ cấu trúc bảng và ràng buộc, không có WHERE, không kích hoạt trigger ON DELETE
+- Là lệnh DML, xóa được theo điều kiện WHERE
+- Xóa cả cấu trúc bảng giống DROP TABLE
+- Chậm hơn DELETE vì ghi nhật ký từng bộ
+= TRUNCATE nhanh vì giải phóng cả trang dữ liệu, không ghi log từng bộ; mọi xử lý nghiệp vụ gắn vào trigger ON DELETE bị bỏ qua.
+
+@@ I-trunc | slide 13 tr.23
+`BEGIN; TRUNCATE t; ROLLBACK;` — dữ liệu của t có quay lại không?
++ Có trên PostgreSQL và SQL Server; không trên Oracle và MySQL/InnoDB (DDL gây commit ngầm)
+- Không, trên mọi hệ quản trị TRUNCATE đều không hoàn tác được
+- Có, trên mọi hệ quản trị
+- Có trên MySQL, không trên PostgreSQL
+= "TRUNCATE không thể hoàn tác" chỉ đúng với một số hệ quản trị.
+
+@@ I-trunc | TN250 câu 24, 127, viết lại; slide 13 tr.6, 19
+Muốn xóa hẳn bảng KhachHang khỏi lược đồ (cả cấu trúc lẫn dữ liệu), dùng lệnh nào?
++ `DROP TABLE KhachHang`
+- `DELETE TABLE KhachHang`
+- `TRUNCATE TABLE KhachHang`
+- `REMOVE TABLE KhachHang`
+= DELETE và TRUNCATE chỉ xóa bộ, giữ cấu trúc; DELETE TABLE, REMOVE TABLE không phải cú pháp SQL. Xóa bảng thì dữ liệu trong bảng cũng mất theo.

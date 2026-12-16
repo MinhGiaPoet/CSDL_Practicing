@@ -33,6 +33,9 @@ Repo ôn tập môn Cơ sở dữ liệu (PTIT) của người dùng. Trao đổ
   RA 9/10, FD 16/10) và một đề giữa kỳ in giấy mã 104; ảnh gốc nén trong `DeThi/AnhGoc/`. `DeThi/GiuaKy_MaDe104/` là đề
   giữa kỳ dựng lại thành PDF/Word (chữ bôi đen được), nguồn và `build.sh` trong `nguon/`. `DeThi/DeLuyen_GiuaKy/` là 10 đề
   thi thử mã 201–210 cùng khung, sinh từ `nguon/cacDe.py` bằng `nguon/build.sh` (đáp án tự tính trong `DapAn_DeLuyen_GiuaKy.md`).
+  `DeThi/DeLuyen_CuoiKy/` (16/12/2026): 10 đề trắc nghiệm luyện cuối kỳ mã 301–310, 40 câu rải đều A–I theo ba công thức xoay
+  vòng (CT1–CT3, 73 dạng câu trong `nguon/congThuc.py`); ngân hàng câu `nguon/cau_A–I.txt` + `cauTinh.py`, sinh lại bằng
+  `nguon/build.sh --mariadb` (tự kiểm đáp án FD bằng `fd.py`, câu SQL bằng SQLite/MariaDB).
   `DeThi/DapAnChinhThuc/`: đáp án **của hệ thống** cho đủ câu Test 1–3 (kèm tỉ lệ lớp làm đúng, phương án sai hay bị chọn),
   trích từ file kết quả thi cả lớp. Đáp án trong các ngân hàng là Claude tự giải; khi hai bên khác nhau thì giải lại để
   kiểm, nhớ rằng đáp án hệ thống mới là đáp án được chấm. `DeThi/NganHang_BoSung_DBLab.md`: 10 câu trắc nghiệm chép thêm
@@ -70,7 +73,8 @@ cậy lời giải, giai đoạn, chỗ còn thiếu đề). Sau đó đọc `De
 (đề phụ thuộc hàm) hoặc `DeThi/NganHang_GiuaKy_MaDe104.md` (đề giữa kỳ trên giấy, mục 8 của hướng dẫn), rồi ra đề đúng
 phong cách đó. Đề trắc nghiệm theo thứ bậc ở mục 1 `NGUON_PRDP.md`: phần lớn câu lấy từ Phần A đề giữa kỳ và hai bộ trắc
 nghiệm của trường (`DeThi/TracNghiemTruong/`); Test 1–3 để bổ sung khi ôn riêng một chương. Đề kiểu giữa kỳ: thêm mục mới vào `DeThi/DeLuyen_GiuaKy/nguon/cacDe.py` (mã tiếp theo: 211) rồi chạy
-`build.sh`. **Đề luyện viết SQL:** đọc `BaiTap/SQL_DBLab/PhanLoai_SQL.md` (71 bài xếp theo phần G/H/I và độ khó, mục "Khi ra
+`build.sh`. Đề trắc nghiệm tổng hợp cuối kỳ: thêm câu vào `DeThi/DeLuyen_CuoiKy/nguon/` và mã đề vào `congThuc.py` (mã tiếp
+theo: 311) rồi chạy `build.sh --mariadb`. **Đề luyện viết SQL:** đọc `BaiTap/SQL_DBLab/PhanLoai_SQL.md` (71 bài xếp theo phần G/H/I và độ khó, mục "Khi ra
 đề luyện SQL"), chọn dạng theo phần đang ôn, viết đề mới theo văn `BaiTap/SQL_DBLab/DeLuyen_VanDeThi.md`, chạy thử lời giải
 trên MariaDB trước khi đưa. Ưu tiên dạng bài của "ATTT - Final test" (đánh dấu ⭐), bài cuối cô cho luyện, sát đề cuối kỳ nhất.
 DB-Lab có **hai trình SQL**: mỗi câu có "CSDL mặc định" là MySQL hoặc SQL Server, đổi được bằng menu "Trình SQL". Đề luyện

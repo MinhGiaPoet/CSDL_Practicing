@@ -1,0 +1,353 @@
+%% Giai đoạn B: mô hình ER/EER (slide 03, 04). Cú pháp xem đầu cau_A.txt.
+
+%% ======================= B-lk: liên kết, tỉ lệ lực lượng, ràng buộc tham gia (10)
+@@ B-lk | TN250 câu 154, viết lại (thêm ràng buộc tham gia)
+"Mỗi sinh viên phải đăng ký ít nhất một môn học và có thể đăng ký nhiều môn. Mỗi môn học có thể có nhiều sinh viên đăng ký, nhưng cũng có thể chưa có sinh viên nào." Liên kết ĐĂNG KÝ giữa SINH VIÊN và MÔN HỌC là:
++ M:N; SINH VIÊN tham gia toàn bộ, MÔN HỌC tham gia một phần
+- 1:N; SINH VIÊN tham gia toàn bộ, MÔN HỌC tham gia một phần
+- M:N; MÔN HỌC tham gia toàn bộ, SINH VIÊN tham gia một phần
+- M:N; cả hai tham gia toàn bộ
+= Hai phía đều "nhiều" nên M:N. "Ít nhất một" là tham gia toàn bộ (lực lượng tối thiểu 1); "có thể chưa có" là tham gia một phần.
+
+@@ B-lk | Test 1 ERD_607489 (lớp đúng 94%)
+Trong mô hình ER, ràng buộc tham gia **toàn bộ** của tập thực thể X vào liên kết 1:N với Y có nghĩa là:
++ Mọi thực thể của X phải tham gia ít nhất một lần vào liên kết với Y
+- Mọi thực thể của Y phải tham gia vào liên kết với X
+- Mỗi thực thể của X tham gia đúng một lần vào liên kết
+- X là thực thể yếu, phụ thuộc vào Y
+= Slide 03 tr.29: sự tham gia của E là đầy đủ (total) nếu mọi thực thể của E tham gia ít nhất một liên kết. Phương án "Y" là phương án sai lớp hay chọn.
+
+@@ B-lk | TN250 câu 181, viết lại; slide 03 tr.22
+"Một nhân viên giám sát một số nhân viên khác" được mô hình hóa bằng:
++ Liên kết đệ quy trên NHÂN VIÊN, với hai vai trò giám sát và bị giám sát
+- Liên kết tam phân giữa ba tập thực thể
+- Thực thể yếu NHÂN VIÊN GIÁM SÁT
+- Tổng quát hóa từ NHÂN VIÊN
+= Cùng một kiểu thực thể tham gia liên kết với hai vai trò khác nhau là liên kết đệ quy.
+
+@@ B-lk | slide 04 tr.51; slide 03 tr.21–22
+Phát biểu nào về liên kết trong ER là **đúng**?
++ Giữa cùng hai kiểu thực thể có thể có nhiều kiểu liên kết khác nhau, và vai trò bắt buộc phải ghi với liên kết đệ quy
+- Giữa hai kiểu thực thể chỉ được có một kiểu liên kết
+- Liên kết không được có thuộc tính riêng
+- Vai trò chỉ được ghi với liên kết nhiều ngôi
+= Ví dụ NHÂN VIÊN – PHÒNG BAN có cả LÀM VIỆC và QUẢN LÝ; liên kết có thể có thuộc tính (Giờ của THAMGIA); vai trò bắt buộc với đệ quy, nên ghi với liên kết khác khi tên chưa đủ rõ.
+
+@@ B-lk | slide 03 tr.24
+Trong ERD dùng bản số (min, max), cặp (1, N) ghi ở phía NHÂN VIÊN của liên kết THAM GIA với DỰ ÁN có nghĩa là:
++ Mỗi nhân viên tham gia ít nhất 1 và có thể nhiều dự án
+- Mỗi dự án có ít nhất 1 và có thể nhiều nhân viên
+- Mỗi nhân viên tham gia đúng một dự án
+- Liên kết THAM GIA có từ 1 đến N thuộc tính
+= Bản số (min, max) là số lượng tối thiểu và tối đa các liên kết mà **một thực thể** (ở phía ghi bản số) có thể tham gia.
+
+@@ B-lk | TN250 câu 9, đổi cặp thực thể hỏi
+"Mỗi sinh viên học nhiều lớp, mỗi lớp có nhiều sinh viên nhưng chỉ do một giáo viên dạy; một giáo viên có thể dạy nhiều lớp." Tỉ lệ lực lượng của liên kết DẠY giữa GIÁO VIÊN và LỚP là:
++ 1:N (một giáo viên – nhiều lớp)
+- M:N
+- 1:1
+- N:1 (nhiều giáo viên – một lớp)
+= Mỗi lớp có đúng một giáo viên, một giáo viên nhiều lớp. (Liên kết SINH VIÊN – LỚP mới là M:N.)
+
+@@ B-lk | slide 03 tr.22; slide 04 tr.49
+Liên kết HỢP ĐỒNG nối ba tập thực thể DIỄN VIÊN, PHIM, HÃNG PHIM (mỗi hợp đồng ghi diễn viên nào đóng phim nào cho hãng nào) là liên kết:
++ Tam phân (bậc 3)
+- Nhị phân (bậc 2)
+- Đệ quy (bậc 1)
+- Bốn ngôi (bậc 4)
+= Bậc của liên kết là số kiểu thực thể tham gia: ở đây là 3.
+
+@@ B-lk | slide 03 tr.11, 23–29 (bài toán Công ty)
+"Mỗi phòng ban có đúng một trưởng phòng là một nhân viên; mỗi nhân viên quản lý nhiều nhất một phòng ban." Liên kết QUẢN LÝ giữa NHÂN VIÊN và PHÒNG BAN là:
++ 1:1; PHÒNG BAN tham gia toàn bộ, NHÂN VIÊN tham gia một phần
+- 1:1; NHÂN VIÊN tham gia toàn bộ, PHÒNG BAN tham gia một phần
+- 1:N; PHÒNG BAN tham gia toàn bộ
+- M:N; cả hai tham gia một phần
+= Mỗi phía nhiều nhất một nên 1:1. Phòng nào cũng phải có trưởng phòng (toàn bộ), còn đa số nhân viên không quản lý phòng nào (một phần).
+
+@@ B-lk | slide 03 tr.30 (ví dụ ngân hàng)
+Mỗi khoản vay (LOAN) có ít nhất một khách hàng đứng tên; có những khách hàng (CUSTOMER) không vay gì. Về ràng buộc tham gia vào liên kết borrower:
++ LOAN tham gia toàn bộ, CUSTOMER tham gia một phần
+- CUSTOMER tham gia toàn bộ, LOAN tham gia một phần
+- Cả hai tham gia toàn bộ
+- Cả hai tham gia một phần
+= Đúng ví dụ ở slide 03 tr.30.
+
+@@ B-lk | Test 1 S1_292752 (lớp đúng 97%), thêm ràng buộc tham gia
+"Một khách hàng có thể có nhiều đơn hàng (có khách chưa đặt đơn nào); mỗi đơn hàng thuộc về đúng một khách hàng." Phát biểu đúng là:
++ KHÁCH HÀNG (1) – ĐƠN HÀNG (N); ĐƠN HÀNG tham gia toàn bộ
+- KHÁCH HÀNG (N) – ĐƠN HÀNG (1); KHÁCH HÀNG tham gia toàn bộ
+- KHÁCH HÀNG (1) – ĐƠN HÀNG (N); KHÁCH HÀNG tham gia toàn bộ
+- KHÁCH HÀNG (M) – ĐƠN HÀNG (N); không có ràng buộc tham gia
+= Mỗi đơn có đúng một khách (phía 1 là khách hàng); đơn nào cũng phải có khách nên ĐƠN HÀNG tham gia toàn bộ.
+
+%% ======================= B-eer: ER mở rộng (10)
+@@ B-eer | slide 04 tr.32–34
+Phát biểu nào về cụ thể hóa và tổng quát hóa là **đúng**?
++ Cụ thể hóa đi từ trên xuống, tổng quát hóa đi từ dưới lên; cả hai cho ra cùng một ký pháp tam giác ISA
+- Cụ thể hóa đi từ dưới lên, tổng quát hóa đi từ trên xuống
+- Hai quá trình cho ra hai ký pháp khác nhau trên ERD
+- Tổng quát hóa tách một tập thực thể thành các tập con có thuộc tính riêng
+= Cụ thể hóa xuất phát từ một tập thực thể và tách các tập con; tổng quát hóa gộp nhiều tập thực thể có thuộc tính chung.
+
+@@ B-eer | slide 04 tr.37
+"Một PERSON chỉ có thể là STUDENT hoặc INSTRUCTOR, không đồng thời cả hai." Đây là ràng buộc:
++ Không giao nhau (disjoint)
+- Giao nhau (overlapping)
+- Toàn bộ (total)
+- Do người dùng xác định (user-defined)
+= Ràng buộc thứ hai: một thực thể mức cao thuộc nhiều nhất một tập mức thấp. Ký pháp: ghi chữ disjoint cạnh tam giác ISA.
+
+@@ B-eer | slide 04 tr.38
+Trên ERD, tam giác ISA nối với tập thực thể mức cao bằng **đường đôi** có nghĩa là:
++ Mọi thực thể mức cao phải thuộc ít nhất một tập thực thể mức thấp (toàn bộ)
+- Một thực thể mức cao có thể thuộc nhiều tập mức thấp (giao nhau)
+- Thành viên được xác định tự động theo một thuộc tính
+- Tập thực thể mức thấp là thực thể yếu
+= Đường đôi là ràng buộc toàn bộ; đường đơn (mặc định) là một phần.
+
+@@ B-eer | slide 04 tr.39
+Một ERD có tổng quát hóa NGƯỜI → {NHÂN VIÊN, KHÁCH HÀNG}, tam giác ISA nối với NGƯỜI bằng đường đôi và **không** ghi disjoint. Ý nghĩa là:
++ Mỗi người liên quan tới công ty phải là nhân viên hoặc khách hàng, và có thể đồng thời là cả hai
+- Mỗi người là nhân viên hoặc khách hàng, không thể là cả hai
+- Có người không phải nhân viên cũng không phải khách hàng, và không ai là cả hai
+- Có người không thuộc tập con nào, có người thuộc cả hai
+= Đường đôi: toàn bộ. Không ghi disjoint: giao nhau. Đúng ví dụ ở slide 04 tr.39.
+
+@@ B-eer | slide 04 tr.35
+Tập thực thể mức thấp STUDENT (con của PERSON) kế thừa những gì?
++ Mọi thuộc tính của PERSON và mọi liên kết mà PERSON tham gia
+- Chỉ thuộc tính khóa của PERSON
+- Mọi thuộc tính của PERSON, nhưng không kế thừa liên kết
+- Không kế thừa gì; chỉ có thuộc tính riêng
+= Slide 04 tr.35: tập thực thể mức thấp kế thừa cả thuộc tính lẫn liên kết của tập mức cao.
+
+@@ B-eer | slide 04 tr.36
+"Nếu job_type = 'Instructor' thì PERSON đó thuộc INSTRUCTOR; nếu job_type = 'Student' thì thuộc STUDENT." Đây là loại ràng buộc điều kiện thành viên nào?
++ Theo mệnh đề xác định (condition-defined), cụ thể là theo thuộc tính (attribute-defined)
+- Do người dùng xác định (user-defined)
+- Ràng buộc toàn bộ
+- Ràng buộc giao nhau
+= Thành viên được quyết định tự động bằng điều kiện trên thuộc tính; mọi tập con dùng chung thuộc tính job_type nên gọi là cụ thể hóa theo thuộc tính.
+
+@@ B-eer | slide 04 tr.35
+Khi một tập thực thể mức thấp tham gia **nhiều hơn một** liên kết ISA (đa kế thừa), cấu trúc phân cấp các tập thực thể là:
++ Một lưới (lattice), không còn là cây
+- Vẫn là một cây
+- Một danh sách liên kết
+- Không hợp lệ trong EER
+= Kế thừa đơn cho cây; đa kế thừa cho lưới.
+
+@@ B-eer | slide 04 tr.34
+Nhìn vào một ERD đã hoàn thành có tam giác ISA, ta có biết nó được tạo bằng cụ thể hóa hay tổng quát hóa không?
++ Không, vì hai quá trình cho ra cùng một ký pháp
+- Có: nếu ghi disjoint thì là cụ thể hóa
+- Có: nếu nối bằng đường đôi thì là tổng quát hóa
+- Có: tổng quát hóa luôn vẽ tam giác ngược
+= Hai quá trình chỉ khác điểm xuất phát và mục đích; ký pháp giống nhau.
+
+@@ B-eer | slide 04 tr.37–38
+"Mỗi PHƯƠNG TIỆN phải là XE CON hoặc XE TẢI, và có loại xe vừa là xe con vừa là xe tải (xe bán tải)." Cụ thể hóa này là:
++ Toàn bộ và giao nhau
+- Toàn bộ và không giao nhau
+- Một phần và giao nhau
+- Một phần và không giao nhau
+= "Phải là" → toàn bộ; "vừa là… vừa là…" → giao nhau. Hai ràng buộc độc lập nhau nên có đủ 4 tổ hợp.
+
+@@ B-eer | slide 04 tr.38
+"Một số NGƯỜI trong trường không phải SINH VIÊN cũng không phải GIẢNG VIÊN." Ràng buộc nào được mô tả?
++ Một phần (partial), ký pháp đường nối đơn
+- Toàn bộ (total), ký pháp đường đôi
+- Không giao nhau, ghi chữ disjoint
+- Giao nhau, ghi chữ overlapping
+= Tồn tại thực thể mức cao không thuộc tập con nào → một phần; đây là trường hợp mặc định.
+
+%% ======================= B-tt: các loại thuộc tính (4)
+@@ B-tt | Test 1 S1_952931 (lớp đúng 100%)
+Trong ERD, thuộc tính đa trị được biểu diễn bằng:
++ Hình elip đôi
+- Hình elip nét đứt
+- Hình elip có tên gạch chân
+- Hình thoi
+= Elip nét đứt là thuộc tính dẫn xuất; tên gạch chân là thuộc tính khóa; hình thoi là liên kết.
+
+@@ B-tt | Test 1 S1_473203; TN250 câu 119
+Trong ERD, Số CMND của thực thể GIẢNG VIÊN là duy nhất cho mỗi giảng viên. Số CMND được biểu diễn là:
++ Thuộc tính khóa (tên gạch chân)
+- Thuộc tính đa trị
+- Thuộc tính dẫn xuất
+- Một thực thể riêng
+= Giá trị duy nhất, định danh thực thể → thuộc tính khóa.
+
+@@ B-tt | slide 03 tr.17
+Thuộc tính nào nên được mô hình hóa là **đa trị**?
++ Số điện thoại của sinh viên (một sinh viên có thể có vài số)
+- Số tín chỉ sinh viên đăng ký trong một kỳ
+- Ngày sinh của sinh viên
+- Mã sinh viên
+= Đa trị: có nhiều giá trị tại cùng một thời điểm. Số tín chỉ đăng ký trong một kỳ là đơn trị (ví dụ của slide).
+
+@@ B-tt | slide 03 tr.18
+Thực thể KHÁCH HÀNG của ngân hàng có thuộc tính loans-held: số khoản vay của khách hàng, tính bằng cách đếm các khoản vay liên quan. Đây là thuộc tính:
++ Dẫn xuất
+- Đa trị
+- Phức hợp
+- Khóa
+= Giá trị tính được từ các thực thể liên quan → thuộc tính dẫn xuất (elip nét đứt).
+
+%% ======================= B-mh: mô hình dữ liệu, thành phần ER (4)
+@@ B-mh | slide 03 tr.3–4
+Ba thành phần của một mô hình dữ liệu là:
++ Cấu trúc, thao tác, ràng buộc
+- Thực thể, thuộc tính, liên kết
+- Mức ngoài, mức khái niệm, mức trong
+- Bảng, hàng, cột
+= "Cấu trúc tạo ra vật chứa, thao tác xử lý nội dung, ràng buộc bảo vệ tính đúng đắn." Thực thể, thuộc tính, liên kết là ba thành phần của mô hình ER.
+
+@@ B-mh | TN250 câu 13, viết lại; slide 03 tr.12
+Ba thành phần cốt lõi của mô hình thực thể – liên kết (ER) là:
++ Tập thực thể, thuộc tính, mối liên kết
+- Bảng, khóa chính, khóa ngoại
+- Cấu trúc, thao tác, ràng buộc
+- Lược đồ, thể hiện, ánh xạ
+= Slide 03 tr.12.
+
+@@ B-mh | slide 03 tr.6
+Theo cách phân loại ở slide, mô hình ER thuộc nhóm nào?
++ Mô hình dựa trên đối tượng (object-based)
+- Mô hình dựa trên bản ghi (record-based), cùng nhóm với mô hình quan hệ
+- Mô hình dữ liệu vật lý
+- Mô hình phân cấp
+= Nhóm dựa trên bản ghi gồm phân cấp, mạng, quan hệ; ER dùng thực thể và đối tượng nên thuộc nhóm dựa trên đối tượng.
+
+@@ B-mh | TN250 câu 135, viết lại; slide 03 tr.12
+Lược đồ ER là công cụ trung tâm trong giai đoạn nào của quá trình thiết kế CSDL?
++ Thiết kế mức khái niệm
+- Thiết kế mức vật lý (chọn chỉ mục, phân vùng)
+- Cài đặt và tinh chỉnh hiệu năng
+- Viết truy vấn cho ứng dụng
+= Slide 03 tr.12: ER là công cụ trung tâm trong giai đoạn thiết kế CSDL mức khái niệm.
+
+%% ======================= B-yeu: thực thể yếu (6)
+@@ B-yeu | slide 04 tr.25–28
+Tập thực thể PAYMENT(payment-number, payment-date, payment-amount) ghi các lần trả nợ; payment-number được đánh lại từ 1 cho từng khoản vay LOAN(loan-number, amount). Khóa chính của PAYMENT là:
++ (loan-number, payment-number)
+- payment-number
+- loan-number
+- (payment-number, payment-date)
+= PAYMENT là thực thể yếu, khóa bộ phận payment-number; khóa chính = khóa của thực thể định danh LOAN ∪ khóa bộ phận.
+
+@@ B-yeu | slide 04 tr.26
+Liên kết định danh giữa một tập thực thể yếu và tập thực thể định danh của nó luôn là:
++ Liên kết M:1 từ thực thể yếu tới thực thể định danh, thực thể yếu tham gia toàn bộ
+- Liên kết M:N, cả hai tham gia một phần
+- Liên kết 1:N từ thực thể yếu tới thực thể định danh, thực thể định danh tham gia toàn bộ
+- Liên kết 1:1, cả hai tham gia toàn bộ
+= Mỗi thực thể yếu phụ thuộc đúng một thực thể định danh và không tồn tại nếu thiếu nó.
+
+@@ B-yeu | slide 04 tr.26–27; slide 03 tr.31
+Trên ERD, khóa bộ phận (partial key) của thực thể yếu được ký hiệu bằng:
++ Tên thuộc tính gạch chân nét đứt
+- Tên thuộc tính gạch chân nét liền
+- Hình elip đôi
+- Hình thoi nét đôi
+= Hình thoi nét đôi là liên kết định danh; chữ nhật nét đôi là thực thể yếu; gạch chân nét liền là khóa của thực thể mạnh.
+
+@@ B-yeu | slide 03 tr.31
+THÂN NHÂN (TenThanNhan, GioiTinh, QuanHe) là thực thể yếu, được định danh bởi NHÂN VIÊN (MaNV, …) qua liên kết PHỤ THUỘC. Hai nhân viên khác nhau có thể có thân nhân trùng tên. Khóa của THÂN NHÂN là:
++ (MaNV, TenThanNhan)
+- TenThanNhan
+- (TenThanNhan, QuanHe)
+- MaNV
+= TenThanNhan chỉ phân biệt các thân nhân của cùng một nhân viên (khóa bộ phận), phải ghép với MaNV.
+
+@@ B-yeu | slide 04 tr.25
+Một tập thực thể được gọi là **yếu** khi:
++ Không có đủ thuộc tính để tạo khóa chính của riêng nó
+- Không có thuộc tính nào
+- Có ít thuộc tính hơn các tập thực thể khác
+- Không tham gia liên kết nào
+= Thực thể yếu vẫn có thuộc tính và vẫn tham gia liên kết (ít nhất là liên kết định danh), chỉ là không tự có khóa chính.
+
+@@ B-yeu | slide 04 tr.66 (bài tập 3)
+Trong hệ thống quản lý sách, tập thực thể CHƯƠNG(so_chuong, tieu_de) có so_chuong đánh lại từ 1 trong mỗi cuốn SÁCH(MaSach, …). Kết luận đúng là:
++ CHƯƠNG là thực thể yếu, khóa bộ phận so_chuong, khóa chính (MaSach, so_chuong)
+- CHƯƠNG là thực thể mạnh với khóa so_chuong
+- CHƯƠNG là thuộc tính đa trị của SÁCH, không cần khóa
+- CHƯƠNG là thực thể yếu với khóa chính tieu_de
+= so_chuong chỉ phân biệt các chương trong cùng một cuốn sách.
+
+%% ======================= B-ag: kết hợp, nhiều ngôi, UML (3)
+@@ B-ag | slide 04 tr.41–47
+Có liên kết tam phân works-on giữa EMPLOYEE, BRANCH, JOB. Cần ghi người quản lý cho từng bộ ba (nhân viên, chi nhánh, công việc); có bộ ba không có người quản lý. Cách mô hình hóa tốt nhất theo slide là:
++ Dùng kết hợp: coi works-on như một tập thực thể mức cao rồi tạo liên kết manages giữa nó và MANAGER
+- Tạo liên kết bốn ngôi gộp works-on và manages
+- Tạo liên kết hai ngôi giữa MANAGER và EMPLOYEE
+- Biến MANAGER thành thuộc tính đa trị của EMPLOYEE
+= Gộp bốn ngôi làm mất các bộ ba không có quản lý; liên kết hai ngôi không nói được quản lý trong công việc nào ở chi nhánh nào. Kết hợp giữ được cả hai.
+
+@@ B-ag | slide 04 tr.48
+Một liên kết n ngôi (n > 2) luôn có thể thay bằng:
++ Một tập thực thể mới E cùng n liên kết nhị phân nhiều–một từ E tới từng tập thực thể tham gia (nhưng ràng buộc gốc phải phát biểu bổ sung)
+- n liên kết nhị phân trực tiếp giữa các cặp tập thực thể, không cần thêm tập thực thể nào
+- Một thuộc tính đa trị trên một tập thực thể bất kỳ
+- Một cụ thể hóa với n tập con
+= Slide 04 tr.48; lưu ý phép biến đổi không tự động bảo toàn ngữ nghĩa ràng buộc.
+
+@@ B-ag | slide 04 tr.53–58
+Phát biểu nào về đối chiếu ER và sơ đồ lớp UML là **đúng**?
++ Vị trí ghi ràng buộc lực lượng ở hai mô hình ngược nhau; liên kết có thuộc tính riêng được UML vẽ bằng lớp liên kết nối nét đứt
+- UML vẽ thuộc tính thành elip riêng như ER
+- Vị trí ghi ràng buộc lực lượng ở hai mô hình giống nhau
+- UML không biểu diễn được tổng quát hóa
+= Slide 04 tr.56 nhấn mạnh điểm dễ nhầm: vị trí ghi lực lượng ngược nhau. UML liệt kê thuộc tính trong hộp lớp và có biểu diễn tổng quát hóa.
+
+%% ======================= B-kh: khóa của tập liên kết, vị trí thuộc tính (3)
+@@ B-kh | slide 04 tr.6–7
+Liên kết depositor giữa CUSTOMER(customer-id, …) và ACCOUNT(account-number, …) có tỉ lệ M:N và thuộc tính riêng access-date. Khóa chính của tập liên kết depositor là:
++ (customer-id, account-number)
+- customer-id
+- account-number
+- (customer-id, account-number, access-date)
+= M:N → khóa = hợp khóa chính của hai tập thực thể; thuộc tính riêng không vào khóa (GK104 câu A1 cùng ý).
+
+@@ B-kh | slide 04 tr.8–9
+Vẫn liên kết depositor, nhưng nay mỗi khách hàng chỉ được nộp tiền vào **nhiều nhất một** tài khoản (một tài khoản nhận tiền từ nhiều khách hàng). Lược đồ của depositor và khóa chính của nó là:
++ DEPOSITOR(customer-id, account-number, access-date), khóa chính customer-id
+- DEPOSITOR(customer-id, access-date), khóa chính customer-id
+- DEPOSITOR(customer-id, account-number, access-date), khóa chính account-number
+- DEPOSITOR(customer-id, account-number, access-date), khóa chính (customer-id, account-number)
+= M:1 từ CUSTOMER tới ACCOUNT: customer-id đã định danh một liên kết. account-number vẫn phải có trong lược đồ, chỉ không thuộc khóa.
+
+@@ B-kh | slide 04 tr.13–18
+Thuộc tính ngày_bắt_đầu của liên kết LÀM VIỆC giữa NHÂN VIÊN và PHÒNG BAN có thể chuyển sang một tập thực thể khi nào?
++ Khi liên kết là 1:N (một phòng – nhiều nhân viên): chuyển sang NHÂN VIÊN, phía "nhiều"
+- Khi liên kết là 1:N: chuyển sang PHÒNG BAN, phía "một"
+- Khi liên kết là M:N: chuyển sang bất kỳ phía nào
+- Không bao giờ được chuyển
+= Chỉ chuyển sang thực thể tham gia nhiều nhất một liên kết (phía N); với M:N thuộc tính phải ở lại liên kết.
+
+%% ======================= B-tc: tinh chỉnh lược đồ (3)
+@@ B-tc | slide 04 tr.21–22
+Khi nào nên mô hình hóa ĐIỆN THOẠI thành một tập thực thể riêng thay vì một thuộc tính của NHÂN VIÊN?
++ Khi máy điện thoại có thuộc tính riêng cần lưu (vị trí, hãng, số sê-ri), một nhân viên dùng nhiều máy, hoặc máy tồn tại độc lập với nhân viên
+- Khi mỗi nhân viên có đúng một số điện thoại và không cần thông tin gì thêm
+- Khi số điện thoại có 10 chữ số
+- Không bao giờ: điện thoại luôn là thuộc tính
+= Phương án 2 là trường hợp nên giữ điện thoại là thuộc tính.
+
+@@ B-tc | slide 04 tr.23–24
+Mô hình hóa khoản vay thành **liên kết** giữa KHÁCH HÀNG và CHI NHÁNH (thuộc tính loan-number, amount) sẽ hỏng khi nào, và vì sao?
++ Khi nhiều khách hàng cùng đứng tên một khoản vay: phải lặp loan-number, amount ở nhiều liên kết, gây dư thừa và nguy cơ không nhất quán
+- Khi khoản vay có số tiền quá lớn
+- Khi một chi nhánh có nhiều khoản vay
+- Không bao giờ hỏng, hai cách là tương đương
+= Vì vậy slide khuyên giữ LOAN là một tập thực thể riêng.
+
+@@ B-tc | slide 04 tr.66 (bài tập 2), tr.22
+Trong hệ thống quản lý khách sạn, mỗi khách sạn có nhiều phòng, mỗi phòng có loại phòng, giá, và được khách đặt theo ngày. "Phòng" nên được mô hình hóa là:
++ Một tập thực thể (thực thể yếu của KHÁCH SẠN nếu số phòng chỉ duy nhất trong một khách sạn)
+- Một thuộc tính đơn trị của KHÁCH SẠN
+- Một thuộc tính đa trị của KHÁCH SẠN
+- Một thuộc tính dẫn xuất
+= Phòng có thuộc tính riêng, mỗi khách sạn nhiều phòng và phòng tham gia liên kết đặt phòng → thực thể (Test 1 DM_000028 dùng ROOM với khóa (HotelID, RoomNo)).

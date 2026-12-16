@@ -3,7 +3,7 @@
 PRDP (problems for DB practicing) là mọi thứ dùng để luyện: đề kiểm tra thật, đề thi thử, bài tập, câu hỏi thảo luận trong slide,
 trắc nghiệm, đề viết SQL, cùng lời giải và công cụ kiểm đáp án. File này liệt kê hết chúng để một phiên mới lọc và tạo đề.
 
-Cập nhật: 16/12/2026 (thứ bậc nguồn trắc nghiệm và hai bộ trắc nghiệm của trường, mục 1; tài liệu chương trình cũ, mục 6). Đã soát toàn bộ file trong repo, 12 chat Gemini, 64 ảnh
+Cập nhật: 16/12/2026 (thứ bậc nguồn trắc nghiệm và hai bộ trắc nghiệm của trường, mục 1; 10 đề luyện cuối kỳ, mục 1c; tài liệu chương trình cũ, mục 6). Đã soát toàn bộ file trong repo, 12 chat Gemini, 64 ảnh
 DeepSeek và từng trang slide.
 
 **Cách dùng.** Mở phiên mới, gõ: *"Đọc `DeThi/NGUON_PRDP.md` rồi tạo đề: [phần cần ôn / loại đề / số câu]"*.
@@ -102,6 +102,23 @@ Mỗi bài Test xoáy vào một chương (EER, RA, FD) và lặp dạng câu, n
 thống và phương án sai lớp hay chọn: lấy làm mẫu đáp án nhiễu cho mọi đề trắc nghiệm.
 
 Khi ngân hàng và HT khác nhau thì giải lại để kiểm, nhưng đáp án HT mới là đáp án được chấm.
+
+### 1c. Đề trắc nghiệm luyện cuối kỳ (Claude soạn, 16/12/2026)
+
+`DeThi/DeLuyen_CuoiKy/`: 10 đề mã 301–310, mỗi đề 40 câu 4 phương án, rải đều giai đoạn A–I (4–5 câu mỗi giai đoạn).
+Chưa biết khung đề trắc nghiệm cuối kỳ, nên bộ này làm tạm theo yêu cầu "rải đều các chương, các slide".
+
+- **Khung:** 73 dạng câu (danh mục và slide ở `nguon/congThuc.py`). Mỗi giai đoạn có 1–2 dạng cốt lõi có ở mọi đề, còn lại
+  là dạng xoay chia cho ba công thức CT1, CT2, CT3. Đề 301–303 dùng lần lượt ba công thức nên làm liền ba đề là gặp đủ mọi
+  dạng; đề 304–310 xoay vòng lại công thức với câu mới. 400 câu, không câu nào lặp giữa các đề.
+- **Nguồn câu:** viết lại từ nhóm hàng đầu (Phần A GK104, TN250, NH345) và Test 1–3 (phương án nhiễu theo lỗi lớp hay
+  chọn), phần còn lại soạn theo slide; mỗi câu ghi nguồn và trang slide trong file đáp án. Giai đoạn I (giao dịch, mức cô
+  lập, khóa ngoại) soạn theo slide 13 vì hai bộ của trường không có.
+- **Lời giải:** 65 câu FD/khóa/phủ/phân rã/dạng chuẩn [CK] tính bằng `fd.py`; 60 câu SQL và đại số quan hệ có bảng dữ liệu [CK] đã chạy trên
+  SQLite và MariaDB; còn lại [C]. Đáp án mỗi đề chia đều 10 A, 10 B, 10 C, 10 D.
+- **Thêm đề / câu:** thêm câu vào `nguon/cau_X.txt` (cú pháp ở đầu `cau_A.txt`) hoặc `nguon/cauTinh.py`, thêm mã đề vào `DE`
+  trong `congThuc.py` (mã tiếp theo: 311), rồi chạy `nguon/build.sh --mariadb`. Script dừng nếu thiếu câu cho dạng nào hoặc
+  một đáp án tính lại không khớp.
 
 ## 2. Đề kiểu giữa kỳ trên giấy (90 phút, thang 10)
 
@@ -220,7 +237,7 @@ hóa truy vấn, an toàn/GRANT/REVOKE) và đổi thuật ngữ cũ sang thuậ
 - **Google Form trên Classroom chưa chép:** "Bài tập thực thể liên kết" (4/9), "Mô hình thực thể liên kết mở rộng" (11/9),
   "Lab 01.02" (28/9). Ba form còn lại đã có đề trong repo: Week 02 = 02 tr.20, 26; RA = 06 tr.40–41; FD = 08 tr.44.
 - **Chưa có đề cuối kỳ thật.** Hình thức gần nhất: Final test (SQL), Test 1–3 và hai bộ trắc nghiệm của trường (trắc
-  nghiệm), giữa kỳ 104 (giấy).
+  nghiệm), giữa kỳ 104 (giấy). Đề trắc nghiệm luyện cuối kỳ tự soạn ở mục 1c.
 
 ## 9. Cách tạo đề
 
@@ -239,6 +256,7 @@ hóa truy vấn, an toàn/GRANT/REVOKE) và đổi thuật ngữ cũ sang thuậ
 - **Câu FD, khóa, chuẩn hóa:** tính lại đáp án bằng `DeThi/DeLuyen_GiuaKy/nguon/fd.py` (có `closure`, `keys`, `mincover`,
   `all_mincovers`, `proj`, `preserves`, `lossless`).
 - **Đề kiểu giữa kỳ:** thêm mục vào `DeThi/DeLuyen_GiuaKy/nguon/cacDe.py` (mã tiếp theo: 211), rồi chạy `nguon/build.sh`.
+- **Đề trắc nghiệm tổng hợp cuối kỳ (40 câu, A–I):** dùng bộ sinh đề `DeThi/DeLuyen_CuoiKy/nguon/` (mục 1c, mã tiếp theo: 311).
 - **SQL:** làm theo mục "Khi ra đề luyện SQL" của `PhanLoai_SQL.md`:
   - ưu tiên dạng ⭐ Final test;
   - độ khó khoảng 1/2 ★★, 1/3 ★★★;
