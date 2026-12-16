@@ -10,7 +10,13 @@ CLUB(ClubID, ClubName) · MEMBER(SID, ClubID) · INSTRUCTOR(IID, IName, Dept) ·
 ADVISE(SID, IID) · PREREQ(CID, PreCID) · ROOM(Room, Building, Capacity).
 Trong đề, mỗi câu đều liệt kê lại các bảng cần dùng kèm câu "X tham chiếu tới X của …".
 
-Cột "Lỗi nhiễu" dùng mã kiểu lỗi D1–D14 trong `HUONG_DAN_RA_DE.md` mục 4.
+Dòng "Nhiễu" sau đáp án ghi lỗi của từng phương án sai theo mã:
+D1 đảo thứ tự σ và π (σ ở ngoài lọc trên cột π đã bỏ) · D2 σ trên bảng không có cột đó · D3 ∧ trên cùng một cột cho câu
+"cả hai" (luôn rỗng) · D4 ∧ thay cho ∨ khi đề nói "hoặc" · D5 nhầm ∪ / ∩ / − · D6 phép hiệu đảo chiều · D7 phép hiệu trừ từ
+tập quá hẹp (lấy "tất cả" từ bảng kết nên mất đối tượng chưa có bản ghi) · D8 phép tập hợp giữa hai thuộc tính khác loại ·
+D9 đổi điều kiện (= thành <>, Dept thành Major, thiếu một điều kiện) · D10 thiếu ρ, sai tên thuộc tính khi hợp/hiệu ·
+D11 tự kết thiếu điều kiện khác nhau · D12 bẫy NULL · D13 thiếu một phép kết cần thiết · D14 sai cú pháp (điều kiện trong π,
+dùng ∈/∉).
 
 ---
 

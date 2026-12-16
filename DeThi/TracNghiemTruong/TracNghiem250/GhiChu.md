@@ -49,9 +49,8 @@ Mức tin cậy theo ký hiệu của `DeThi/NGUON_PRDP.md`:
 
 ## Dùng thế nào
 
-Chưa tìm thấy đề trắc nghiệm cuối kỳ của các khóa trước. Bộ này và bộ 345 câu là trắc nghiệm của trường duy nhất tìm được,
-nên xếp **hàng đầu** cùng Phần A đề giữa kỳ của cô; Test 1–3 trên DB-Lab chủ yếu để luyện theo chương (xem đầu mục 1
-`DeThi/NGUON_PRDP.md`). Bộ này có đáp án đã kiểm, nên dùng được ngay để tự chấm.
+Chưa tìm thấy đề trắc nghiệm cuối kỳ của các khóa trước. Bộ này và bộ 345 câu là trắc nghiệm của trường duy nhất tìm được;
+vai trò ngang với mọi nguồn khác trong `DeThi/NGUON_PRDP.md`. Bộ này có đáp án đã kiểm, nên dùng được ngay để tự chấm.
 
 **Mạnh nhất:**
 - **Phụ thuộc hàm và chuẩn hóa (E, F): 87 câu.** Gồm bao đóng, khóa, FD suy diễn được, FD dư thừa và xác định dạng chuẩn
@@ -60,7 +59,7 @@ nên xếp **hàng đầu** cùng Phần A đề giữa kỳ của cô; Test 1�
 
 **Ít hoặc không có:**
 - Đại số quan hệ chỉ có 9 câu, toàn câu khái niệm.
-- Không có câu nào về giao dịch (I3–I5).
+- Không có câu nào về giao dịch (phần đầu slide 13).
 
 **Khác slide của cô:**
 - **Dạng chuẩn** dùng định nghĩa cũ dựa vào *khóa chính* (câu 137, 161, 179, 180). Slide của cô định nghĩa theo *mọi khóa*
@@ -71,7 +70,7 @@ nên xếp **hàng đầu** cùng Phần A đề giữa kỳ của cô; Test 1�
   - "Boyee-Codd" là lỗi chính tả của Boyce-Codd;
   - "bảo toàn thông tin" = kết nối không mất mát.
 - **SQL** viết theo SQL Server: `TOP`, `cột = biểu thức`. DB-Lab có cả trình MySQL lẫn SQL Server (mỗi câu một trình mặc
-  định), nên cú pháp này vẫn dùng được; khi ra đề thì ghi rõ trình. Câu nào chỉ đúng trên một trình (ví dụ câu 28 dùng `TOP`)
+  định), nên cú pháp này vẫn dùng được; khi dùng câu thì ghi rõ trình. Câu nào chỉ đúng trên một trình (ví dụ câu 28 dùng `TOP`)
   mà đề lại cho trình kia thì sửa đề.
 - **Câu ngoài chương trình mới:** câu 16 và 157 (phân quyền, mật khẩu).
 

@@ -1,28 +1,32 @@
 # Nguồn đề luyện (PRDP) trong repo
 
 PRDP (problems for DB practicing) là mọi thứ dùng để luyện: đề kiểm tra thật, đề thi thử, bài tập, câu hỏi thảo luận trong slide,
-trắc nghiệm, đề viết SQL, cùng lời giải và công cụ kiểm đáp án. File này liệt kê hết chúng để một phiên mới lọc và tạo đề.
+trắc nghiệm, đề viết SQL, cùng lời giải và công cụ kiểm đáp án. File này liệt kê hết chúng theo phần kiến thức để một phiên
+mới lọc đúng các câu của phần đang học.
 
-Cập nhật: 16/12/2026 (thứ bậc nguồn trắc nghiệm và hai bộ trắc nghiệm của trường, mục 1; 10 đề luyện cuối kỳ, mục 1c; tài liệu chương trình cũ, mục 6). Đã soát toàn bộ file trong repo, 12 chat Gemini, 64 ảnh
+Cập nhật: 16/12/2026 (mọi nguồn ngang nhau, bỏ thứ bậc; bỏ lộ trình ôn và hướng dẫn ra đề; hai bộ trắc nghiệm của trường, mục 1a; tài liệu chương trình cũ, mục 6). Đã soát toàn bộ file trong repo, 12 chat Gemini, 64 ảnh
 DeepSeek và từng trang slide.
 
-**Cách dùng.** Mở phiên mới, gõ: *"Đọc `DeThi/NGUON_PRDP.md` rồi tạo đề: [phần cần ôn / loại đề / số câu]"*.
-Claude lọc nguồn bên dưới, tạo đề **mới** (không chép nguyên câu cũ, trừ khi được xin), có đáp án để tự chấm.
+**Cách dùng.** Bạn tự ôn theo thứ tự slide của cô. Đến phần nào thì mở phiên mới, gõ: *"Đọc `DeThi/NGUON_PRDP.md`, lọc câu
+trắc nghiệm phần [mã A–I hoặc slide đang học], rồi tạo thêm câu tương tự"*. Claude làm hai bước:
+1. Lấy **nguyên văn** mọi câu gốc thuộc phần đó ở **tất cả** các nguồn bên dưới (các nguồn ngang nhau, không ưu tiên nguồn
+   nào), kèm đáp án và mức tin cậy để bạn làm trước.
+2. Sau đó mới tạo thêm câu tương tự (đổi số liệu, đổi tình huống) để luyện thêm, có đáp án để tự chấm.
 
 **Giữ file này đúng:** thêm nguồn đề mới vào repo thì thêm dòng ở mục tương ứng và đổi ngày cập nhật.
 
-Bối cảnh: ôn thi kết thúc học phần CSDL (PTIT, cô Đỗ Thanh Hà, lớp tài năng ATTT), đi theo `LoTrinhHoc.md`.
+Bối cảnh: ôn thi kết thúc học phần CSDL (PTIT, cô Đỗ Thanh Hà, lớp tài năng ATTT), tự ôn theo thứ tự slide của cô.
 
-Mã giai đoạn A–I theo `LoTrinhHoc.md`:
-- A: Chương 1
-- B: ER/EER
-- C: mô hình quan hệ, ánh xạ ER
-- D: đại số quan hệ (RA), ràng buộc
-- E: phụ thuộc hàm (FD)
-- F: chuẩn hóa
-- G: SQL cơ bản
-- H: truy vấn con, gom nhóm
-- I: cập nhật, giao dịch, ràng buộc
+Mã phần kiến thức A–I, theo thứ tự slide của cô (cột "Giai đoạn" trong các bảng dùng mã này):
+- A: Chương 1 (slide 01, 02)
+- B: ER/EER (slide 03, 04)
+- C: mô hình quan hệ, ánh xạ ER (slide 05)
+- D: đại số quan hệ (RA), ràng buộc (slide 06, bài tập file 07)
+- E: phụ thuộc hàm (FD) (slide 08)
+- F: chuẩn hóa (slide 09, 10)
+- G: SQL cơ bản (slide 11)
+- H: truy vấn con, gom nhóm (slide 12)
+- I: cập nhật, giao dịch, ràng buộc (slide 13)
 
 Mức tin cậy lời giải:
 - **[HT]** đáp án hệ thống DB-Lab (đáp án được chấm)
@@ -33,30 +37,18 @@ Mức tin cậy lời giải:
 
 ## 1. Trắc nghiệm lý thuyết
 
-Thứ bậc các nguồn trắc nghiệm (bạn chốt 16/12/2026):
-1. **Hàng đầu:**
-   - **Phần A đề giữa kỳ thật** (mã 104, 12 câu, mục 2): đề của cô, theo chương trình mới.
-   - **Hai bộ trắc nghiệm của trường** (mục 1a): trải khắp chương trình.
+Mọi nguồn trắc nghiệm ngang nhau (bạn chốt 16/12/2026): ôn đến phần nào thì lọc hết câu thuộc phần đó ở mọi nguồn,
+gồm hai bộ của trường (mục 1a), Test 1–3 và bộ bổ sung trên DB-Lab (mục 1b), Phần A đề giữa kỳ và `nganHangA.py` (mục 2).
+Độ tin cậy đáp án của từng nguồn xem cột "Lời giải".
 
-   Phần A chưa bao quát cả chương trình như hai bộ kia, nhưng vẫn xếp hàng đầu vì là đề của cô. Đề trắc nghiệm ôn cuối kỳ
-   lấy phần lớn câu và văn câu từ nhóm này.
-2. **Luyện theo chương:**
-   - Test 1–3 trên DB-Lab (mục 1b) và `NganHang_BoSung_DBLab.md`: mỗi bài tập trung một chương và lặp dạng câu.
-   - `nganHangA.py` (mục 2): câu Claude soạn theo khung Phần A giữa kỳ, chỉ gồm C, E, F.
-
-   Dùng nhóm này khi ôn riêng một chương.
-
-Thứ bậc không nói gì về độ tin cậy đáp án; chỗ đó xem cột "Lời giải" ở từng bảng.
-
-### 1a. Trắc nghiệm của trường: hàng đầu
+### 1a. Trắc nghiệm của trường
 
 Thư mục `DeThi/TracNghiemTruong/`, bạn gửi 16/12/2026. Chưa tìm thấy đề trắc nghiệm cuối kỳ của các khóa trước. Hai bộ dưới
-đây là trắc nghiệm của trường duy nhất tìm được và trải khắp chương trình, nên xếp **hàng đầu** cùng Phần A đề giữa kỳ. Cả
-hai không phải đề của cô; bộ 345 câu thuộc chương trình cũ (2007), bộ 250 câu do anh chị khóa trên chia sẻ (file 2015). Mỗi bộ có
+đây là trắc nghiệm của trường duy nhất tìm được và trải khắp chương trình. Cả hai không phải đề của cô; bộ 345 câu thuộc chương trình cũ (2007), bộ 250 câu do anh chị khóa trên chia sẻ (file 2015). Mỗi bộ có
 `GhiChu.md` riêng.
 
 Lưu ý khi dùng:
-- Bộ 345 câu dùng thuật ngữ cũ (Ω, khóa dự bị, phép tách, phủ tối tiểu). Khi ra đề thì đổi sang thuật ngữ trong slide của cô.
+- Bộ 345 câu dùng thuật ngữ cũ (Ω, khóa dự bị, phép tách, phủ tối tiểu). Khi dùng câu thì đổi sang thuật ngữ trong slide của cô.
   Chữ trích từ PDF mất ký hiệu, nên chép câu phải xem ảnh trang.
 - Bộ 250 câu viết SQL theo SQL Server (DB-Lab cũng có trình này) và dùng định nghĩa dạng chuẩn cũ (theo khóa chính). Khi
   định nghĩa khác slide thì theo slide.
@@ -88,43 +80,25 @@ Các câu theo giai đoạn của bộ 250 câu (bảng đầy đủ ở đầu 
 - **H:** 36 câu
 - **I:** 18 câu (DDL, DML, ràng buộc; không có giao dịch)
 
-### 1b. Đề DB-Lab của cô: luyện theo chương
+### 1b. Đề DB-Lab của cô
 
 | Nguồn | Nội dung | Lời giải | Giai đoạn |
 |---|---|---|---|
 | `DapAnChinhThuc/Test1_EER.md`, `Test2_RA.md`, `Test3_FD.md` | 55 + 73 + 66 câu. Có đủ nội dung câu, đáp án hệ thống, % lớp làm đúng, phương án sai hay bị chọn, "10 câu lớp sai nhiều nhất". Đây là ngân hàng trắc nghiệm đầy đủ nhất | [HT] | A–F |
 | `NganHang_Test1_EER.md` | Test 1 "Chương 1 và Mô hình EER" (28/9), 43/55 câu, gần như toàn "ánh xạ ER → quan hệ" | [C] | A, B, C |
-| `NganHang_Test2_RA.md` | Test 2 "RA - ATTT" (9/10), đủ 74 câu, có bảng mã đáp án nhiễu D1–D14 | [C] | D |
+| `NganHang_Test2_RA.md` | Test 2 "RA - ATTT" (9/10), đủ 74 câu, mỗi câu ghi lỗi của từng phương án sai (mã D1–D14) | [C] | D |
 | `NganHang_Test3_FD.md` | Test 3 "FD - ATTT" (16/10), 18/96 câu: bao đóng, khóa, phủ tối thiểu, dạng chuẩn | [CK], khớp HT | E, F |
 | `NganHang_BoSung_DBLab.md` | 10 câu trộn ER/RA/FD/dạng chuẩn, 5 câu mới (2, 3, 8, 9, 10). Câu 3 có hai phương án đúng là A và D | [CK] | B–F |
 
-Mỗi bài Test xoáy vào một chương (EER, RA, FD) và lặp dạng câu, nên dùng khi ôn riêng chương đó. Chỗ quý nhất là đáp án hệ
-thống và phương án sai lớp hay chọn: lấy làm mẫu đáp án nhiễu cho mọi đề trắc nghiệm.
+Mỗi bài Test tập trung một chương (EER, RA, FD).
 
 Khi ngân hàng và HT khác nhau thì giải lại để kiểm, nhưng đáp án HT mới là đáp án được chấm.
-
-### 1c. Đề trắc nghiệm luyện cuối kỳ (Claude soạn, 16/12/2026)
-
-`DeThi/DeLuyen_CuoiKy/`: 10 đề mã 301–310, mỗi đề 40 câu 4 phương án, rải đều giai đoạn A–I (4–5 câu mỗi giai đoạn).
-Chưa biết khung đề trắc nghiệm cuối kỳ, nên bộ này làm tạm theo yêu cầu "rải đều các chương, các slide".
-
-- **Khung:** 73 dạng câu (danh mục và slide ở `nguon/congThuc.py`). Mỗi giai đoạn có 1–2 dạng cốt lõi có ở mọi đề, còn lại
-  là dạng xoay chia cho ba công thức CT1, CT2, CT3. Đề 301–303 dùng lần lượt ba công thức nên làm liền ba đề là gặp đủ mọi
-  dạng; đề 304–310 xoay vòng lại công thức với câu mới. 400 câu, không câu nào lặp giữa các đề.
-- **Nguồn câu:** viết lại từ nhóm hàng đầu (Phần A GK104, TN250, NH345) và Test 1–3 (phương án nhiễu theo lỗi lớp hay
-  chọn), phần còn lại soạn theo slide; mỗi câu ghi nguồn và trang slide trong file đáp án. Giai đoạn I (giao dịch, mức cô
-  lập, khóa ngoại) soạn theo slide 13 vì hai bộ của trường không có.
-- **Lời giải:** 65 câu FD/khóa/phủ/phân rã/dạng chuẩn [CK] tính bằng `fd.py`; 60 câu SQL và đại số quan hệ có bảng dữ liệu [CK] đã chạy trên
-  SQLite và MariaDB; còn lại [C]. Đáp án mỗi đề chia đều 10 A, 10 B, 10 C, 10 D.
-- **Thêm đề / câu:** thêm câu vào `nguon/cau_X.txt` (cú pháp ở đầu `cau_A.txt`) hoặc `nguon/cauTinh.py`, thêm mã đề vào `DE`
-  trong `congThuc.py` (mã tiếp theo: 311), rồi chạy `nguon/build.sh --mariadb`. Script dừng nếu thiếu câu cho dạng nào hoặc
-  một đáp án tính lại không khớp.
 
 ## 2. Đề kiểu giữa kỳ trên giấy (90 phút, thang 10)
 
 | Nguồn | Nội dung | Lời giải | Giai đoạn |
 |---|---|---|---|
-| `NganHang_GiuaKy_MaDe104.md` | Đề thật mã 104, kèm trang 3 của mã 103 (cấu trúc bên dưới). Phần A (12 câu trắc nghiệm) thuộc nhóm **hàng đầu** của mục 1 | [C] | B–F |
+| `NganHang_GiuaKy_MaDe104.md` | Đề thật mã 104, kèm trang 3 của mã 103 (cấu trúc bên dưới). | [C] | B–F |
 | `GiuaKy_MaDe104/` | Đề 104 dựng lại thành PDF/Word | | |
 | `DeLuyen_GiuaKy/` | 10 đề thi thử mã 201–210 cùng khung (PDF + docx), đáp án ở `DapAn_DeLuyen_GiuaKy.md` | [CK], tính bằng `nguon/fd.py` | B–F |
 | `DeLuyen_GiuaKy/nguon/nganHangA.py` | Kho 32 câu trắc nghiệm 3 phương án cho Phần A: ánh xạ ER 5, FD 8, khóa 5, phân rã 6, dạng chuẩn 8. Phương án đầu là đáp án, mỗi câu có lý do | [CK] | C, E, F |
@@ -228,7 +202,7 @@ hóa truy vấn, an toàn/GRANT/REVOKE) và đổi thuật ngữ cũ sang thuậ
 - `TaiLieuGoc/Gemini_GiaiDe_TracNghiem_2026-12-08.md`: bản gốc của `NganHang_BoSung_DBLab.md`.
 - `DeThi/AnhGoc/`: 4 kho nén ảnh đề gốc (Test 1, Test 2, Test 3, giữa kỳ 104).
 
-## 8. Chỗ còn mỏng (phải tự ra theo slide)
+## 8. Chỗ còn ít câu gốc
 
 - **A (Chương 1):** chương trình mới chỉ có câu thảo luận và phần Chương 1 lẫn trong Test 1. Hai bộ trắc nghiệm của trường
   (mục 1a) bù được: bộ 345 câu có 75 câu Chương 1 (chưa có đáp án), bộ 250 câu có 16 câu có đáp án.
@@ -237,26 +211,15 @@ hóa truy vấn, an toàn/GRANT/REVOKE) và đổi thuật ngữ cũ sang thuậ
 - **Google Form trên Classroom chưa chép:** "Bài tập thực thể liên kết" (4/9), "Mô hình thực thể liên kết mở rộng" (11/9),
   "Lab 01.02" (28/9). Ba form còn lại đã có đề trong repo: Week 02 = 02 tr.20, 26; RA = 06 tr.40–41; FD = 08 tr.44.
 - **Chưa có đề cuối kỳ thật.** Hình thức gần nhất: Final test (SQL), Test 1–3 và hai bộ trắc nghiệm của trường (trắc
-  nghiệm), giữa kỳ 104 (giấy). Đề trắc nghiệm luyện cuối kỳ tự soạn ở mục 1c.
+  nghiệm), giữa kỳ 104 (giấy).
 
-## 9. Cách tạo đề
+## 9. Lọc câu và tạo câu tương tự
 
-- **Đọc trước:** `DeThi/HUONG_DAN_RA_DE.md` (mục 1–7 là trắc nghiệm DB-Lab, mục 8 là đề giấy kiểu giữa kỳ). Xem vài câu mẫu của
-  ngân hàng cùng loại.
-- **Trắc nghiệm:** theo thứ bậc ở đầu mục 1.
-  - Mọi đề trắc nghiệm lấy phần lớn câu từ nhóm hàng đầu, chọn câu thuộc giai đoạn đang ôn. Nhóm này gồm Phần A đề giữa kỳ
-    (mã 104) và hai bộ trắc nghiệm của trường (mục 1a).
-  - Khi ôn riêng một chương thì bổ sung bằng Test 1–3 (mục 1b) và `nganHangA.py`, nhất là cho các chương chúng tập trung
-    (EER, RA, FD, dạng chuẩn).
-  - Đáp án nhiễu nên mô phỏng "phương án sai hay bị chọn" trong `DapAnChinhThuc/`. Những câu lớp sai nhiều thì nên có mặt.
-  - Bộ 345 câu: chưa có đáp án, nên Claude tự giải rồi đổi thuật ngữ sang slide của cô.
-  - Bộ 250 câu: đáp án đã kiểm. Bỏ câu ⚠ và 🖼; với câu ❌ thì dùng đáp án Claude ghi. Câu SQL giữ cú pháp SQL Server được
-    (DB-Lab có trình này), nhưng ghi rõ trình; câu nào đáp án đổi theo trình (ví dụ `TOP` không chạy trên MySQL) thì sửa đề.
-  - Bạn xin luyện thẳng một bộ thì được dùng nguyên câu; còn khi tạo đề mới thì viết lại câu và đổi số liệu.
-- **Câu FD, khóa, chuẩn hóa:** tính lại đáp án bằng `DeThi/DeLuyen_GiuaKy/nguon/fd.py` (có `closure`, `keys`, `mincover`,
+- **Lọc:** lấy nguyên văn mọi câu thuộc phần đang học ở tất cả các nguồn (mục 1–5), ghi nguồn và mức tin cậy cạnh từng câu.
+  Lưu ý riêng của bộ 345 câu và bộ 250 câu ở mục 1a.
+- **Kiểm đáp án câu FD, khóa, chuẩn hóa:** tính lại bằng `DeThi/DeLuyen_GiuaKy/nguon/fd.py` (có `closure`, `keys`, `mincover`,
   `all_mincovers`, `proj`, `preserves`, `lossless`).
 - **Đề kiểu giữa kỳ:** thêm mục vào `DeThi/DeLuyen_GiuaKy/nguon/cacDe.py` (mã tiếp theo: 211), rồi chạy `nguon/build.sh`.
-- **Đề trắc nghiệm tổng hợp cuối kỳ (40 câu, A–I):** dùng bộ sinh đề `DeThi/DeLuyen_CuoiKy/nguon/` (mục 1c, mã tiếp theo: 311).
 - **SQL:** làm theo mục "Khi ra đề luyện SQL" của `PhanLoai_SQL.md`:
   - ưu tiên dạng ⭐ Final test;
   - độ khó khoảng 1/2 ★★, 1/3 ★★★;
@@ -266,5 +229,5 @@ hóa truy vấn, an toàn/GRANT/REVOKE) và đổi thuật ngữ cũ sang thuậ
   - chạy lời giải trên MariaDB (`service mariadb start`) trước khi đưa; câu dùng trình SQL Server thì kèm bản T-SQL, ghi là
     chưa chạy thử;
   - viết đáp án theo bảng "Kinh nghiệm nộp bài".
-- **Lưu đề vào repo:** đặt đúng thư mục theo `README.md` và cập nhật cây thư mục. Bài SQL thì thêm dòng vào `PhanLoai_SQL.md`,
+- **Lưu vào repo:** đặt đúng thư mục theo `README.md` và cập nhật cây thư mục. Bài SQL thì thêm dòng vào `PhanLoai_SQL.md`,
   rồi thêm nguồn vào file này. Không đưa họ tên, mã SV, điểm của bạn cùng lớp.

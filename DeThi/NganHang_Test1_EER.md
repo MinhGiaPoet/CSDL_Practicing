@@ -8,12 +8,7 @@ Chép tóm tắt từ 32 ảnh trong `AnhGoc/Test1_EER_FirstTestCSDL.7z`, cộng
 Gần như toàn bộ là dạng **"Cho lược đồ ER (hình vẽ), ánh xạ nào sang mô hình quan hệ là đúng?"**.
 Đáp án viết dạng `TABLE(Col PK, Col FK→REF NOT NULL UNIQUE, …, PK(a,b))`.
 
-## Nhận xét cách ra đề
-- Đáp án đúng thường là **đáp án đầy đủ nhất**: có `FK→BẢNG`, `NOT NULL` khi bên đó vẽ nét đôi (tham gia toàn phần),
-  `UNIQUE` cho 1:1, `PK(...)` đủ thành phần.
-- Đáp án nhiễu điển hình: FK đặt sai phía; M:N không có bảng trung gian; PK bảng trung gian sai (chỉ 1 cột, hoặc là thuộc tính liên kết);
-  đa trị lưu thành `TEXT`, `Phone1/2/3`, hoặc bảng riêng thiếu FK; gộp mọi thứ vào một bảng; ISA bỏ bảng cha hoặc con dùng PK riêng;
-  thực thể yếu thiếu PK của bảng chủ; thuộc tính phức hợp giữ nguyên tên cha thay vì tách cột con.
+Ghi chú về đề:
 - Có câu lặp lại, chỉ đổi tên hoặc vị trí đáp án: 12 ≡ 33, 16 ≡ 55, 19 ≡ 28, 7 ≈ 50, 13 ≈ 22,
   6 ≈ 11 (cùng kiểu "has" không ghi bản số), 10 ≈ 8 (mũi tên chỉ phía "một").
 - Có câu song ngữ ("Given the following ERD, which relational mapping is correct? (Cho lược đồ ERD, ánh xạ đúng sang mô hình quan hệ là:)").

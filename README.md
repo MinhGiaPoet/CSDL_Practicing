@@ -5,7 +5,6 @@ Tài liệu ôn tập môn **Cơ sở dữ liệu** (PTIT, cô Đỗ Thanh Hà).
 ## Cấu trúc
 
 ```
-LoTrinhHoc.md                     Lộ trình ôn thi kết thúc học phần (từ 15/12/2026): giai đoạn A–I, bài luyện từng bài, tiến độ
 BaiGiang/                         Slide bài giảng, xếp theo chương
 ├── Chuong1_KhaiNiemCoBan/
 │   ├── 01_KhaiNiemCoBan_Phan1.pdf
@@ -30,7 +29,7 @@ BaiTap/
 │   ├── 07_BaiTapNangCao_DaiSoQuanHe.pdf
 │   └── LoiGiai_07_DaiSoQuanHe.docx
 ├── SQL_DBLab/
-│   ├── PhanLoai_SQL.md            Mục lục 71 bài SQL theo phần (G/H/I của lộ trình) và độ khó, cách ra đề luyện
+│   ├── PhanLoai_SQL.md            Mục lục 71 bài SQL theo phần (G/H/I theo slide 11–13) và độ khó, cách ra đề luyện SQL
 │   ├── NganHang_SQL_DBLab.md      39 bài SQL làm trên DB-Lab (chép từ chat Gemini), lời giải đã chạy thử
 │   ├── DeBai_ThucHanhSQL_CST0684.md  Đề cuộc thi "Thực hành SQL - ATTT TN" (30/10/2026), 27/30 câu, chỉ có đề
 │   ├── DeLuyen_VanDeThi.md        12 đề luyện tự soạn theo văn đề thi, có script dữ liệu
@@ -45,8 +44,7 @@ BuoiHoc/                          Ghi hình và ghi chú từng buổi (YYYY-MM-
     ├── Anh/                       18 ảnh: slide 36–53 (bản 55 trang chiếu trên lớp) và bảng phấn chữa bài
     └── GhiChep.md                 Phân rã BCNF, tổng hợp 3NF, lời giải 11 bài slide 48
 DeThi/
-├── NGUON_PRDP.md                 Danh mục mọi nguồn đề luyện (đề, bài tập, câu hỏi, trắc nghiệm, SQL) và cách tạo đề
-├── HUONG_DAN_RA_DE.md            Phong cách ra đề, rút từ 4 đề thật (mục 8: đề giữa kỳ trên giấy)
+├── NGUON_PRDP.md                 Danh mục mọi nguồn đề luyện (đề, bài tập, câu hỏi, trắc nghiệm, SQL) theo phần kiến thức A–I
 ├── NganHang_Test1_EER.md          Test 1 "Chương 1 và Mô hình EER" (28/9): 43/55 câu
 ├── NganHang_Test2_RA.md           Test 2 "RA - ATTT" (9/10): đủ 74 câu
 ├── NganHang_Test3_FD.md           Test 3 "FD - ATTT" (16/10): 18/96 câu
@@ -65,12 +63,7 @@ DeThi/
 │   ├── DeLuyen_GiuaKy_MaDe201.pdf, .docx … DeLuyen_GiuaKy_MaDe210.pdf, .docx
 │   ├── DapAn_DeLuyen_GiuaKy.md    Đáp án 10 đề (tính tự động, có lý do)
 │   └── nguon/                     cacDe.py (đặc tả đề), nganHangA.py (câu trắc nghiệm), taoDe.py, taoDocx.js, build.sh
-├── DeLuyen_CuoiKy/               10 đề trắc nghiệm luyện cuối kỳ mã 301–310, 40 câu rải đều giai đoạn A–I
-│   ├── DeLuyen_CuoiKy_MaDe301.md, .pdf … DeLuyen_CuoiKy_MaDe310.md, .pdf
-│   ├── DapAn_DeLuyen_CuoiKy.md    Đáp án, lời giải, nguồn từng câu, ba công thức đề và bảng phủ 73 dạng câu
-│   └── nguon/                     congThuc.py (dạng câu, công thức), cau_A–I.txt (câu viết tay), cauTinh.py + fdgen.py
-│                                  (câu FD/chuẩn hóa tính bằng fd.py), duLieu.py (bảng mẫu cho câu SQL), taoDe.py, inPdf.js, build.sh
-├── TracNghiemTruong/             Trắc nghiệm của trường, xếp hàng đầu cùng Phần A đề giữa kỳ
+├── TracNghiemTruong/             Trắc nghiệm của trường (bộ 345 câu và bộ 250 câu)
 │   ├── NganHang345/               Ngân hàng đề hệ ĐHTX (2007), 345 câu, không đáp án; GhiChu.md xếp câu theo giai đoạn
 │   └── TracNghiem250/             250 câu có đáp án tô đỏ (anh chị khóa trên chia sẻ)
 │       ├── GhiChu.md              Nguồn, đáp án tin được đến đâu, cách dùng
