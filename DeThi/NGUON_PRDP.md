@@ -33,6 +33,9 @@ Mức tin cậy lời giải:
 
 ## 1. Trắc nghiệm lý thuyết
 
+Mọi câu trắc nghiệm trong `DeThi/` có vai trò ngang nhau khi ôn và khi ra đề: đề DB-Lab (1a), hai bộ trắc nghiệm của trường
+(1b) và phần trắc nghiệm đề giữa kỳ (mục 2). Các nguồn chỉ khác nhau ở độ tin cậy của đáp án (cột "Lời giải").
+
 ### 1a. Đề thật trên DB-Lab (của cô)
 
 | Nguồn | Nội dung | Lời giải | Giai đoạn |
@@ -48,7 +51,7 @@ Khi ngân hàng và HT khác nhau thì giải lại để kiểm, nhưng đáp �
 ### 1b. Trắc nghiệm của trường (ngoài DB-Lab)
 
 Thư mục `DeThi/TracNghiemTruong/`, bạn gửi 16/12/2026. Chưa tìm thấy đề trắc nghiệm cuối kỳ của các khóa trước. Hai bộ dưới
-đây là trắc nghiệm của trường duy nhất tìm được, nên là **nguồn đề chính** cho trắc nghiệm lý thuyết, cùng với 1a. Cả hai
+đây là trắc nghiệm của trường duy nhất tìm được, nên được coi **ngang hàng** với các câu trắc nghiệm ở 1a và mục 2. Cả hai
 không phải đề của cô; bộ 345 câu thuộc chương trình cũ (2007), bộ 250 câu do anh chị khóa trên chia sẻ (file 2015). Mỗi bộ có
 `GhiChu.md` riêng.
 
@@ -201,9 +204,9 @@ hóa truy vấn, an toàn/GRANT/REVOKE) và đổi thuật ngữ cũ sang thuậ
 
 - **Đọc trước:** `DeThi/HUONG_DAN_RA_DE.md` (mục 1–7 là trắc nghiệm DB-Lab, mục 8 là đề giấy kiểu giữa kỳ). Xem vài câu mẫu của
   ngân hàng cùng loại.
-- **Trắc nghiệm:** lấy kiểu câu và kiểu đáp án nhiễu từ `DapAnChinhThuc/`, ưu tiên câu lớp sai nhiều.
-  Hai bộ trắc nghiệm của trường (mục 1b) là nguồn chính thứ hai, nhất là cho phần lý thuyết Chương 1, FD, chuẩn hóa và
-  đọc hiểu SQL. Ra đề trộn câu kiểu DB-Lab với câu kiểu hai bộ này.
+- **Trắc nghiệm:** mọi nguồn trắc nghiệm ngang hàng nhau: đề DB-Lab (mục 1a), hai bộ trắc nghiệm của trường (mục 1b), phần
+  trắc nghiệm đề giữa kỳ và `nganHangA.py` (mục 2). Chọn câu theo giai đoạn đang ôn và trộn từ các nguồn. Kiểu đáp án nhiễu
+  lấy thêm từ `DapAnChinhThuc/` (phương án sai hay bị chọn); những câu lớp sai nhiều thì nên có mặt.
   - Bộ 345 câu: chưa có đáp án, nên Claude tự giải rồi đổi thuật ngữ sang slide của cô.
   - Bộ 250 câu: đáp án đã kiểm. Bỏ câu ⚠ và 🖼; với câu ❌ thì dùng đáp án Claude ghi. Câu SQL đổi cú pháp SQL Server sang
     MySQL/MariaDB.

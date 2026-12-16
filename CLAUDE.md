@@ -38,8 +38,8 @@ Repo ôn tập môn Cơ sở dữ liệu (PTIT) của người dùng. Trao đổ
   kiểm, nhớ rằng đáp án hệ thống mới là đáp án được chấm. `DeThi/NganHang_BoSung_DBLab.md`: 10 câu trắc nghiệm chép thêm
   từ DB-Lab (trộn ER, RA, FD, dạng chuẩn; 5 câu mới), đáp án Claude giải lại.
   `DeThi/TracNghiemTruong/` (thêm 16/12/2026): hai bộ **trắc nghiệm của trường**, không phải đề của cô. Chưa tìm thấy đề trắc
-  nghiệm cuối kỳ khóa trước, nên người dùng coi hai bộ này là nguồn đề chính cho trắc nghiệm (cùng Test 1–3), **không phải
-  tài liệu tham khảo**.
+  nghiệm cuối kỳ khóa trước, nên người dùng coi hai bộ này **ngang hàng** với mọi câu trắc nghiệm khác trong `DeThi/`
+  (Test 1–3 trên DB-Lab, phần trắc nghiệm đề giữa kỳ, `nganHangA.py`), không phải tài liệu tham khảo.
   - `NganHang345/`: ngân hàng đề hệ ĐHTX 2007, 345 câu, không đáp án. Người dùng chọn để nguyên, không chép lại. Dùng thuật
     ngữ cũ, cần đổi sang thuật ngữ slide.
   - `TracNghiem250/`: 250 câu có đáp án tô đỏ (anh chị khóa trên chia sẻ, repo công khai Thunga269/CSDL_PTIT), chép thành

@@ -31,7 +31,8 @@ Bản trước là lộ trình "học lại từ đầu" (16/10–08/12/2026), c
   - "GK104" là đề giữa kỳ `DeThi/NganHang_GiuaKy_MaDe104.md`;
   - "nganHangA" là `DeThi/DeLuyen_GiuaKy/nguon/nganHangA.py`.
   - "NH345" và "TN250" là hai bộ **trắc nghiệm của trường** trong `DeThi/TracNghiemTruong/`. Chưa tìm thấy đề trắc nghiệm
-    cuối kỳ khóa trước, nên đây là nguồn đề chính cho trắc nghiệm, cùng với Test 1–3.
+    cuối kỳ khóa trước, nên hai bộ này ngang hàng với Test 1–3, phần trắc nghiệm giữa kỳ và mọi câu trắc nghiệm khác
+    trong `DeThi/`.
     - NH345: ngân hàng đề 345 câu (2007), không có đáp án, dùng thuật ngữ cũ (xem `NganHang345/GhiChu.md`).
     - TN250: bộ 250 câu có đáp án đã kiểm, `TracNghiem250/TracNghiem250_DapAn.md`. Danh sách câu theo giai đoạn ở bảng đầu
       file; bỏ câu ⚠ và 🖼, câu ❌ dùng đáp án Claude ghi.
@@ -207,5 +208,5 @@ Trắc nghiệm của trường: TN250 18 câu giai đoạn I (DDL, UPDATE/DELET
   Bắt đầu từ A1.
 - 16/12/2026: thêm tài liệu chương trình cũ (`TaiLieuThamKhao/ChuongTrinhCu/`) và dòng "Luyện thêm" dưới mỗi giai đoạn. Tiến độ
   không đổi.
-- 16/12/2026: thêm bộ 250 câu có đáp án (ký hiệu TN250). Coi NH345 và TN250 là trắc nghiệm của trường (nguồn đề chính, không
-  phải tham khảo), chuyển sang `DeThi/TracNghiemTruong/`; dòng "Trắc nghiệm của trường" dưới mỗi giai đoạn. Tiến độ không đổi.
+- 16/12/2026: thêm bộ 250 câu có đáp án (ký hiệu TN250). Coi NH345 và TN250 là trắc nghiệm của trường, ngang hàng với mọi
+  câu trắc nghiệm khác trong `DeThi/` (không phải tham khảo), chuyển sang `DeThi/TracNghiemTruong/`; dòng "Trắc nghiệm của trường" dưới mỗi giai đoạn. Tiến độ không đổi.
