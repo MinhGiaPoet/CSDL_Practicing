@@ -3,7 +3,7 @@
 PRDP (problems for DB practicing) là mọi thứ dùng để luyện: đề kiểm tra thật, đề thi thử, bài tập, câu hỏi thảo luận trong slide,
 trắc nghiệm, đề viết SQL, cùng lời giải và công cụ kiểm đáp án. File này liệt kê hết chúng để một phiên mới lọc và tạo đề.
 
-Cập nhật: 16/12/2026 (thêm tài liệu chương trình cũ, mục 6). Đã soát toàn bộ file trong repo, 12 chat Gemini, 64 ảnh
+Cập nhật: 16/12/2026 (thêm tài liệu chương trình cũ và bộ 250 câu có đáp án, mục 6). Đã soát toàn bộ file trong repo, 12 chat Gemini, 64 ảnh
 DeepSeek và từng trang slide.
 
 **Cách dùng.** Mở phiên mới, gõ: *"Đọc `DeThi/NGUON_PRDP.md` rồi tạo đề: [phần cần ôn / loại đề / số câu]"*.
@@ -124,7 +124,9 @@ Chưa có đề: "Group 03 - Select" (CST-0717, 45 câu); "Update commands" câu
 | H | 12 tr.25–27: bài 1–3 truy vấn con. 12 tr.42–46: bài 4–8 gom nhóm (bài 7 tìm lỗi sai, bài 8 khách hàng VIP). Các bài có phân tích hoặc gợi ý và câu hỏi mở rộng |
 | I | 13 không có bài tập riêng. Giao dịch luyện bằng mục E của ngân hàng SQL; ràng buộc, khóa ngoại tự ra theo slide 60–93 |
 
-## 6. Tài liệu chương trình cũ (luyện thêm, không phải phạm vi đề)
+## 6. Tài liệu ngoài: chương trình cũ, bộ 250 câu (luyện thêm, không phải phạm vi đề)
+
+### 6a. Chương trình cũ
 
 Thư mục `TaiLieuThamKhao/ChuongTrinhCu/`, bạn gửi 16/12/2026. Ghi chú đầy đủ ở `GhiChu_ChuongTrinhCu.md` trong thư mục đó:
 bảng xếp từng khoảng câu theo giai đoạn, phần nào ngoài chương trình mới, thuật ngữ cũ ↔ mới.
@@ -151,6 +153,26 @@ Các câu theo giai đoạn của ngân hàng 345 câu:
 - **G, H:** 128–137, 233–237, 305–307, 332–345
 - **Ngoài chương trình:** 138–156, 238–247, 308–323
 
+### 6b. Bộ 250 câu có đáp án
+
+Thư mục `TaiLieuThamKhao/TracNghiem250/`, bạn gửi link 16/12/2026. File PDF gốc lấy từ repo công khai Thunga269/CSDL_PTIT,
+làm năm 2015 và có lẽ không phải đề PTIT. Ghi chú đầy đủ ở `GhiChu.md` trong thư mục đó.
+
+| Nguồn | Nội dung | Lời giải | Giai đoạn |
+|---|---|---|---|
+| `TracNghiem250_DapAn.md` | 250 câu a–d, chép đủ từ PDF, mỗi câu ghi giai đoạn. Đáp án gốc tô đỏ. Claude đã kiểm từng câu: gốc sai 7 câu (15, 45, 48, 80, 98, 191, 227, có ghi đáp án đúng), đề lỗi/nhiều đáp án 8 câu (⚠), mất hình ER 14 câu (🖼). Mạnh ở FD/chuẩn hóa (87 câu) và đọc hiểu SQL (74 câu); SQL viết theo SQL Server; không có câu giao dịch | [CK] 50 câu FD/dạng chuẩn tính bằng `nguon/kiemFD.py`; còn lại [C] | A–I |
+
+Các câu theo giai đoạn (bảng đầy đủ ở đầu `TracNghiem250_DapAn.md`):
+- **A:** 16 câu
+- **B:** 17 câu
+- **C:** 29 câu
+- **D:** 9 câu
+- **E:** 38 câu
+- **F:** 49 câu
+- **G:** 38 câu
+- **H:** 36 câu
+- **I:** 18 câu (DDL, DML, ràng buộc; không có giao dịch)
+
 ## 7. Nguồn thô (chỉ để tra, nội dung đã chuyển hết vào các file trên)
 
 - `TaiLieuGoc/TongHop_Gemini_DeepSeek_2026-12-05.md`
@@ -166,9 +188,9 @@ Các câu theo giai đoạn của ngân hàng 345 câu:
 ## 8. Chỗ còn mỏng (phải tự ra theo slide)
 
 - **A (Chương 1):** chương trình mới chỉ có câu thảo luận và phần Chương 1 lẫn trong Test 1. Ngân hàng cũ 345 câu bù được
-  khá nhiều câu lý thuyết (mục 6), nhưng chưa có đáp án.
+  khá nhiều câu lý thuyết (mục 6a), nhưng chưa có đáp án. Bộ 250 câu (mục 6b) có thêm 16 câu có đáp án.
 - **I (giao dịch, mức cô lập, CHECK/assertion, khóa ngoại ON DELETE/UPDATE):** chỉ có mục B, C, E của ngân hàng SQL. Tài liệu
-  chương trình cũ cũng không có phần giao dịch.
+  chương trình cũ và bộ 250 câu cũng không có phần giao dịch.
 - **Chưa có đề cuối kỳ thật.** Hình thức gần nhất: Final test (SQL), Test 1–3 (trắc nghiệm) và giữa kỳ 104 (giấy).
 
 ## 9. Cách tạo đề
@@ -176,8 +198,10 @@ Các câu theo giai đoạn của ngân hàng 345 câu:
 - **Đọc trước:** `DeThi/HUONG_DAN_RA_DE.md` (mục 1–7 là trắc nghiệm DB-Lab, mục 8 là đề giấy kiểu giữa kỳ). Xem vài câu mẫu của
   ngân hàng cùng loại.
 - **Trắc nghiệm:** lấy kiểu câu và kiểu đáp án nhiễu từ `DapAnChinhThuc/`, ưu tiên câu lớp sai nhiều.
-  Ngân hàng cũ 345 câu (mục 6) dùng để lấy thêm ý hỏi lý thuyết. Viết lại theo văn và thuật ngữ của đề DB-Lab rồi tự giải
+  Ngân hàng cũ 345 câu (mục 6a) dùng để lấy thêm ý hỏi lý thuyết. Viết lại theo văn và thuật ngữ của đề DB-Lab rồi tự giải
   đáp án; không chép nguyên văn.
+  Bộ 250 câu (mục 6b) có đáp án đã kiểm. Bỏ câu ⚠ và 🖼; với câu ❌ thì dùng đáp án Claude ghi. Câu SQL đổi cú pháp SQL Server
+  sang MySQL/MariaDB.
 - **Câu FD, khóa, chuẩn hóa:** tính lại đáp án bằng `DeThi/DeLuyen_GiuaKy/nguon/fd.py` (có `closure`, `keys`, `mincover`,
   `all_mincovers`, `proj`, `preserves`, `lossless`).
 - **Đề kiểu giữa kỳ:** thêm mục vào `DeThi/DeLuyen_GiuaKy/nguon/cacDe.py` (mã tiếp theo: 211), rồi chạy `nguon/build.sh`.
