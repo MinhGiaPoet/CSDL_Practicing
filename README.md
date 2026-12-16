@@ -36,7 +36,7 @@ BaiTap/
 │   └── ChayThu/                   Script tạo dữ liệu mẫu và chạy lời giải (MySQL/MariaDB); 05 là lời giải 12 đề luyện
 └── ThucHanh/
     └── MauBaoCao_ThucHanh.docx    Mẫu báo cáo thực hành LAB_01/02 của bộ môn
-BuoiHoc/                          Ghi hình và ghi chú từng buổi (YYYY-MM-DD_ChuDe)
+BuoiHoc/       Đã xoá vì phần file bài giảng là đủ rồi                   Ghi hình và ghi chú từng buổi (YYYY-MM-DD_ChuDe)
 ├── 2026-10-09_PhuThuocHam/
 │   ├── GhiHinh_19h13.mp4
 │   └── GiaoBai.md                 Bài cô giao, nộp Classroom, hạn 12h đêm thứ 2 (12/10)
