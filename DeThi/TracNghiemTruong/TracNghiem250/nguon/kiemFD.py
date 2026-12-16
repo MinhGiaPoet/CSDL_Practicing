@@ -2,7 +2,7 @@
 # Chạy: python3 kiemFD.py   (in kết quả để so với đáp án gốc; số đầu dòng là số câu)
 import os, sys
 from itertools import combinations
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'DeThi', 'DeLuyen_GiuaKy', 'nguon'))
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..', 'DeLuyen_GiuaKy', 'nguon'))
 sys.dont_write_bytecode = True
 from fd import closure, keys, implies, proj, S
 def P(s): return [tuple(x.split('>')) for x in s.split()]

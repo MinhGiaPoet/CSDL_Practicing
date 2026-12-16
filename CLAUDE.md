@@ -37,12 +37,17 @@ Repo ôn tập môn Cơ sở dữ liệu (PTIT) của người dùng. Trao đổ
   trích từ file kết quả thi cả lớp. Đáp án trong các ngân hàng là Claude tự giải; khi hai bên khác nhau thì giải lại để
   kiểm, nhớ rằng đáp án hệ thống mới là đáp án được chấm. `DeThi/NganHang_BoSung_DBLab.md`: 10 câu trắc nghiệm chép thêm
   từ DB-Lab (trộn ER, RA, FD, dạng chuẩn; 5 câu mới), đáp án Claude giải lại.
-- `TaiLieuThamKhao/ChuongTrinhCu/` (thêm 16/12/2026): giáo trình 2006, ngân hàng đề trắc nghiệm hệ ĐHTX 345 câu (không đáp án)
-  và 12 slide khóa trước chép từ repo công khai huyinit/CSDL-PTIT. Đây là chương trình cũ: chỉ dùng để luyện thêm, bỏ phần
-  ngoài chương trình mới, đổi thuật ngữ cũ sang thuật ngữ slide của cô; chi tiết trong `GhiChu_ChuongTrinhCu.md` ở đó.
-  `TaiLieuThamKhao/TracNghiem250/` (thêm 16/12/2026): 250 câu trắc nghiệm có đáp án tô đỏ của anh chị khóa trên
-  (repo công khai Thunga269/CSDL_PTIT, file 2015; không phải của cô), chép thành `TracNghiem250_DapAn.md` có giai đoạn A–I. Claude đã kiểm: đáp án gốc
-  sai 7 câu, đề lỗi 8 câu, mất hình 14 câu (ghi ở từng câu). File `.md` sinh từ `nguon/taoNganHang.py`, sửa ở script.
+  `DeThi/TracNghiemTruong/` (thêm 16/12/2026): hai bộ **trắc nghiệm của trường**, không phải đề của cô. Chưa tìm thấy đề trắc
+  nghiệm cuối kỳ khóa trước, nên người dùng coi hai bộ này là nguồn đề chính cho trắc nghiệm (cùng Test 1–3), **không phải
+  tài liệu tham khảo**.
+  - `NganHang345/`: ngân hàng đề hệ ĐHTX 2007, 345 câu, không đáp án. Người dùng chọn để nguyên, không chép lại. Dùng thuật
+    ngữ cũ, cần đổi sang thuật ngữ slide.
+  - `TracNghiem250/`: 250 câu có đáp án tô đỏ (anh chị khóa trên chia sẻ, repo công khai Thunga269/CSDL_PTIT), chép thành
+    `TracNghiem250_DapAn.md` có giai đoạn A–I. Claude đã kiểm: đáp án gốc sai 7 câu, đề lỗi 8 câu, mất hình 14 câu (ghi ở
+    từng câu). File `.md` sinh từ `nguon/taoNganHang.py`, sửa ở script.
+- `TaiLieuThamKhao/ChuongTrinhCu/` (thêm 16/12/2026): giáo trình 2006 và 12 slide khóa trước chép từ repo công khai
+  huyinit/CSDL-PTIT. Đây là chương trình cũ, chỉ để tham khảo: bỏ phần ngoài chương trình mới, đổi thuật ngữ cũ sang thuật
+  ngữ slide của cô; chi tiết trong `GhiChu_ChuongTrinhCu.md` ở đó.
 - Repo đã để private (từ 12/2026), nhưng vẫn không đưa lên họ tên, mã SV, IP, điểm từng người của bạn cùng lớp. File có
   dữ liệu như vậy (ví dụ `exam_result_*.xlsx`) thì chỉ trích nội dung học, ẩn danh, bằng script như
   `DeThi/DapAnChinhThuc/nguon/trichDapAn.py`.
@@ -59,7 +64,8 @@ câu hỏi hay lời giải thì thêm cả dòng vào `DeThi/NGUON_PRDP.md`.
 cậy lời giải, giai đoạn, chỗ còn thiếu đề). Sau đó đọc `DeThi/HUONG_DAN_RA_DE.md`, xem vài câu mẫu trong
 `DeThi/NganHang_Test2_RA.md` (đề RA), `DeThi/NganHang_Test1_EER.md` (đề ánh xạ ER), `DeThi/NganHang_Test3_FD.md`
 (đề phụ thuộc hàm) hoặc `DeThi/NganHang_GiuaKy_MaDe104.md` (đề giữa kỳ trên giấy, mục 8 của hướng dẫn), rồi ra đề đúng
-phong cách đó. Đề kiểu giữa kỳ: thêm mục mới vào `DeThi/DeLuyen_GiuaKy/nguon/cacDe.py` (mã tiếp theo: 211) rồi chạy
+phong cách đó. Đề trắc nghiệm thì lấy cả từ hai bộ trắc nghiệm của trường (`DeThi/TracNghiemTruong/`, mục 1b của
+`NGUON_PRDP.md`). Đề kiểu giữa kỳ: thêm mục mới vào `DeThi/DeLuyen_GiuaKy/nguon/cacDe.py` (mã tiếp theo: 211) rồi chạy
 `build.sh`. **Đề luyện viết SQL:** đọc `BaiTap/SQL_DBLab/PhanLoai_SQL.md` (71 bài xếp theo phần G/H/I và độ khó, mục "Khi ra
 đề luyện SQL"), chọn dạng theo phần đang ôn, viết đề mới theo văn `BaiTap/SQL_DBLab/DeLuyen_VanDeThi.md`, chạy thử lời giải
 trên MariaDB trước khi đưa. Ưu tiên dạng bài của "ATTT - Final test" (đánh dấu ⭐), bài cuối cô cho luyện, sát đề cuối kỳ nhất.

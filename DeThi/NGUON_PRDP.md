@@ -3,7 +3,7 @@
 PRDP (problems for DB practicing) là mọi thứ dùng để luyện: đề kiểm tra thật, đề thi thử, bài tập, câu hỏi thảo luận trong slide,
 trắc nghiệm, đề viết SQL, cùng lời giải và công cụ kiểm đáp án. File này liệt kê hết chúng để một phiên mới lọc và tạo đề.
 
-Cập nhật: 16/12/2026 (thêm tài liệu chương trình cũ và bộ 250 câu có đáp án, mục 6). Đã soát toàn bộ file trong repo, 12 chat Gemini, 64 ảnh
+Cập nhật: 16/12/2026 (thêm hai bộ trắc nghiệm của trường, mục 1b; tài liệu chương trình cũ, mục 6). Đã soát toàn bộ file trong repo, 12 chat Gemini, 64 ảnh
 DeepSeek và từng trang slide.
 
 **Cách dùng.** Mở phiên mới, gõ: *"Đọc `DeThi/NGUON_PRDP.md` rồi tạo đề: [phần cần ôn / loại đề / số câu]"*.
@@ -31,7 +31,9 @@ Mức tin cậy lời giải:
 - **[C]** Claude tự giải, chưa đối chiếu HT
 - **[—]** chưa có lời giải
 
-## 1. Trắc nghiệm lý thuyết (đề thật trên DB-Lab)
+## 1. Trắc nghiệm lý thuyết
+
+### 1a. Đề thật trên DB-Lab (của cô)
 
 | Nguồn | Nội dung | Lời giải | Giai đoạn |
 |---|---|---|---|
@@ -42,6 +44,45 @@ Mức tin cậy lời giải:
 | `NganHang_BoSung_DBLab.md` | 10 câu trộn ER/RA/FD/dạng chuẩn, 5 câu mới (2, 3, 8, 9, 10). Câu 3 có hai phương án đúng là A và D | [CK] | B–F |
 
 Khi ngân hàng và HT khác nhau thì giải lại để kiểm, nhưng đáp án HT mới là đáp án được chấm.
+
+### 1b. Trắc nghiệm của trường (ngoài DB-Lab)
+
+Thư mục `DeThi/TracNghiemTruong/`, bạn gửi 16/12/2026. Chưa tìm thấy đề trắc nghiệm cuối kỳ của các khóa trước. Hai bộ dưới
+đây là trắc nghiệm của trường duy nhất tìm được, nên là **nguồn đề chính** cho trắc nghiệm lý thuyết, cùng với 1a. Cả hai
+không phải đề của cô; bộ 345 câu thuộc chương trình cũ (2007), bộ 250 câu do anh chị khóa trên chia sẻ (file 2015). Mỗi bộ có
+`GhiChu.md` riêng.
+
+Lưu ý khi dùng:
+- Bộ 345 câu dùng thuật ngữ cũ (Ω, khóa dự bị, phép tách, phủ tối tiểu). Khi ra đề thì đổi sang thuật ngữ trong slide của cô.
+  Chữ trích từ PDF mất ký hiệu, nên chép câu phải xem ảnh trang.
+- Bộ 250 câu viết SQL theo SQL Server và dùng định nghĩa dạng chuẩn cũ (theo khóa chính). Khi khác slide thì theo slide.
+- Câu thuộc phần slide mới không dạy (mô hình phân cấp/mạng, tối ưu hóa, phân quyền) chỉ ôn lướt.
+
+| Nguồn | Nội dung | Lời giải | Giai đoạn |
+|---|---|---|---|
+| `TracNghiemTruong/NganHang345/` (PDF + `GhiChu.md`) | Ngân hàng đề thi trắc nghiệm hệ ĐHTX (2007), 345 câu a–d, ba lượt theo chương: hỏi thẳng (1–156), "khẳng định đúng nhất" (157–247), điền khuyết (248–323), bài tính FD/SQL/RA (324–345). Không có đáp án; bạn chọn để nguyên, không chép lại | [—] | A–H |
+| `TracNghiemTruong/TracNghiem250/TracNghiem250_DapAn.md` | 250 câu a–d, chép đủ từ PDF, mỗi câu ghi giai đoạn. Đáp án gốc tô đỏ. Claude đã kiểm từng câu: gốc sai 7 câu (15, 45, 48, 80, 98, 191, 227, có ghi đáp án đúng), đề lỗi/nhiều đáp án 8 câu (⚠), mất hình ER 14 câu (🖼). Mạnh ở FD/chuẩn hóa (87 câu) và đọc hiểu SQL (74 câu); SQL viết theo SQL Server; không có câu giao dịch | [CK] 50 câu FD/dạng chuẩn tính bằng `nguon/kiemFD.py`; còn lại [C] | A–I |
+
+Các câu theo giai đoạn của ngân hàng 345 câu:
+- **A:** 1–44, 157–170, 248–264
+- **B:** 52–54, 178–179
+- **C:** 45–51, 265–272
+- **D:** 110–127, 171–177, 228–232, 297–304, 332–345
+- **E:** 55–94, 180–207, 273–284, 324–331
+- **F:** 86–109, 208–227, 285–296
+- **G, H:** 128–137, 233–237, 305–307, 332–345
+- **Phần slide mới không dạy** (tối ưu hóa, an toàn/phân quyền; chỉ ôn lướt): 138–156, 238–247, 308–323
+
+Các câu theo giai đoạn của bộ 250 câu (bảng đầy đủ ở đầu `TracNghiem250_DapAn.md`):
+- **A:** 16 câu
+- **B:** 17 câu
+- **C:** 29 câu
+- **D:** 9 câu
+- **E:** 38 câu
+- **F:** 49 câu
+- **G:** 38 câu
+- **H:** 36 câu
+- **I:** 18 câu (DDL, DML, ràng buộc; không có giao dịch)
 
 ## 2. Đề kiểu giữa kỳ trên giấy (90 phút, thang 10)
 
@@ -124,54 +165,16 @@ Chưa có đề: "Group 03 - Select" (CST-0717, 45 câu); "Update commands" câu
 | H | 12 tr.25–27: bài 1–3 truy vấn con. 12 tr.42–46: bài 4–8 gom nhóm (bài 7 tìm lỗi sai, bài 8 khách hàng VIP). Các bài có phân tích hoặc gợi ý và câu hỏi mở rộng |
 | I | 13 không có bài tập riêng. Giao dịch luyện bằng mục E của ngân hàng SQL; ràng buộc, khóa ngoại tự ra theo slide 60–93 |
 
-## 6. Tài liệu ngoài: chương trình cũ, bộ 250 câu (luyện thêm, không phải phạm vi đề)
-
-### 6a. Chương trình cũ
+## 6. Tài liệu chương trình cũ (tham khảo)
 
 Thư mục `TaiLieuThamKhao/ChuongTrinhCu/`, bạn gửi 16/12/2026. Ghi chú đầy đủ ở `GhiChu_ChuongTrinhCu.md` trong thư mục đó:
-bảng xếp từng khoảng câu theo giai đoạn, phần nào ngoài chương trình mới, thuật ngữ cũ ↔ mới.
-
-Lưu ý khi dùng:
-- Đây là chương trình cũ, nên bỏ các phần ngoài chương trình mới: mô hình phân cấp/mạng, lưu trữ, tối ưu hóa truy vấn,
-  an toàn/GRANT/REVOKE.
-- Nhiều câu dùng thuật ngữ cũ (Ω, khóa dự bị, phép tách, phủ tối tiểu). Khi ra đề thì đổi sang thuật ngữ của slide mới.
-- Chữ trích từ PDF mất ký hiệu; chép câu phải xem ảnh trang.
+phần nào ngoài chương trình mới, thuật ngữ cũ ↔ mới. Bỏ các phần slide mới không dạy (mô hình phân cấp/mạng, lưu trữ, tối ưu
+hóa truy vấn, an toàn/GRANT/REVOKE) và đổi thuật ngữ cũ sang thuật ngữ slide của cô.
 
 | Nguồn | Nội dung | Lời giải | Giai đoạn |
 |---|---|---|---|
-| `NganHangDeThi_CSDL_DHTX_345cau.pdf` | Ngân hàng đề thi trắc nghiệm hệ ĐHTX (2007), 345 câu a–d, ba lượt theo chương: hỏi thẳng (1–156), "khẳng định đúng nhất" (157–247), điền khuyết (248–323), bài tính FD/SQL/RA (324–345) | [—] | A–H |
 | `GiaoTrinh_CSDL_PhamTheQue_2006.pdf` | Giáo trình 7 chương. Mỗi chương có trắc nghiệm (tổng 81 câu, không đáp án) và câu hỏi tự luận. Bài tập đáng làm: chương 3 khoảng 40 bài FD/bao đóng/khóa/phủ (tr.72–77), chương 4 khoảng 19 bài tách 3NF/BCNF, chiếu FD (tr.96–99), chương 5 ba bài lớn khoảng 60 truy vấn RA/SQL (tr.150–153). Chương 4–5 bị in lặp, chỉ đọc bản đầu | [—] | A–H |
 | `SlideKhoaTruoc/` (12 file) | Slide chương trình cũ (thầy Nguyễn Đình Hóa), chép từ repo công khai huyinit/CSDL-PTIT. Ít bài tập: 05 tr.39 câu hỏi kết hợp (có trả lời), 06 tr.51 bài ánh xạ lớp cha/lớp con, 09 tr.7 ví dụ tìm khóa từng bước | — | A–I |
-
-Các câu theo giai đoạn của ngân hàng 345 câu:
-- **A:** 1–44, 157–170, 248–264
-- **B:** 52–54, 178–179
-- **C:** 45–51, 265–272
-- **D:** 110–127, 171–177, 228–232, 297–304, 332–345
-- **E:** 55–94, 180–207, 273–284, 324–331
-- **F:** 86–109, 208–227, 285–296
-- **G, H:** 128–137, 233–237, 305–307, 332–345
-- **Ngoài chương trình:** 138–156, 238–247, 308–323
-
-### 6b. Bộ 250 câu có đáp án
-
-Thư mục `TaiLieuThamKhao/TracNghiem250/`, bạn gửi link 16/12/2026. Đây là tài liệu của anh chị khóa trên (repo công khai
-Thunga269/CSDL_PTIT, file làm năm 2015), không phải của cô. Ghi chú đầy đủ ở `GhiChu.md` trong thư mục đó.
-
-| Nguồn | Nội dung | Lời giải | Giai đoạn |
-|---|---|---|---|
-| `TracNghiem250_DapAn.md` | 250 câu a–d, chép đủ từ PDF, mỗi câu ghi giai đoạn. Đáp án gốc tô đỏ. Claude đã kiểm từng câu: gốc sai 7 câu (15, 45, 48, 80, 98, 191, 227, có ghi đáp án đúng), đề lỗi/nhiều đáp án 8 câu (⚠), mất hình ER 14 câu (🖼). Mạnh ở FD/chuẩn hóa (87 câu) và đọc hiểu SQL (74 câu); SQL viết theo SQL Server; không có câu giao dịch | [CK] 50 câu FD/dạng chuẩn tính bằng `nguon/kiemFD.py`; còn lại [C] | A–I |
-
-Các câu theo giai đoạn (bảng đầy đủ ở đầu `TracNghiem250_DapAn.md`):
-- **A:** 16 câu
-- **B:** 17 câu
-- **C:** 29 câu
-- **D:** 9 câu
-- **E:** 38 câu
-- **F:** 49 câu
-- **G:** 38 câu
-- **H:** 36 câu
-- **I:** 18 câu (DDL, DML, ràng buộc; không có giao dịch)
 
 ## 7. Nguồn thô (chỉ để tra, nội dung đã chuyển hết vào các file trên)
 
@@ -187,21 +190,24 @@ Các câu theo giai đoạn (bảng đầy đủ ở đầu `TracNghiem250_DapAn
 
 ## 8. Chỗ còn mỏng (phải tự ra theo slide)
 
-- **A (Chương 1):** chương trình mới chỉ có câu thảo luận và phần Chương 1 lẫn trong Test 1. Ngân hàng cũ 345 câu bù được
-  khá nhiều câu lý thuyết (mục 6a), nhưng chưa có đáp án. Bộ 250 câu (mục 6b) có thêm 16 câu có đáp án.
-- **I (giao dịch, mức cô lập, CHECK/assertion, khóa ngoại ON DELETE/UPDATE):** chỉ có mục B, C, E của ngân hàng SQL. Tài liệu
-  chương trình cũ và bộ 250 câu cũng không có phần giao dịch.
-- **Chưa có đề cuối kỳ thật.** Hình thức gần nhất: Final test (SQL), Test 1–3 (trắc nghiệm) và giữa kỳ 104 (giấy).
+- **A (Chương 1):** chương trình mới chỉ có câu thảo luận và phần Chương 1 lẫn trong Test 1. Hai bộ trắc nghiệm của trường
+  (mục 1b) bù được: bộ 345 câu có 75 câu Chương 1 (chưa có đáp án), bộ 250 câu có 16 câu có đáp án.
+- **I (giao dịch, mức cô lập, CHECK/assertion, khóa ngoại ON DELETE/UPDATE):** chỉ có mục B, C, E của ngân hàng SQL. Hai bộ
+  trắc nghiệm của trường và tài liệu chương trình cũ cũng không có phần giao dịch.
+- **Chưa có đề cuối kỳ thật.** Hình thức gần nhất: Final test (SQL), Test 1–3 và hai bộ trắc nghiệm của trường (trắc
+  nghiệm), giữa kỳ 104 (giấy).
 
 ## 9. Cách tạo đề
 
 - **Đọc trước:** `DeThi/HUONG_DAN_RA_DE.md` (mục 1–7 là trắc nghiệm DB-Lab, mục 8 là đề giấy kiểu giữa kỳ). Xem vài câu mẫu của
   ngân hàng cùng loại.
 - **Trắc nghiệm:** lấy kiểu câu và kiểu đáp án nhiễu từ `DapAnChinhThuc/`, ưu tiên câu lớp sai nhiều.
-  Ngân hàng cũ 345 câu (mục 6a) dùng để lấy thêm ý hỏi lý thuyết. Viết lại theo văn và thuật ngữ của đề DB-Lab rồi tự giải
-  đáp án; không chép nguyên văn.
-  Bộ 250 câu (mục 6b) có đáp án đã kiểm. Bỏ câu ⚠ và 🖼; với câu ❌ thì dùng đáp án Claude ghi. Câu SQL đổi cú pháp SQL Server
-  sang MySQL/MariaDB.
+  Hai bộ trắc nghiệm của trường (mục 1b) là nguồn chính thứ hai, nhất là cho phần lý thuyết Chương 1, FD, chuẩn hóa và
+  đọc hiểu SQL. Ra đề trộn câu kiểu DB-Lab với câu kiểu hai bộ này.
+  - Bộ 345 câu: chưa có đáp án, nên Claude tự giải rồi đổi thuật ngữ sang slide của cô.
+  - Bộ 250 câu: đáp án đã kiểm. Bỏ câu ⚠ và 🖼; với câu ❌ thì dùng đáp án Claude ghi. Câu SQL đổi cú pháp SQL Server sang
+    MySQL/MariaDB.
+  - Bạn xin luyện thẳng một bộ thì được dùng nguyên câu; còn khi tạo đề mới thì viết lại câu và đổi số liệu.
 - **Câu FD, khóa, chuẩn hóa:** tính lại đáp án bằng `DeThi/DeLuyen_GiuaKy/nguon/fd.py` (có `closure`, `keys`, `mincover`,
   `all_mincovers`, `proj`, `preserves`, `lossless`).
 - **Đề kiểu giữa kỳ:** thêm mục vào `DeThi/DeLuyen_GiuaKy/nguon/cacDe.py` (mã tiếp theo: 211), rồi chạy `nguon/build.sh`.

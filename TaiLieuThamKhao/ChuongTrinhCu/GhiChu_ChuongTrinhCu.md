@@ -2,16 +2,19 @@
 
 Bạn gửi ngày 16/12/2026. Thư mục gồm:
 - **Giáo trình** của Học viện (2006).
-- **Ngân hàng đề thi trắc nghiệm** (2007).
 - **12 slide** của khóa trước, chép từ repo công khai [huyinit/CSDL-PTIT](https://github.com/huyinit/CSDL-PTIT) (commit
   `c1187b9`). Repo này được nhiều anh chị học chương trình cũ đánh giá cao để ôn cuối kỳ.
 
 Hai PDF bạn gửi trùng từng byte với hai file cùng tên trong repo đó. Hai file "giáo trình" bạn gửi cũng trùng nhau, nên chỉ
 lưu một bản.
 
+**Ngân hàng đề thi trắc nghiệm 345 câu** (2007) bạn gửi cùng đợt đã chuyển sang `DeThi/TracNghiemTruong/NganHang345/`. Đó là
+trắc nghiệm của trường, dùng làm nguồn đề chính, không phải tài liệu tham khảo. Ghi chú và bảng xếp câu theo giai đoạn ở
+`GhiChu.md` trong thư mục đó.
+
 README của repo khóa trước có playlist YouTube "chữa đề trắc nghiệm":
 https://www.youtube.com/playlist?list=PLDYXQL9eThN61EOY9KL8rr4lZlSseAtQx. Claude không mở được YouTube nên chưa biết playlist
-chữa bộ đề nào. Nếu nó chữa bộ 345 câu dưới đây thì đó là nguồn đáp án duy nhất có sẵn.
+chữa bộ đề nào. Nếu nó chữa bộ 345 câu thì đó là nguồn đáp án duy nhất có sẵn.
 
 ## Dùng thế nào cho đúng
 
@@ -46,57 +49,13 @@ nên chỉ dùng để luyện thêm. Không coi đây là phạm vi đề.
   | "suy dẫn logic" | suy diễn |
 
   Ký hiệu RA cũng khác chút ít, ví dụ chiếu viết `R[X]`.
-- **Không có đáp án.** Cả ngân hàng đề lẫn giáo trình đều không có. Câu nào cần đáp án thì Claude giải và ghi mức [C] (xem
-  `DeThi/NGUON_PRDP.md`).
+- **Không có đáp án.** Giáo trình (cả trắc nghiệm lẫn bài tập) không có đáp án. Câu nào cần đáp án thì Claude giải và ghi
+  mức [C] (xem `DeThi/NGUON_PRDP.md`).
   - Nhiều câu lý thuyết hỏi "đúng nhất" và có phương án gần nghĩa, nên có thể mơ hồ.
   - Câu nào mơ hồ thì nói rõ, đừng dùng làm câu chấm điểm.
 - **Chữ trích từ PDF bị mất ký hiệu** (→, ⊆, ∈, π, σ, ∪). Khi chép một câu phải xem ảnh trang PDF, không dùng bản chữ.
 
-## 1. Ngân hàng đề thi trắc nghiệm: `NganHangDeThi_CSDL_DHTX_345cau.pdf`
-
-Thông tin chung:
-- Bản gốc là "Ngân hàng đề thi môn Cơ sở dữ liệu, dùng cho hệ ĐHTX", bản công bố cho sinh viên, 2007.
-- Ngành CNTT dùng cả bộ; ngành ĐTVT dùng câu 1–323.
-- 44 trang, **345 câu** đánh số 1–345 (tên file khóa trước ghi 350). Mỗi câu có 4 phương án a–d, không có đáp án.
-
-Bộ đề đi **ba lượt theo đúng thứ tự chương** (hỏi thẳng, rồi "khẳng định đúng nhất", rồi điền khuyết), cuối cùng là phần bài
-tính toán:
-
-| Câu | Dạng | Nội dung | Giai đoạn (lộ trình mới) |
-|---|---|---|---|
-| 1–30 | Hỏi thẳng | CSDL, ưu điểm, kiến trúc 3 mức, ánh xạ giữa các mức, DBMS, người quản trị, Client–Server, mô hình dữ liệu | A |
-| 31–44 | | Mô hình phân cấp, mô hình mạng | A3 (ngoài trọng tâm) |
-| 45–51 | | Mô hình quan hệ, ngôn ngữ thao tác dữ liệu | C1, D |
-| 52–54 | | Mô hình thực thể–liên kết | B |
-| 55–94 | | Quan hệ, FD, Armstrong, FD đầy đủ, bao đóng, khóa, phép tách | E, F1 |
-| 95–109 | | Chuẩn hóa 1NF, 2NF, 3NF | F2–F3 |
-| 110–127 | | Phép toán đại số quan hệ, phép chia, biểu thức quan hệ | D |
-| 128–137 | | SQL: DDL/DML, thứ tự mệnh đề SELECT, GROUP BY … HAVING | G, H |
-| 138–145 | | Tối ưu hóa truy vấn | ngoài chương trình |
-| 146–156 | | An toàn dữ liệu, GRANT/REVOKE | ngoài chương trình |
-| 157–170 | "Khẳng định đúng nhất" | Chương 1–2 (câu 161 về an toàn) | A |
-| 171–177 | | Định nghĩa các phép toán RA | D |
-| 178–179 | | Mô hình thực thể–liên kết | B |
-| 180–207 | | Quan hệ, FD, Armstrong, bao đóng, tập tương đương, thuộc tính dư thừa, khóa (205, 206 phải tính khóa) | E |
-| 208–227 | | Phép tách, chuẩn hóa (227 phải tìm khóa, xét 3NF) | F |
-| 228 | | CREATE TABLE | D1 |
-| 229–237 | | UNION, giao, trừ; SELECT–FROM–WHERE; GROUP BY | D, G, H |
-| 238–242 | | Tối ưu hóa truy vấn | ngoài chương trình |
-| 243–247 | | An toàn, thu hồi quyền | ngoài chương trình |
-| 248–264 | Điền khuyết | Chương 1–2 | A |
-| 265–272 | | Quan hệ, ngôn ngữ quan hệ | C1, D |
-| 273–284 | | FD, bao đóng, tập tương đương, khóa | E |
-| 285–296 | | Phép tách, chuẩn hóa | F |
-| 297–304 | | Phép toán RA, cây phép toán | D |
-| 305–307 | | SQL, GROUP BY, HAVING | G, H |
-| 308–314 | | Tối ưu hóa truy vấn | ngoài chương trình |
-| 315–323 | | An toàn, toàn vẹn, cấp và thu hồi quyền | ngoài chương trình (316 về toàn vẹn: I8) |
-| 324–331 | Bài tính (chỉ ngành CNTT) | Suy diễn FD, bao đóng, thuộc tính dư thừa, khóa | E |
-| 332–345 | | Đổi SQL ↔ RA; chọn câu truy vấn đúng trên quan hệ thuê bao, khách hàng, báo | D, G, H |
-
-Ranh giới bảng do Claude xếp theo nội dung câu. Vài câu nằm sát ranh giới có thể thuộc phần bên cạnh.
-
-## 2. Giáo trình: `GiaoTrinh_CSDL_PhamTheQue_2006.pdf`
+## 1. Giáo trình: `GiaoTrinh_CSDL_PhamTheQue_2006.pdf`
 
 "Cơ sở dữ liệu" của TS. Phạm Thế Quế, Học viện CNBCVT, 2006, dùng cho hệ đào tạo từ xa. File có 223 trang.
 
@@ -117,7 +76,7 @@ Mỗi chương kết thúc bằng "Câu hỏi trắc nghiệm" (không có đáp
 
 Bài tập chương 3–5 là phần đáng làm nhất: cùng dạng với Phần B, C, F đề giữa kỳ và với bài viết SQL.
 
-## 3. Slide khóa trước: `SlideKhoaTruoc/`
+## 2. Slide khóa trước: `SlideKhoaTruoc/`
 
 Bộ slide của thầy Nguyễn Đình Hóa (PTIT), chương trình cũ. Ít bài tập; chủ yếu để đọc lại lý thuyết theo cách trình bày khác.
 

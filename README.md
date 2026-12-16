@@ -65,22 +65,23 @@ DeThi/
 │   ├── DeLuyen_GiuaKy_MaDe201.pdf, .docx … DeLuyen_GiuaKy_MaDe210.pdf, .docx
 │   ├── DapAn_DeLuyen_GiuaKy.md    Đáp án 10 đề (tính tự động, có lý do)
 │   └── nguon/                     cacDe.py (đặc tả đề), nganHangA.py (câu trắc nghiệm), taoDe.py, taoDocx.js, build.sh
+├── TracNghiemTruong/             Trắc nghiệm của trường (không phải đề của cô), nguồn đề chính cho trắc nghiệm
+│   ├── NganHang345/               Ngân hàng đề hệ ĐHTX (2007), 345 câu, không đáp án; GhiChu.md xếp câu theo giai đoạn
+│   └── TracNghiem250/             250 câu có đáp án tô đỏ (anh chị khóa trên chia sẻ)
+│       ├── GhiChu.md              Nguồn, đáp án tin được đến đâu, cách dùng
+│       ├── TracNghiem250_DapAn.md Đủ 250 câu, giai đoạn A–I, đáp án gốc và kết quả Claude kiểm lại
+│       ├── TracNghiem_CSDL_250cau.pdf  File gốc (hình ER đã mất do bản nén)
+│       └── nguon/                 taoNganHang.py (trích PDF → .md), kiemFD.py (tính lại câu FD/dạng chuẩn)
 └── AnhGoc/                       Ảnh chụp đề thật (nén)
     ├── Test1_EER_FirstTestCSDL.7z
     ├── Test2_RA_2026-10-09.rar
     ├── Test3_FD_2026-10-16.7z
     └── GiuaKy_MaDe104.7z          7 ảnh đề giữa kỳ (ảnh 04 là trang 3 mã đề 103)
-TaiLieuThamKhao/                  Tài liệu ngoài bài giảng của cô, để luyện thêm
-├── ChuongTrinhCu/                Chương trình cũ (không phải phạm vi đề của khóa đổi mới)
-│   ├── GhiChu_ChuongTrinhCu.md    Nguồn, phần trùng/ngoài chương trình mới, xếp 345 câu theo giai đoạn
-│   ├── NganHangDeThi_CSDL_DHTX_345cau.pdf  Ngân hàng đề trắc nghiệm hệ ĐHTX (2007), 345 câu, không đáp án
-│   ├── GiaoTrinh_CSDL_PhamTheQue_2006.pdf  Giáo trình 7 chương, trắc nghiệm + bài tập cuối chương
-│   └── SlideKhoaTruoc/            12 slide khóa trước (01–12), chép từ repo công khai huyinit/CSDL-PTIT
-└── TracNghiem250/                250 câu trắc nghiệm có đáp án tô đỏ, chép từ repo công khai Thunga269/CSDL_PTIT
-    ├── GhiChu.md                  Nguồn, đáp án tin được đến đâu, cách dùng
-    ├── TracNghiem250_DapAn.md     Đủ 250 câu, giai đoạn A–I, đáp án gốc và kết quả Claude kiểm lại
-    ├── TracNghiem_CSDL_250cau.pdf File gốc (hình ER đã mất do bản nén)
-    └── nguon/                     taoNganHang.py (trích PDF → .md), kiemFD.py (tính lại câu FD/dạng chuẩn)
+TaiLieuThamKhao/                  Tài liệu ngoài bài giảng của cô, để tham khảo
+└── ChuongTrinhCu/                Chương trình cũ (không phải phạm vi đề của khóa đổi mới)
+    ├── GhiChu_ChuongTrinhCu.md    Nguồn, phần trùng/ngoài chương trình mới, thuật ngữ cũ ↔ mới
+    ├── GiaoTrinh_CSDL_PhamTheQue_2006.pdf  Giáo trình 7 chương, trắc nghiệm + bài tập cuối chương
+    └── SlideKhoaTruoc/            12 slide khóa trước (01–12), chép từ repo công khai huyinit/CSDL-PTIT
 TaiLieuGoc/                       Tài liệu gốc tự tổng hợp, chưa chọn lọc
 ├── TongHop_Gemini_DeepSeek_2026-12-05.md  Chép 12 chat Gemini (Phần 1) và 64 ảnh đề gửi DeepSeek (Phần 2)
 └── Gemini_GiaiDe_TracNghiem_2026-12-08.md  Chat Gemini giải 10 câu trắc nghiệm DB-Lab (bản gốc của NganHang_BoSung_DBLab)

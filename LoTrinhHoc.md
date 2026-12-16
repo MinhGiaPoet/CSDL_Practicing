@@ -30,10 +30,12 @@ Bản trước là lộ trình "học lại từ đầu" (16/10–08/12/2026), c
   - "Test 1" là `DeThi/DapAnChinhThuc/Test1_EER.md` và `DeThi/NganHang_Test1_EER.md`;
   - "GK104" là đề giữa kỳ `DeThi/NganHang_GiuaKy_MaDe104.md`;
   - "nganHangA" là `DeThi/DeLuyen_GiuaKy/nguon/nganHangA.py`.
-  - "NH345" là ngân hàng đề trắc nghiệm chương trình cũ, "GT" là giáo trình 2006; cả hai ở `TaiLieuThamKhao/ChuongTrinhCu/`,
-    không có đáp án, chỉ để luyện thêm (xem `GhiChu_ChuongTrinhCu.md` ở đó).
-  - "TN250" là bộ 250 câu trắc nghiệm có đáp án đã kiểm, `TaiLieuThamKhao/TracNghiem250/TracNghiem250_DapAn.md`. Danh sách
-    câu theo giai đoạn ở bảng đầu file; bỏ câu ⚠ và 🖼, câu ❌ dùng đáp án Claude ghi.
+  - "NH345" và "TN250" là hai bộ **trắc nghiệm của trường** trong `DeThi/TracNghiemTruong/`. Chưa tìm thấy đề trắc nghiệm
+    cuối kỳ khóa trước, nên đây là nguồn đề chính cho trắc nghiệm, cùng với Test 1–3.
+    - NH345: ngân hàng đề 345 câu (2007), không có đáp án, dùng thuật ngữ cũ (xem `NganHang345/GhiChu.md`).
+    - TN250: bộ 250 câu có đáp án đã kiểm, `TracNghiem250/TracNghiem250_DapAn.md`. Danh sách câu theo giai đoạn ở bảng đầu
+      file; bỏ câu ⚠ và 🖼, câu ❌ dùng đáp án Claude ghi.
+  - "GT" là giáo trình 2006 trong `TaiLieuThamKhao/ChuongTrinhCu/`, chỉ để tham khảo (xem `GhiChu_ChuongTrinhCu.md` ở đó).
 
 ## Giai đoạn A. Chương 1: Khái niệm cơ bản (file 01, 02)
 
@@ -49,9 +51,9 @@ Bản trước là lộ trình "học lại từ đầu" (16/10–08/12/2026), c
 
 Đề cuối giai đoạn: các câu Chương 1 trong Test 1. Chương này ít đề, phần lớn phải tự ra theo slide.
 
-Luyện thêm (chương trình cũ): NH345 câu 1–30, 157–170, 248–258 (câu 31–44, 259–264 về mô hình phân cấp/mạng chỉ cần lướt); GT chương 1 trắc nghiệm tr.19.
+Trắc nghiệm của trường: NH345 câu 1–30, 157–170, 248–258 (câu 31–44, 259–264 về mô hình phân cấp/mạng chỉ cần lướt); TN250 16 câu giai đoạn A (khái niệm DBMS, dữ liệu và thông tin, DBA).
 
-Luyện thêm (TN250, có đáp án): 16 câu giai đoạn A (khái niệm DBMS, dữ liệu và thông tin, DBA).
+Luyện thêm (chương trình cũ): GT chương 1 trắc nghiệm tr.19.
 
 ## Giai đoạn B. Mô hình thực thể liên kết ER và EER (file 03, 04)
 
@@ -69,9 +71,9 @@ Luyện thêm (TN250, có đáp án): 16 câu giai đoạn A (khái niệm DBMS,
 
 ERD là `BaiTap/ERD/BaiTap_MoHinhERD.pdf` (chưa có lời giải).
 
-Luyện thêm (chương trình cũ): NH345 câu 52–54, 178–179; GT chương 2 trắc nghiệm tr.40.
+Trắc nghiệm của trường: NH345 câu 52–54, 178–179; TN250 17 câu giai đoạn B (8 câu cần hình đã mất).
 
-Luyện thêm (TN250, có đáp án): 17 câu giai đoạn B (8 câu cần hình đã mất).
+Luyện thêm (chương trình cũ): GT chương 2 trắc nghiệm tr.40.
 
 ## Giai đoạn C. Mô hình quan hệ và ánh xạ ER → quan hệ (file 05)
 
@@ -83,9 +85,7 @@ Luyện thêm (TN250, có đáp án): 17 câu giai đoạn B (8 câu cần hình
 | C4 | Ánh xạ bước 4–7: thực thể kết hợp, đệ quy, nhiều ngôi, lớp cha/lớp con | 05: 34–51 | 05 tr.57 bài 1, câu ôn 3 | ⬜ |
 | C5 | Áp dụng cho bài Công ty + luyện đề kiểu Test 1 (EER) | 05: 52–58 | 05 tr.57 bài 3 · Test 1 · nganHangA (er) · GK104 Phần D | ⬜ |
 
-Luyện thêm (chương trình cũ): NH345 câu 45–51, 265–272.
-
-Luyện thêm (TN250, có đáp án): 29 câu giai đoạn C (ánh xạ ER, khóa, lược đồ).
+Trắc nghiệm của trường: NH345 câu 45–51, 265–272; TN250 29 câu giai đoạn C (ánh xạ ER, khóa, lược đồ).
 
 ## Giai đoạn D. SQL, đại số quan hệ, ràng buộc (file 06, 07)
 
@@ -102,9 +102,9 @@ Luyện thêm (TN250, có đáp án): 29 câu giai đoạn C (ánh xạ ER, khó
 
 File 07 là `BaiTap/RA_NangCao/07_BaiTapNangCao_DaiSoQuanHe.pdf` (lời giải trong `LoiGiai_07_DaiSoQuanHe.docx`).
 
-Luyện thêm (chương trình cũ): NH345 câu 110–127, 171–177, 229–232, 297–304, 332–345 (đổi SQL ↔ RA); GT chương 5 bài tập tr.150–153 (viết bằng RA).
+Trắc nghiệm của trường: NH345 câu 110–127, 171–177, 229–232, 297–304, 332–345 (đổi SQL ↔ RA); TN250 9 câu giai đoạn D (chỉ là câu khái niệm phép toán).
 
-Luyện thêm (TN250, có đáp án): 9 câu giai đoạn D (chỉ là câu khái niệm phép toán).
+Luyện thêm (chương trình cũ): GT chương 5 bài tập tr.150–153 (viết bằng RA).
 
 ## Giai đoạn E. Phụ thuộc hàm (file 08)
 
@@ -120,9 +120,9 @@ Luyện thêm (TN250, có đáp án): 9 câu giai đoạn D (chỉ là câu khá
 GiaoBai là `BuoiHoc/2026-10-09_PhuThuocHam/GiaoBai.md`. Đề cuối giai đoạn lấy từ Test 3 (`DeThi/DapAnChinhThuc/Test3_FD.md`) và
 các đề thi thử 201–210.
 
-Luyện thêm (chương trình cũ): NH345 câu 55–94, 180–207, 273–284, bài tính 324–331; GT chương 3: trắc nghiệm tr.69, khoảng 40 bài tập tr.72–77.
+Trắc nghiệm của trường: NH345 câu 55–94, 180–207, 273–284, bài tính 324–331; TN250 38 câu giai đoạn E (bao đóng, khóa, FD suy diễn, FD dư thừa; nhiều câu tính được).
 
-Luyện thêm (TN250, có đáp án): 38 câu giai đoạn E (bao đóng, khóa, FD suy diễn, FD dư thừa; nhiều câu tính được).
+Luyện thêm (chương trình cũ): GT chương 3: trắc nghiệm tr.69, khoảng 40 bài tập tr.72–77.
 
 ## Giai đoạn F. Chuẩn hóa (file 09, 10)
 
@@ -143,9 +143,9 @@ học chiếu; lời giải đủ 11 bài ở `BuoiHoc/2026-10-23_PhanRa_BCNF_3N
 - `DeThi/NganHang_BoSung_DBLab.md`;
 - một đề thi thử giữa kỳ (201–210) làm trọn.
 
-Luyện thêm (chương trình cũ): NH345 câu 86–109, 208–227, 285–296; GT chương 4: trắc nghiệm tr.94, khoảng 19 bài tách 3NF/BCNF tr.96–99.
+Trắc nghiệm của trường: NH345 câu 86–109, 208–227, 285–296; TN250 49 câu giai đoạn F (xác định dạng chuẩn cao nhất, định nghĩa 1NF–BCNF).
 
-Luyện thêm (TN250, có đáp án): 49 câu giai đoạn F (xác định dạng chuẩn cao nhất, định nghĩa 1NF–BCNF).
+Luyện thêm (chương trình cũ): GT chương 4: trắc nghiệm tr.94, khoảng 19 bài tách 3NF/BCNF tr.96–99.
 
 ## Giai đoạn G. SQL truy vấn cơ bản (file 11)
 
@@ -160,9 +160,9 @@ từng mục G, H, I lấy theo bảng tổng hợp của `BaiTap/SQL_DBLab/Phan
 | G4 | Tích Đề-các, inner/theta join, outer join | 11: 29–40 | PhanLoai G4 | ⬜ |
 | G5 | Tên trùng, biến bộ; UNION/INTERSECT/EXCEPT; bài tập có lời giải | 11: 41–48 | 11 tr.46–48 · PhanLoai G5 | ⬜ |
 
-Luyện thêm (chương trình cũ): NH345 câu 128–135, 233–235, 332–345; slide cũ `SlideKhoaTruoc/11`, `12`.
+Trắc nghiệm của trường: NH345 câu 128–135, 233–235, 332–345; TN250 38 câu giai đoạn G (chọn câu SQL đúng, đoán kết quả/lỗi).
 
-Luyện thêm (TN250, có đáp án): 38 câu giai đoạn G (chọn câu SQL đúng, đoán kết quả/lỗi).
+Luyện thêm (chương trình cũ): slide cũ `SlideKhoaTruoc/11`, `12`.
 
 ## Giai đoạn H. SQL truy vấn con, gom nhóm (file 12)
 
@@ -177,9 +177,9 @@ Luyện thêm: phần A, C, D của `BaiTap/SQL_DBLab/NganHang_SQL_DBLab.md` (b�
 | H5 | Hàm tổng hợp; GROUP BY một và nhiều cột; NULL khi gom nhóm | 12: 28–36 | 12 tr.42 (bài 4) · PhanLoai H5–H6 | ⬜ |
 | H6 | HAVING; thứ tự thực thi logic; hàm tổng hợp lồng nhau; bài tập 4–8 | 12: 37–47 | 12 tr.43–46 (bài 5–8) · PhanLoai H5–H6 | ⬜ |
 
-Luyện thêm (chương trình cũ): NH345 câu 136–137, 236–237, 305–307; GT chương 5 bài tập tr.150–153 (viết bằng SQL).
+Trắc nghiệm của trường: NH345 câu 136–137, 236–237, 305–307; TN250 36 câu giai đoạn H (GROUP BY/HAVING, truy vấn con, IN/EXISTS/ALL).
 
-Luyện thêm (TN250, có đáp án): 36 câu giai đoạn H (GROUP BY/HAVING, truy vấn con, IN/EXISTS/ALL).
+Luyện thêm (chương trình cũ): GT chương 5 bài tập tr.150–153 (viết bằng SQL).
 
 ## Giai đoạn I. SQL cập nhật, giao dịch, ràng buộc (file 13)
 
@@ -199,7 +199,7 @@ trống ở cột "Luyện" thì tự ra theo slide.
 
 Chương trình cũ không có phần giao dịch; chỉ có ràng buộc trong `SlideKhoaTruoc/10_SQL_DDL.pdf` và INSERT/UPDATE/DELETE trong `11`.
 
-Luyện thêm (TN250, có đáp án): 18 câu giai đoạn I (DDL, UPDATE/DELETE, khóa ngoại; không có giao dịch).
+Trắc nghiệm của trường: TN250 18 câu giai đoạn I (DDL, UPDATE/DELETE, khóa ngoại; không có giao dịch).
 
 ## Nhật ký
 
@@ -207,5 +207,5 @@ Luyện thêm (TN250, có đáp án): 18 câu giai đoạn I (DDL, UPDATE/DELETE
   Bắt đầu từ A1.
 - 16/12/2026: thêm tài liệu chương trình cũ (`TaiLieuThamKhao/ChuongTrinhCu/`) và dòng "Luyện thêm" dưới mỗi giai đoạn. Tiến độ
   không đổi.
-- 16/12/2026: thêm bộ 250 câu có đáp án (`TaiLieuThamKhao/TracNghiem250/`, ký hiệu TN250) và dòng "Luyện thêm (TN250)" dưới
-  mỗi giai đoạn. Tiến độ không đổi.
+- 16/12/2026: thêm bộ 250 câu có đáp án (ký hiệu TN250). Coi NH345 và TN250 là trắc nghiệm của trường (nguồn đề chính, không
+  phải tham khảo), chuyển sang `DeThi/TracNghiemTruong/`; dòng "Trắc nghiệm của trường" dưới mỗi giai đoạn. Tiến độ không đổi.

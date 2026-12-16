@@ -1,4 +1,4 @@
-# Bộ trắc nghiệm CSDL 250 câu có đáp án (tham khảo khi ôn cuối kỳ)
+# Bộ trắc nghiệm CSDL 250 câu có đáp án (trắc nghiệm của trường)
 
 Bạn gửi link ngày 16/12/2026. Thư mục gồm:
 - `TracNghiem_CSDL_250cau.pdf`: file gốc, đáp án là phương án **tô đỏ**.
@@ -15,9 +15,9 @@ Bạn gửi link ngày 16/12/2026. Thư mục gồm:
 - **README của repo đó** có hai video YouTube: "Ôn thi" (https://youtu.be/cBExdZWpOHY) và "Dạng chuẩn hóa 1NF, 2NF, 3NF"
   (https://youtu.be/TKYd6gKF2Cc). Claude không mở được YouTube nên chưa biết nội dung.
 - **Thông tin file PDF:** 53 trang, tạo ngày 14/01/2015 bằng LibreOffice. Người soạn không rõ (trường tác giả chỉ ghi "HK").
-- **Tài liệu của anh chị khóa trên, không phải của cô** (bạn xác nhận 16/12/2026). Ví dụ trong đề dùng Tp.HCM, Vũng Tàu và
-  cú pháp SQL Server (`TOP`, `cột = biểu thức`), khác văn đề DB-Lab của cô.
-- **Không trùng** câu nào với bộ 345 câu trong `ChuongTrinhCu/`.
+- **Trắc nghiệm của trường do anh chị khóa trên chia sẻ, không phải đề của cô** (bạn xác nhận 16/12/2026). Ví dụ trong đề
+  dùng Tp.HCM, Vũng Tàu và cú pháp SQL Server (`TOP`, `cột = biểu thức`), khác văn đề DB-Lab của cô.
+- **Không trùng** câu nào với bộ 345 câu (`../NganHang345/`).
 - **Thiếu hình.** Bản "compress" thay mọi hình bằng ảnh 1×1, nên 14 câu cần hình ER không làm được: 4, 12, 96, 118,
   120–122, 148–153, 155.
 
@@ -41,7 +41,9 @@ Mức tin cậy theo ký hiệu của `DeThi/NGUON_PRDP.md`:
 
 ## Dùng thế nào
 
-Đây là tài liệu luyện thêm, không phải phạm vi đề của cô.
+Chưa tìm thấy đề trắc nghiệm cuối kỳ của các khóa trước. Bộ này và bộ 345 câu là trắc nghiệm của trường duy nhất tìm được,
+nên là **nguồn đề chính** cho phần trắc nghiệm lý thuyết, cùng với các bài Test 1–3 trên DB-Lab của cô. Bộ này có đáp án đã
+kiểm, nên dùng được ngay để tự chấm.
 
 **Mạnh nhất:**
 - **Phụ thuộc hàm và chuẩn hóa (E, F): 87 câu.** Gồm bao đóng, khóa, FD suy diễn được, FD dư thừa và xác định dạng chuẩn
