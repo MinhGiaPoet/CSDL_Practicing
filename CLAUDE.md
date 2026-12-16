@@ -43,10 +43,12 @@ Repo ôn tập môn Cơ sở dữ liệu (PTIT) của người dùng. Trao đổ
     trắc nghiệm cuối kỳ khóa trước);
   - Test 1–3 trên DB-Lab và `nganHangA.py` chỉ để luyện theo chương, vì mỗi bài xoáy vào một chương và lặp dạng.
   - `NganHang345/`: ngân hàng đề hệ ĐHTX 2007, 345 câu, không đáp án. Người dùng chọn để nguyên, không chép lại. Dùng thuật
-    ngữ cũ, cần đổi sang thuật ngữ slide.
+    ngữ cũ, khi ra đề thì đổi sang thuật ngữ slide. Câu thuộc phần slide mới không dạy (phân cấp/mạng, tối ưu hóa truy vấn,
+    phân quyền) chỉ ôn lướt.
   - `TracNghiem250/`: 250 câu có đáp án tô đỏ (anh chị khóa trên chia sẻ, repo công khai Thunga269/CSDL_PTIT), chép thành
     `TracNghiem250_DapAn.md` có giai đoạn A–I. Claude đã kiểm: đáp án gốc sai 7 câu, đề lỗi 8 câu, mất hình 14 câu (ghi ở
-    từng câu). File `.md` sinh từ `nguon/taoNganHang.py`, sửa ở script.
+    từng câu). File `.md` sinh từ `nguon/taoNganHang.py`, sửa ở script. SQL viết theo SQL Server (đổi sang MySQL/MariaDB
+    khi ra đề); chỗ định nghĩa dạng chuẩn khác slide thì theo slide.
 - `TaiLieuThamKhao/ChuongTrinhCu/` (thêm 16/12/2026): giáo trình 2006 và 12 slide khóa trước chép từ repo công khai
   huyinit/CSDL-PTIT. Đây là chương trình cũ, chỉ để tham khảo: bỏ phần ngoài chương trình mới, đổi thuật ngữ cũ sang thuật
   ngữ slide của cô; chi tiết trong `GhiChu_ChuongTrinhCu.md` ở đó.
