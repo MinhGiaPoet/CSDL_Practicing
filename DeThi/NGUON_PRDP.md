@@ -3,7 +3,7 @@
 PRDP (problems for DB practicing) là mọi thứ dùng để luyện: đề kiểm tra thật, đề thi thử, bài tập, câu hỏi thảo luận trong slide,
 trắc nghiệm, đề viết SQL, cùng lời giải và công cụ kiểm đáp án. File này liệt kê hết chúng để một phiên mới lọc và tạo đề.
 
-Cập nhật: 16/12/2026 (thêm hai bộ trắc nghiệm của trường, mục 1b; tài liệu chương trình cũ, mục 6). Đã soát toàn bộ file trong repo, 12 chat Gemini, 64 ảnh
+Cập nhật: 16/12/2026 (thứ bậc nguồn trắc nghiệm và hai bộ trắc nghiệm của trường, mục 1; tài liệu chương trình cũ, mục 6). Đã soát toàn bộ file trong repo, 12 chat Gemini, 64 ảnh
 DeepSeek và từng trang slide.
 
 **Cách dùng.** Mở phiên mới, gõ: *"Đọc `DeThi/NGUON_PRDP.md` rồi tạo đề: [phần cần ôn / loại đề / số câu]"*.
@@ -33,26 +33,26 @@ Mức tin cậy lời giải:
 
 ## 1. Trắc nghiệm lý thuyết
 
-Mọi câu trắc nghiệm trong `DeThi/` có vai trò ngang nhau khi ôn và khi ra đề: đề DB-Lab (1a), hai bộ trắc nghiệm của trường
-(1b) và phần trắc nghiệm đề giữa kỳ (mục 2). Các nguồn chỉ khác nhau ở độ tin cậy của đáp án (cột "Lời giải").
+Thứ bậc các nguồn trắc nghiệm (bạn chốt 16/12/2026):
+1. **Hàng đầu:**
+   - **Phần A đề giữa kỳ thật** (mã 104, 12 câu, mục 2): đề của cô, theo chương trình mới.
+   - **Hai bộ trắc nghiệm của trường** (mục 1a): trải khắp chương trình.
 
-### 1a. Đề thật trên DB-Lab (của cô)
+   Phần A chưa bao quát cả chương trình như hai bộ kia, nhưng vẫn xếp hàng đầu vì là đề của cô. Đề trắc nghiệm ôn cuối kỳ
+   lấy phần lớn câu và văn câu từ nhóm này.
+2. **Luyện theo chương:**
+   - Test 1–3 trên DB-Lab (mục 1b) và `NganHang_BoSung_DBLab.md`: mỗi bài tập trung một chương và lặp dạng câu.
+   - `nganHangA.py` (mục 2): câu Claude soạn theo khung Phần A giữa kỳ, chỉ gồm C, E, F.
 
-| Nguồn | Nội dung | Lời giải | Giai đoạn |
-|---|---|---|---|
-| `DapAnChinhThuc/Test1_EER.md`, `Test2_RA.md`, `Test3_FD.md` | 55 + 73 + 66 câu. Có đủ nội dung câu, đáp án hệ thống, % lớp làm đúng, phương án sai hay bị chọn, "10 câu lớp sai nhiều nhất". Đây là ngân hàng trắc nghiệm đầy đủ nhất | [HT] | A–F |
-| `NganHang_Test1_EER.md` | Test 1 "Chương 1 và Mô hình EER" (28/9), 43/55 câu, gần như toàn "ánh xạ ER → quan hệ" | [C] | A, B, C |
-| `NganHang_Test2_RA.md` | Test 2 "RA - ATTT" (9/10), đủ 74 câu, có bảng mã đáp án nhiễu D1–D14 | [C] | D |
-| `NganHang_Test3_FD.md` | Test 3 "FD - ATTT" (16/10), 18/96 câu: bao đóng, khóa, phủ tối thiểu, dạng chuẩn | [CK], khớp HT | E, F |
-| `NganHang_BoSung_DBLab.md` | 10 câu trộn ER/RA/FD/dạng chuẩn, 5 câu mới (2, 3, 8, 9, 10). Câu 3 có hai phương án đúng là A và D | [CK] | B–F |
+   Dùng nhóm này khi ôn riêng một chương.
 
-Khi ngân hàng và HT khác nhau thì giải lại để kiểm, nhưng đáp án HT mới là đáp án được chấm.
+Thứ bậc không nói gì về độ tin cậy đáp án; chỗ đó xem cột "Lời giải" ở từng bảng.
 
-### 1b. Trắc nghiệm của trường (ngoài DB-Lab)
+### 1a. Trắc nghiệm của trường: hàng đầu
 
 Thư mục `DeThi/TracNghiemTruong/`, bạn gửi 16/12/2026. Chưa tìm thấy đề trắc nghiệm cuối kỳ của các khóa trước. Hai bộ dưới
-đây là trắc nghiệm của trường duy nhất tìm được, nên được coi **ngang hàng** với các câu trắc nghiệm ở 1a và mục 2. Cả hai
-không phải đề của cô; bộ 345 câu thuộc chương trình cũ (2007), bộ 250 câu do anh chị khóa trên chia sẻ (file 2015). Mỗi bộ có
+đây là trắc nghiệm của trường duy nhất tìm được và trải khắp chương trình, nên xếp **hàng đầu** cùng Phần A đề giữa kỳ. Cả
+hai không phải đề của cô; bộ 345 câu thuộc chương trình cũ (2007), bộ 250 câu do anh chị khóa trên chia sẻ (file 2015). Mỗi bộ có
 `GhiChu.md` riêng.
 
 Lưu ý khi dùng:
@@ -87,11 +87,26 @@ Các câu theo giai đoạn của bộ 250 câu (bảng đầy đủ ở đầu 
 - **H:** 36 câu
 - **I:** 18 câu (DDL, DML, ràng buộc; không có giao dịch)
 
+### 1b. Đề DB-Lab của cô: luyện theo chương
+
+| Nguồn | Nội dung | Lời giải | Giai đoạn |
+|---|---|---|---|
+| `DapAnChinhThuc/Test1_EER.md`, `Test2_RA.md`, `Test3_FD.md` | 55 + 73 + 66 câu. Có đủ nội dung câu, đáp án hệ thống, % lớp làm đúng, phương án sai hay bị chọn, "10 câu lớp sai nhiều nhất". Đây là ngân hàng trắc nghiệm đầy đủ nhất | [HT] | A–F |
+| `NganHang_Test1_EER.md` | Test 1 "Chương 1 và Mô hình EER" (28/9), 43/55 câu, gần như toàn "ánh xạ ER → quan hệ" | [C] | A, B, C |
+| `NganHang_Test2_RA.md` | Test 2 "RA - ATTT" (9/10), đủ 74 câu, có bảng mã đáp án nhiễu D1–D14 | [C] | D |
+| `NganHang_Test3_FD.md` | Test 3 "FD - ATTT" (16/10), 18/96 câu: bao đóng, khóa, phủ tối thiểu, dạng chuẩn | [CK], khớp HT | E, F |
+| `NganHang_BoSung_DBLab.md` | 10 câu trộn ER/RA/FD/dạng chuẩn, 5 câu mới (2, 3, 8, 9, 10). Câu 3 có hai phương án đúng là A và D | [CK] | B–F |
+
+Mỗi bài Test xoáy vào một chương (EER, RA, FD) và lặp dạng câu, nên dùng khi ôn riêng chương đó. Chỗ quý nhất là đáp án hệ
+thống và phương án sai lớp hay chọn: lấy làm mẫu đáp án nhiễu cho mọi đề trắc nghiệm.
+
+Khi ngân hàng và HT khác nhau thì giải lại để kiểm, nhưng đáp án HT mới là đáp án được chấm.
+
 ## 2. Đề kiểu giữa kỳ trên giấy (90 phút, thang 10)
 
 | Nguồn | Nội dung | Lời giải | Giai đoạn |
 |---|---|---|---|
-| `NganHang_GiuaKy_MaDe104.md` | Đề thật mã 104, kèm trang 3 của mã 103 (cấu trúc bên dưới) | [C] | B–F |
+| `NganHang_GiuaKy_MaDe104.md` | Đề thật mã 104, kèm trang 3 của mã 103 (cấu trúc bên dưới). Phần A (12 câu trắc nghiệm) thuộc nhóm **hàng đầu** của mục 1 | [C] | B–F |
 | `GiuaKy_MaDe104/` | Đề 104 dựng lại thành PDF/Word | | |
 | `DeLuyen_GiuaKy/` | 10 đề thi thử mã 201–210 cùng khung (PDF + docx), đáp án ở `DapAn_DeLuyen_GiuaKy.md` | [CK], tính bằng `nguon/fd.py` | B–F |
 | `DeLuyen_GiuaKy/nguon/nganHangA.py` | Kho 32 câu trắc nghiệm 3 phương án cho Phần A: ánh xạ ER 5, FD 8, khóa 5, phân rã 6, dạng chuẩn 8. Phương án đầu là đáp án, mỗi câu có lý do | [CK] | C, E, F |
@@ -159,7 +174,7 @@ Chưa có đề: "Group 03 - Select" (CST-0717, 45 câu); "Update commands" câu
 | Giai đoạn | Vị trí và nội dung |
 |---|---|
 | A | 02 tr.20: 5 câu thảo luận về thành phần DBMS (metadata, dữ liệu dẫn xuất, xử lý truy vấn, ACID…). 02 tr.26: 4 câu chọn mô hình DBMS. File 01 không có bài tập (tr.29–34 chỉ là hình đọc thêm về Big Data) |
-| B | 03 tr.33: "làm bài theo yêu cầu", không ghi đề. 04 tr.19: kiểm tra lại lược đồ ER COMPANY (3 câu). 04 tr.43–44: câu hỏi về kết hợp. 04 tr.64: danh sách câu hỏi khi tinh chỉnh lược đồ. 04 tr.66: 4 bài ER/EER |
+| B | 03 tr.33: "làm bài theo yêu cầu", không ghi đề (kèm link video tự học; bài nộp qua Google Form "Bài tập thực thể liên kết" 4/9, repo chưa có nội dung form). 04 tr.19: kiểm tra lại lược đồ ER COMPANY (3 câu). 04 tr.43–44: câu hỏi về kết hợp. 04 tr.64: danh sách câu hỏi khi tinh chỉnh lược đồ. 04 tr.66: 4 bài ER/EER |
 | C | 05 tr.15: chỉ ra các thể hiện tương đương. 05 tr.57: 3 bài trên lớp (ánh xạ CARD ACCOUNT; DANGKY có học lại; CREATE TABLE THANNHAN/THAMGIA) + 4 câu ôn tập |
 | D | 06 tr.4–5: CSDL ngân hàng Accounts/Customers, câu a–g (lược đồ, khóa, miền giá trị, tìm lỗi thiết kế); gợi ý lời giải ở tr.6–8 [GV]. 06 tr.40–41: 11 câu RA trên Product/PC/Laptop/Printer; lời giải ở 08 tr.4–8, câu a–k [GV]. 06 tr.50–51: biểu diễn ràng buộc bằng RA, bài 1–6; lời giải ở 08 tr.9–10 [GV] |
 | E | 08 tr.14–15: kiểm tra FD trên bảng phim, có trả lời [GV]. 08 tr.26: bài People (FD theo ngữ nghĩa, khóa) [GV]. 08 tr.31: tính bao đóng [GV]. 08 tr.36–37: tìm mọi khóa, bài 1–2 (đáp số trong GiaoBai). 08 tr.44: 4 bài (= GiaoBai) |
@@ -194,9 +209,11 @@ hóa truy vấn, an toàn/GRANT/REVOKE) và đổi thuật ngữ cũ sang thuậ
 ## 8. Chỗ còn mỏng (phải tự ra theo slide)
 
 - **A (Chương 1):** chương trình mới chỉ có câu thảo luận và phần Chương 1 lẫn trong Test 1. Hai bộ trắc nghiệm của trường
-  (mục 1b) bù được: bộ 345 câu có 75 câu Chương 1 (chưa có đáp án), bộ 250 câu có 16 câu có đáp án.
+  (mục 1a) bù được: bộ 345 câu có 75 câu Chương 1 (chưa có đáp án), bộ 250 câu có 16 câu có đáp án.
 - **I (giao dịch, mức cô lập, CHECK/assertion, khóa ngoại ON DELETE/UPDATE):** chỉ có mục B, C, E của ngân hàng SQL. Hai bộ
   trắc nghiệm của trường và tài liệu chương trình cũ cũng không có phần giao dịch.
+- **Google Form trên Classroom chưa chép:** "Bài tập thực thể liên kết" (4/9), "Mô hình thực thể liên kết mở rộng" (11/9),
+  "Lab 01.02" (28/9). Ba form còn lại đã có đề trong repo: Week 02 = 02 tr.20, 26; RA = 06 tr.40–41; FD = 08 tr.44.
 - **Chưa có đề cuối kỳ thật.** Hình thức gần nhất: Final test (SQL), Test 1–3 và hai bộ trắc nghiệm của trường (trắc
   nghiệm), giữa kỳ 104 (giấy).
 
@@ -204,9 +221,12 @@ hóa truy vấn, an toàn/GRANT/REVOKE) và đổi thuật ngữ cũ sang thuậ
 
 - **Đọc trước:** `DeThi/HUONG_DAN_RA_DE.md` (mục 1–7 là trắc nghiệm DB-Lab, mục 8 là đề giấy kiểu giữa kỳ). Xem vài câu mẫu của
   ngân hàng cùng loại.
-- **Trắc nghiệm:** mọi nguồn trắc nghiệm ngang hàng nhau: đề DB-Lab (mục 1a), hai bộ trắc nghiệm của trường (mục 1b), phần
-  trắc nghiệm đề giữa kỳ và `nganHangA.py` (mục 2). Chọn câu theo giai đoạn đang ôn và trộn từ các nguồn. Kiểu đáp án nhiễu
-  lấy thêm từ `DapAnChinhThuc/` (phương án sai hay bị chọn); những câu lớp sai nhiều thì nên có mặt.
+- **Trắc nghiệm:** theo thứ bậc ở đầu mục 1.
+  - Mọi đề trắc nghiệm lấy phần lớn câu từ nhóm hàng đầu, chọn câu thuộc giai đoạn đang ôn. Nhóm này gồm Phần A đề giữa kỳ
+    (mã 104) và hai bộ trắc nghiệm của trường (mục 1a).
+  - Khi ôn riêng một chương thì bổ sung bằng Test 1–3 (mục 1b) và `nganHangA.py`, nhất là cho các chương chúng tập trung
+    (EER, RA, FD, dạng chuẩn).
+  - Đáp án nhiễu nên mô phỏng "phương án sai hay bị chọn" trong `DapAnChinhThuc/`. Những câu lớp sai nhiều thì nên có mặt.
   - Bộ 345 câu: chưa có đáp án, nên Claude tự giải rồi đổi thuật ngữ sang slide của cô.
   - Bộ 250 câu: đáp án đã kiểm. Bỏ câu ⚠ và 🖼; với câu ❌ thì dùng đáp án Claude ghi. Câu SQL đổi cú pháp SQL Server sang
     MySQL/MariaDB.

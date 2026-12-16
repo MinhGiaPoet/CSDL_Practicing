@@ -42,8 +42,8 @@ Mức tin cậy theo ký hiệu của `DeThi/NGUON_PRDP.md`:
 ## Dùng thế nào
 
 Chưa tìm thấy đề trắc nghiệm cuối kỳ của các khóa trước. Bộ này và bộ 345 câu là trắc nghiệm của trường duy nhất tìm được,
-nên được coi **ngang hàng** với mọi câu trắc nghiệm khác trong `DeThi/` (Test 1–3 trên DB-Lab, phần trắc nghiệm đề giữa
-kỳ, `nganHangA.py`). Bộ này có đáp án đã kiểm, nên dùng được ngay để tự chấm.
+nên xếp **hàng đầu** cùng Phần A đề giữa kỳ của cô; Test 1–3 trên DB-Lab chủ yếu để luyện theo chương (xem đầu mục 1
+`DeThi/NGUON_PRDP.md`). Bộ này có đáp án đã kiểm, nên dùng được ngay để tự chấm.
 
 **Mạnh nhất:**
 - **Phụ thuộc hàm và chuẩn hóa (E, F): 87 câu.** Gồm bao đóng, khóa, FD suy diễn được, FD dư thừa và xác định dạng chuẩn

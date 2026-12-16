@@ -65,7 +65,7 @@ DeThi/
 │   ├── DeLuyen_GiuaKy_MaDe201.pdf, .docx … DeLuyen_GiuaKy_MaDe210.pdf, .docx
 │   ├── DapAn_DeLuyen_GiuaKy.md    Đáp án 10 đề (tính tự động, có lý do)
 │   └── nguon/                     cacDe.py (đặc tả đề), nganHangA.py (câu trắc nghiệm), taoDe.py, taoDocx.js, build.sh
-├── TracNghiemTruong/             Trắc nghiệm của trường (không phải đề của cô), ngang hàng các câu trắc nghiệm khác
+├── TracNghiemTruong/             Trắc nghiệm của trường, xếp hàng đầu cùng Phần A đề giữa kỳ
 │   ├── NganHang345/               Ngân hàng đề hệ ĐHTX (2007), 345 câu, không đáp án; GhiChu.md xếp câu theo giai đoạn
 │   └── TracNghiem250/             250 câu có đáp án tô đỏ (anh chị khóa trên chia sẻ)
 │       ├── GhiChu.md              Nguồn, đáp án tin được đến đâu, cách dùng

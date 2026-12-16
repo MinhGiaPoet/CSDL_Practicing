@@ -8,8 +8,8 @@ https://www.youtube.com/playlist?list=PLDYXQL9eThN61EOY9KL8rr4lZlSseAtQx. Claude
 chữa bộ nào. Nếu nó chữa bộ 345 câu này thì đó là nguồn đáp án duy nhất có sẵn.
 
 Cùng với bộ 250 câu (`../TracNghiem250/`), đây là trắc nghiệm của trường duy nhất tìm được. Chưa tìm thấy đề trắc nghiệm
-cuối kỳ của các khóa trước. Vì vậy hai bộ này được coi **ngang hàng** với mọi câu trắc nghiệm khác trong `DeThi/`
-(Test 1–3 trên DB-Lab, phần trắc nghiệm đề giữa kỳ, `nganHangA.py`).
+cuối kỳ của các khóa trước. Hai bộ này trải khắp chương trình, nên xếp **hàng đầu** cùng Phần A đề giữa kỳ của cô. Test 1–3
+trên DB-Lab chủ yếu để luyện theo chương (xem đầu mục 1 `DeThi/NGUON_PRDP.md`).
 
 **Lưu ý khi dùng**
 - **Không có đáp án.** Bạn chọn để nguyên, không chép lại. Khi ra đề từ bộ này thì Claude tự giải và ghi mức [C] (xem

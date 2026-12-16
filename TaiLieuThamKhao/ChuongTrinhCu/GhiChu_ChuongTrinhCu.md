@@ -9,7 +9,7 @@ Hai PDF bạn gửi trùng từng byte với hai file cùng tên trong repo đó
 lưu một bản.
 
 **Ngân hàng đề thi trắc nghiệm 345 câu** (2007) bạn gửi cùng đợt đã chuyển sang `DeThi/TracNghiemTruong/NganHang345/`. Đó là
-trắc nghiệm của trường, ngang hàng các câu trắc nghiệm khác trong `DeThi/`, không phải tài liệu tham khảo. Ghi chú và bảng xếp câu theo giai đoạn ở
+trắc nghiệm của trường, xếp hàng đầu cùng Phần A đề giữa kỳ, không phải tài liệu tham khảo. Ghi chú và bảng xếp câu theo giai đoạn ở
 `GhiChu.md` trong thư mục đó.
 
 README của repo khóa trước có playlist YouTube "chữa đề trắc nghiệm":

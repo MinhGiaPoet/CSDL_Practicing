@@ -37,9 +37,11 @@ Repo ôn tập môn Cơ sở dữ liệu (PTIT) của người dùng. Trao đổ
   trích từ file kết quả thi cả lớp. Đáp án trong các ngân hàng là Claude tự giải; khi hai bên khác nhau thì giải lại để
   kiểm, nhớ rằng đáp án hệ thống mới là đáp án được chấm. `DeThi/NganHang_BoSung_DBLab.md`: 10 câu trắc nghiệm chép thêm
   từ DB-Lab (trộn ER, RA, FD, dạng chuẩn; 5 câu mới), đáp án Claude giải lại.
-  `DeThi/TracNghiemTruong/` (thêm 16/12/2026): hai bộ **trắc nghiệm của trường**, không phải đề của cô. Chưa tìm thấy đề trắc
-  nghiệm cuối kỳ khóa trước, nên người dùng coi hai bộ này **ngang hàng** với mọi câu trắc nghiệm khác trong `DeThi/`
-  (Test 1–3 trên DB-Lab, phần trắc nghiệm đề giữa kỳ, `nganHangA.py`), không phải tài liệu tham khảo.
+  `DeThi/TracNghiemTruong/` (thêm 16/12/2026): hai bộ **trắc nghiệm của trường**, không phải đề của cô.
+  **Thứ bậc trắc nghiệm** (người dùng chốt, chi tiết ở đầu mục 1 `NGUON_PRDP.md`):
+  - hàng đầu là Phần A đề giữa kỳ thật (của cô, chương trình mới) và hai bộ này (bao quát cả chương trình; chưa tìm thấy đề
+    trắc nghiệm cuối kỳ khóa trước);
+  - Test 1–3 trên DB-Lab và `nganHangA.py` chỉ để luyện theo chương, vì mỗi bài xoáy vào một chương và lặp dạng.
   - `NganHang345/`: ngân hàng đề hệ ĐHTX 2007, 345 câu, không đáp án. Người dùng chọn để nguyên, không chép lại. Dùng thuật
     ngữ cũ, cần đổi sang thuật ngữ slide.
   - `TracNghiem250/`: 250 câu có đáp án tô đỏ (anh chị khóa trên chia sẻ, repo công khai Thunga269/CSDL_PTIT), chép thành
@@ -64,8 +66,8 @@ câu hỏi hay lời giải thì thêm cả dòng vào `DeThi/NGUON_PRDP.md`.
 cậy lời giải, giai đoạn, chỗ còn thiếu đề). Sau đó đọc `DeThi/HUONG_DAN_RA_DE.md`, xem vài câu mẫu trong
 `DeThi/NganHang_Test2_RA.md` (đề RA), `DeThi/NganHang_Test1_EER.md` (đề ánh xạ ER), `DeThi/NganHang_Test3_FD.md`
 (đề phụ thuộc hàm) hoặc `DeThi/NganHang_GiuaKy_MaDe104.md` (đề giữa kỳ trên giấy, mục 8 của hướng dẫn), rồi ra đề đúng
-phong cách đó. Đề trắc nghiệm thì lấy cả từ hai bộ trắc nghiệm của trường (`DeThi/TracNghiemTruong/`, mục 1b của
-`NGUON_PRDP.md`). Đề kiểu giữa kỳ: thêm mục mới vào `DeThi/DeLuyen_GiuaKy/nguon/cacDe.py` (mã tiếp theo: 211) rồi chạy
+phong cách đó. Đề trắc nghiệm theo thứ bậc ở mục 1 `NGUON_PRDP.md`: phần lớn câu lấy từ Phần A đề giữa kỳ và hai bộ trắc
+nghiệm của trường (`DeThi/TracNghiemTruong/`); Test 1–3 để bổ sung khi ôn riêng một chương. Đề kiểu giữa kỳ: thêm mục mới vào `DeThi/DeLuyen_GiuaKy/nguon/cacDe.py` (mã tiếp theo: 211) rồi chạy
 `build.sh`. **Đề luyện viết SQL:** đọc `BaiTap/SQL_DBLab/PhanLoai_SQL.md` (71 bài xếp theo phần G/H/I và độ khó, mục "Khi ra
 đề luyện SQL"), chọn dạng theo phần đang ôn, viết đề mới theo văn `BaiTap/SQL_DBLab/DeLuyen_VanDeThi.md`, chạy thử lời giải
 trên MariaDB trước khi đưa. Ưu tiên dạng bài của "ATTT - Final test" (đánh dấu ⭐), bài cuối cô cho luyện, sát đề cuối kỳ nhất.

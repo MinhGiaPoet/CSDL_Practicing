@@ -18,6 +18,9 @@ Bản trước là lộ trình "học lại từ đầu" (16/10–08/12/2026), c
 - Gõ **"tiếp"** để sang bài sau. Chỗ nào chưa vững thì xin **"giảng kỹ"**: Claude giảng từng mục ngắn, có ví dụ đời thường và
   câu tự kiểm tra như lúc học mới.
 - Bảng ví dụ giữ nhỏ (3–4 hàng). Bảng to thì đi từng bước.
+- **Trắc nghiệm** theo thứ bậc ở đầu mục 1 `DeThi/NGUON_PRDP.md`:
+  - hàng đầu là Phần A đề giữa kỳ (GK104) và hai bộ trắc nghiệm của trường (NH345, TN250);
+  - Test 1–3 và nganHangA để luyện riêng từng chương.
 - **Cuối mỗi giai đoạn** có một đề ngắn kiểu đề thật.
   - Nguồn đề và cách tạo đề: `DeThi/NGUON_PRDP.md`.
   - Đáp án hệ thống (đủ câu) của Test 1–3 ở `DeThi/DapAnChinhThuc/`, kèm tỉ lệ lớp làm đúng từng câu.
@@ -31,8 +34,7 @@ Bản trước là lộ trình "học lại từ đầu" (16/10–08/12/2026), c
   - "GK104" là đề giữa kỳ `DeThi/NganHang_GiuaKy_MaDe104.md`;
   - "nganHangA" là `DeThi/DeLuyen_GiuaKy/nguon/nganHangA.py`.
   - "NH345" và "TN250" là hai bộ **trắc nghiệm của trường** trong `DeThi/TracNghiemTruong/`. Chưa tìm thấy đề trắc nghiệm
-    cuối kỳ khóa trước, nên hai bộ này ngang hàng với Test 1–3, phần trắc nghiệm giữa kỳ và mọi câu trắc nghiệm khác
-    trong `DeThi/`.
+    cuối kỳ khóa trước, nên hai bộ này xếp hàng đầu cùng Phần A đề giữa kỳ.
     - NH345: ngân hàng đề 345 câu (2007), không có đáp án, dùng thuật ngữ cũ (xem `NganHang345/GhiChu.md`).
     - TN250: bộ 250 câu có đáp án đã kiểm, `TracNghiem250/TracNghiem250_DapAn.md`. Danh sách câu theo giai đoạn ở bảng đầu
       file; bỏ câu ⚠ và 🖼, câu ❌ dùng đáp án Claude ghi.
@@ -70,7 +72,10 @@ Luyện thêm (chương trình cũ): GT chương 1 trắc nghiệm tr.19.
 | B8 | Kết hợp, liên kết nhiều ngôi, ER và UML, toàn vẹn tham chiếu | 04: 40–61 | 04 tr.43–44 | ⬜ |
 | B9 | Tổng kết và luyện vẽ ER từ đề bài | 04: 62–66 · 03: 33 | Test 1 | ⬜ |
 
-ERD là `BaiTap/ERD/BaiTap_MoHinhERD.pdf` (chưa có lời giải).
+ERD là `BaiTap/ERD/BaiTap_MoHinhERD.pdf` (chưa có lời giải), cô gửi 28/8 trong bài "Link tự học".
+
+Video tự học cô gửi cùng bài đó (link cũng ở 03 tr.33): "Hai vai trò Giám sát và Bị giám sát có bị ngược nhau hay không?"
+(3 phút), https://www.youtube.com/watch?v=PO7w9NnFlpo. Video nói về vai trò trong liên kết đệ quy (B3).
 
 Trắc nghiệm của trường: NH345 câu 52–54, 178–179; TN250 17 câu giai đoạn B (8 câu cần hình đã mất).
 
@@ -208,5 +213,5 @@ Trắc nghiệm của trường: TN250 18 câu giai đoạn I (DDL, UPDATE/DELET
   Bắt đầu từ A1.
 - 16/12/2026: thêm tài liệu chương trình cũ (`TaiLieuThamKhao/ChuongTrinhCu/`) và dòng "Luyện thêm" dưới mỗi giai đoạn. Tiến độ
   không đổi.
-- 16/12/2026: thêm bộ 250 câu có đáp án (ký hiệu TN250). Coi NH345 và TN250 là trắc nghiệm của trường, ngang hàng với mọi
-  câu trắc nghiệm khác trong `DeThi/` (không phải tham khảo), chuyển sang `DeThi/TracNghiemTruong/`; dòng "Trắc nghiệm của trường" dưới mỗi giai đoạn. Tiến độ không đổi.
+- 16/12/2026: thêm bộ 250 câu có đáp án (ký hiệu TN250). Coi NH345 và TN250 là trắc nghiệm của trường, xếp hàng đầu cùng
+  Phần A đề giữa kỳ; Test 1–3 chuyển sang vai trò luyện theo chương (không phải tham khảo), chuyển sang `DeThi/TracNghiemTruong/`; dòng "Trắc nghiệm của trường" dưới mỗi giai đoạn. Tiến độ không đổi.
