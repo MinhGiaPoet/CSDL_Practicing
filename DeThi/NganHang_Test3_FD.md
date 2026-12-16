@@ -10,21 +10,9 @@ bản chép chữ trong file tổng hợp Gemini/DeepSeek (05/12/2026). Mới c�
 Dòng **Ảnh tích** ghi phương án đang được chọn trong ảnh chụp lúc làm bài, để bạn so lại.
 Ký hiệu: `X+` là bao đóng của X; "suy ra được" nghĩa là thuộc F+.
 
-## Nhận xét cách ra đề
-
-- Toàn bộ là câu tính nhanh trên lược đồ trừu tượng R(A,B,C,D,E) hoặc R(A,B,C,D,E,F), F có 3–5 FD. Không có câu chữ dài.
+Ghi chú về đề:
 - Một số câu lặp lại gần y nguyên, chỉ xếp phương án khác (câu 10 và câu 5–9 (c) cùng F = {A→BC, C→D, E→F}).
-- Nhãn câu giống hai đề trước: "Câu hỏi N · Một đáp án", cuối trang ghi "N / 96".
-
-| Dạng câu | Các câu đã thấy | Bẫy hay gặp ở đáp án nhiễu |
-|---|---|---|
-| Tính bao đóng X+ | 1, 2, 4, 5–9 (b), 71, 77 | Dừng sớm, quên áp dụng FD có vế trái nhiều thuộc tính (AC→D sau khi đã có C); thêm thuộc tính mà vế trái chưa đủ (BE→C khi chưa có B) |
-| Khóa ứng viên | 3, 31 | Siêu khóa không tối thiểu (ABD, ABC); tập thiếu thuộc tính không xuất hiện ở vế phải |
-| FD nào suy ra được | 5–9 (a), 5–9 (c), 10, 39, 41 | FD đảo chiều (D→A thay A→D); FD có vế trái thiếu thuộc tính cần để kích hoạt (C→E khi cần AD) |
-| FD dư thừa | 20, 54 | Chọn FD đứng đầu một chuỗi (A→B) thay vì FD suy được từ chuỗi (A→C) |
-| Thuộc tính thừa ở vế trái | 47 | Chọn nhầm thuộc tính cần thiết |
-| Phủ tối thiểu | 12 | Hệ thống chấm dạng gộp vế phải (A→BC), không phải dạng tách từng thuộc tính như slide (xem câu 12) |
-| So sánh hai tập F | 91 | A→BC và cặp A→B, A→C là như nhau (luật hợp, luật tách) |
+- Câu phủ tối thiểu: hệ thống chấm dạng gộp vế phải (A→BC), không phải dạng tách từng thuộc tính như slide (xem câu 12).
 
 Cách làm chung cho mọi dạng: tính bao đóng. Kiểm tra X→Y bằng cách xem Y ⊆ X+; khóa là tập có bao đóng bằng R và không bỏ được
 thuộc tính nào; FD dư thừa là FD vẫn suy ra được khi bỏ nó khỏi F.

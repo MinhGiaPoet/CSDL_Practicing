@@ -11,7 +11,7 @@ Chép từ `TracNghiem_CSDL_250cau.pdf` cùng thư mục bằng `nguon/taoNganHa
 
 Tổng kết: đáp án gốc sai 7 câu (15, 45, 48, 80, 98, 191, 227); đề lỗi/nhiều đáp án 8 câu (72, 87, 93, 101, 112, 185, 232, 249); thiếu hình 14 câu (4, 12, 96, 118, 120, 121, 122, 148, 149, 150, 151, 152, 153, 155).
 
-## Câu theo giai đoạn (`LoTrinhHoc.md`)
+## Câu theo giai đoạn (mã A–I trong `DeThi/NGUON_PRDP.md`)
 
 | Giai đoạn | Số câu | Câu |
 |---|---|---|
@@ -25,7 +25,7 @@ Tổng kết: đáp án gốc sai 7 câu (15, 45, 48, 80, 98, 191, 227); đề l
 | H. Truy vấn con, gom nhóm | 36 | 2, 3, 15, 20, 32, 34, 38, 39, 48, 49, 50, 52, 53, 57, 59, 61, 62, 63, 64, 67, 68, 69, 71, 73, 74, 75, 76, 107, 116, 117, 139, 140, 173, 213, 223, 250 |
 | I. DDL, cập nhật, ràng buộc | 18 | 16, 24, 33, 51, 104, 105, 106, 127, 130, 133, 141, 185, 204, 205, 208, 219, 221, 222 |
 
-Không có câu nào về giao dịch (I3–I5). SQL viết theo SQL Server (`TOP`, `cột = biểu thức`); DB-Lab có cả trình MySQL lẫn SQL Server, câu nào dùng cú pháp riêng một trình thì ghi ở câu đó. Câu 16, 157 (phân quyền) ngoài chương trình mới.
+Không có câu nào về giao dịch (phần đầu slide 13). SQL viết theo SQL Server (`TOP`, `cột = biểu thức`); DB-Lab có cả trình MySQL lẫn SQL Server, câu nào dùng cú pháp riêng một trình thì ghi ở câu đó. Câu 16, 157 (phân quyền) ngoài chương trình mới.
 
 ## Câu hỏi
 

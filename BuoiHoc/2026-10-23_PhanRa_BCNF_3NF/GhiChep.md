@@ -7,7 +7,7 @@ Hôm nay cô chiếu **bản slide mới, 55 trang**. Đây là bản mở rộn
 **Cập nhật 29/10:** cô gửi PDF bản 50 trang, lưu ở `BaiGiang/Chuong3_PhuThuocHam/10_ChuanHoa_PhanRa_BCNF_3NF.pdf`
 (slide 35–48 trùng số với bản chiếu trên lớp, nhưng không có các slide lời giải 50–53). Trước đó repo chỉ có ảnh. Ảnh chỉ chụp được các slide 36, 37, 39, 40, 44, 48, 50, 51, 53.
 
-Quy ước giống `LoTrinhHoc.md`:
+Quy ước:
 - **📄 Slide nói**: nội dung trên slide hoặc trên bảng của lớp, chép đúng ý.
 - **💡 Giải thích thêm** và mọi chỗ ghi **(bổ sung)**: do Claude thêm vào. Tất cả đáp số đã được kiểm tra lại bằng chương trình tính bao đóng.
 

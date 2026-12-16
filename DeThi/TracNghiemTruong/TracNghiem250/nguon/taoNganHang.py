@@ -55,7 +55,7 @@ def tach_cau(lines):
     return qs
 
 
-# Giai đoạn theo LoTrinhHoc.md
+# Giai đoạn: mã phần kiến thức A–I trong DeThi/NGUON_PRDP.md
 GD = {
     'A': '6 7 10 23 146 147 157 165 170 182 183 192 195 196 209 211',
     'B': '8 9 12 13 14 119 135 148 149 150 151 152 153 154 155 171 181',
@@ -175,7 +175,7 @@ def ghi_md(qs):
     w(f'Tổng kết: đáp án gốc sai {len(sai)} câu ({", ".join(map(str, sorted(sai)))}); đề lỗi/nhiều đáp án '
       f'{len(loi)} câu ({", ".join(map(str, sorted(loi)))}); thiếu hình {len(HINH)} câu '
       f'({", ".join(map(str, sorted(HINH)))}).\n')
-    w('## Câu theo giai đoạn (`LoTrinhHoc.md`)\n')
+    w('## Câu theo giai đoạn (mã A–I trong `DeThi/NGUON_PRDP.md`)\n')
     w('| Giai đoạn | Số câu | Câu |')
     w('|---|---|---|')
     ten = dict(A='Chương 1', B='ER/EER', C='Mô hình quan hệ, ánh xạ ER', D='Đại số quan hệ', E='Phụ thuộc hàm',
@@ -183,7 +183,7 @@ def ghi_md(qs):
     for g in 'ABCDEFGHI':
         w(f'| {g}. {ten[g]} | {dem[g]} | {", ".join(GD[g].split())} |')
     w('')
-    w('Không có câu nào về giao dịch (I3–I5). SQL viết theo SQL Server (`TOP`, `cột = biểu thức`); DB-Lab có cả '
+    w('Không có câu nào về giao dịch (phần đầu slide 13). SQL viết theo SQL Server (`TOP`, `cột = biểu thức`); DB-Lab có cả '
       'trình MySQL lẫn SQL Server, câu nào dùng cú pháp riêng một trình thì ghi ở câu đó. Câu 16, 157 (phân quyền) ngoài '
       'chương trình mới.\n')
     w('## Câu hỏi\n')

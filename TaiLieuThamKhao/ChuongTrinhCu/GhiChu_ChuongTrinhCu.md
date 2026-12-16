@@ -9,7 +9,7 @@ Hai PDF bạn gửi trùng từng byte với hai file cùng tên trong repo đó
 lưu một bản.
 
 **Ngân hàng đề thi trắc nghiệm 345 câu** (2007) bạn gửi cùng đợt đã chuyển sang `DeThi/TracNghiemTruong/NganHang345/`. Đó là
-trắc nghiệm của trường, xếp hàng đầu cùng Phần A đề giữa kỳ, không phải tài liệu tham khảo. Ghi chú và bảng xếp câu theo giai đoạn ở
+trắc nghiệm của trường (một nguồn đề như mọi nguồn khác), không phải tài liệu tham khảo. Ghi chú và bảng xếp câu theo giai đoạn ở
 `GhiChu.md` trong thư mục đó.
 
 README của repo khóa trước có playlist YouTube "chữa đề trắc nghiệm":
@@ -32,7 +32,7 @@ nên chỉ dùng để luyện thêm. Không coi đây là phạm vi đề.
   Một số slide mới của cô dựng lại từ bộ slide cũ. Ví dụ câu hỏi "vì sao không dùng liên kết hai ngôi giữa MANAGER và EMPLOYEE"
   (slide cũ 05 tr.39, slide mới 04 tr.43–44) và bài ánh xạ lớp cha/lớp con có card (slide cũ 06 tr.51, slide mới 05 tr.57).
 - **Phần ngoài chương trình mới** (bỏ qua khi ôn, trừ khi cô nhắc):
-  - mô hình phân cấp và mô hình mạng (slide mới chỉ lướt ở A3);
+  - mô hình phân cấp và mô hình mạng (slide mới chỉ lướt ở chương 1);
   - tổ chức lưu trữ (băm, B-cây), Client–Server;
   - tối ưu hóa truy vấn (giáo trình chương 6);
   - an toàn dữ liệu, GRANT/REVOKE (giáo trình chương 7).
@@ -88,9 +88,9 @@ Bộ slide của thầy Nguyễn Đình Hóa (PTIT), chương trình cũ. Ít b�
 | `06_MoHinhER_Phan3_AnhXaQuanHe.pdf` | 52 | Ánh xạ ER → quan hệ, 7 bước (tr.51: bài tập ánh xạ lớp cha/lớp con) | C |
 | `07_DaiSoQuanHe.pdf` | 55 | Đại số quan hệ | D |
 | `08_PhuThuocHam.pdf` | 47 | Mục đích chuẩn hóa, FD, bao đóng, thuật toán tối giản tập FD (phủ tối thiểu) | E |
-| `09_ChuanHoa.pdf` | 31 | Xác định khóa (ví dụ làm từng bước, tr.7), chuẩn hóa | E5, F |
-| `10_SQL_DDL.pdf` | 44 | SQL: lịch sử, CREATE/ALTER TABLE, kiểu dữ liệu, ràng buộc (PRIMARY KEY, FOREIGN KEY, UNIQUE, NOT NULL) | D1, I6–I7 |
-| `11_SQL_DML_Phan1.pdf` | 53 | INSERT, UPDATE, DELETE, SELECT – WHERE, truy vấn con với IN | G, H2, I1 |
-| `12_SQL_DML_Phan2.pdf` | 21 | ORDER BY, hàm gộp, GROUP BY, HAVING, VIEW | G3, H5–H6 |
+| `09_ChuanHoa.pdf` | 31 | Xác định khóa (ví dụ làm từng bước, tr.7), chuẩn hóa | E, F |
+| `10_SQL_DDL.pdf` | 44 | SQL: lịch sử, CREATE/ALTER TABLE, kiểu dữ liệu, ràng buộc (PRIMARY KEY, FOREIGN KEY, UNIQUE, NOT NULL) | D, I |
+| `11_SQL_DML_Phan1.pdf` | 53 | INSERT, UPDATE, DELETE, SELECT – WHERE, truy vấn con với IN | G, H, I |
+| `12_SQL_DML_Phan2.pdf` | 21 | ORDER BY, hàm gộp, GROUP BY, HAVING, VIEW | G, H |
 
 Slide 01 có số điện thoại và email của thầy (thông tin giảng viên tự công bố trên slide). Không chép thông tin này ra file khác.

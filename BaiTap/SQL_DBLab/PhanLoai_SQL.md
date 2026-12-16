@@ -1,7 +1,7 @@
 # Phân loại bài tập SQL theo phần và độ khó
 
-Mục lục mọi bài viết SQL trong repo, gắn với phần trong lộ trình (`LoTrinhHoc.md`, giai đoạn G, H, I) và độ khó. Dùng file
-này khi cần ra đề luyện: chọn bài theo phần đang ôn, trộn độ khó, rồi viết đề mới theo văn của `DeLuyen_VanDeThi.md`.
+Mục lục mọi bài viết SQL trong repo, gắn với phần kiến thức (slide 11–13, mã G, H, I như `DeThi/NGUON_PRDP.md`) và độ khó.
+Dùng file này khi cần ra đề luyện: chọn bài theo phần đang ôn, trộn độ khó, rồi viết đề mới theo văn của `DeLuyen_VanDeThi.md`.
 
 **Nguồn**
 
@@ -31,7 +31,7 @@ Bài thuộc Final test được đánh dấu ⭐ ở cột "Bài" trong bảng 
 
 Độ khó do Claude đánh giá theo số bước và số bẫy, không phải số liệu chấm của lớp (DB-Lab không xuất tỉ lệ đúng cho bài thực hành).
 
-**Phần trong lộ trình** (slide file 11–13)
+**Phần kiến thức** (slide file 11–13)
 
 | Phần | Nội dung |
 |---|---|
@@ -178,7 +178,7 @@ Mỗi câu là "bản sao đổi ngữ cảnh" của một dạng trong đề th
 
 ## Khi ra đề luyện SQL
 
-1. Hỏi (hoặc đọc `LoTrinhHoc.md`) xem đang ôn phần nào; lấy bài từ bảng tổng hợp ở trên.
+1. Hỏi xem đang ôn phần nào; lấy bài từ bảng tổng hợp ở trên.
 2. **Ưu tiên dạng của Final test (⭐)** vì sát đề cuối kỳ nhất. Trộn độ khó gần Final test: khoảng 1/2 ★★, 1/3 ★★★, ít ★;
    khoảng 60% SELECT, 40% UPDATE/DELETE. Đề cuối kỳ dạng "Đề N - câu 6/7/8" thường 1 SELECT + 2 lệnh
    UPDATE/DELETE trên một lược đồ 4–7 bảng (xem mục D của ngân hàng).
