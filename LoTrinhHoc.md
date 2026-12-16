@@ -30,6 +30,8 @@ Bản trước là lộ trình "học lại từ đầu" (16/10–08/12/2026), c
   - "Test 1" là `DeThi/DapAnChinhThuc/Test1_EER.md` và `DeThi/NganHang_Test1_EER.md`;
   - "GK104" là đề giữa kỳ `DeThi/NganHang_GiuaKy_MaDe104.md`;
   - "nganHangA" là `DeThi/DeLuyen_GiuaKy/nguon/nganHangA.py`.
+  - "NH345" là ngân hàng đề trắc nghiệm chương trình cũ, "GT" là giáo trình 2006; cả hai ở `TaiLieuThamKhao/ChuongTrinhCu/`,
+    không có đáp án, chỉ để luyện thêm (xem `GhiChu_ChuongTrinhCu.md` ở đó).
 
 ## Giai đoạn A. Chương 1: Khái niệm cơ bản (file 01, 02)
 
@@ -44,6 +46,8 @@ Bản trước là lộ trình "học lại từ đầu" (16/10–08/12/2026), c
 | A7 | Kiến trúc 3 mức, lược đồ và thể hiện, ánh xạ giữa các mức | 02: 26–36 | | ⬜ |
 
 Đề cuối giai đoạn: các câu Chương 1 trong Test 1. Chương này ít đề, phần lớn phải tự ra theo slide.
+
+Luyện thêm (chương trình cũ): NH345 câu 1–30, 157–170, 248–258 (câu 31–44, 259–264 về mô hình phân cấp/mạng chỉ cần lướt); GT chương 1 trắc nghiệm tr.19.
 
 ## Giai đoạn B. Mô hình thực thể liên kết ER và EER (file 03, 04)
 
@@ -61,6 +65,8 @@ Bản trước là lộ trình "học lại từ đầu" (16/10–08/12/2026), c
 
 ERD là `BaiTap/ERD/BaiTap_MoHinhERD.pdf` (chưa có lời giải).
 
+Luyện thêm (chương trình cũ): NH345 câu 52–54, 178–179; GT chương 2 trắc nghiệm tr.40.
+
 ## Giai đoạn C. Mô hình quan hệ và ánh xạ ER → quan hệ (file 05)
 
 | # | Bài | Slide | Luyện | |
@@ -70,6 +76,8 @@ ERD là `BaiTap/ERD/BaiTap_MoHinhERD.pdf` (chưa có lời giải).
 | C3 | Ánh xạ bước 1–3: thực thể mạnh, thực thể yếu, liên kết nhị phân | 05: 19–33 | 05 tr.57 bài 2, câu ôn 2 | ⬜ |
 | C4 | Ánh xạ bước 4–7: thực thể kết hợp, đệ quy, nhiều ngôi, lớp cha/lớp con | 05: 34–51 | 05 tr.57 bài 1, câu ôn 3 | ⬜ |
 | C5 | Áp dụng cho bài Công ty + luyện đề kiểu Test 1 (EER) | 05: 52–58 | 05 tr.57 bài 3 · Test 1 · nganHangA (er) · GK104 Phần D | ⬜ |
+
+Luyện thêm (chương trình cũ): NH345 câu 45–51, 265–272.
 
 ## Giai đoạn D. SQL, đại số quan hệ, ràng buộc (file 06, 07)
 
@@ -86,6 +94,8 @@ ERD là `BaiTap/ERD/BaiTap_MoHinhERD.pdf` (chưa có lời giải).
 
 File 07 là `BaiTap/RA_NangCao/07_BaiTapNangCao_DaiSoQuanHe.pdf` (lời giải trong `LoiGiai_07_DaiSoQuanHe.docx`).
 
+Luyện thêm (chương trình cũ): NH345 câu 110–127, 171–177, 229–232, 297–304, 332–345 (đổi SQL ↔ RA); GT chương 5 bài tập tr.150–153 (viết bằng RA).
+
 ## Giai đoạn E. Phụ thuộc hàm (file 08)
 
 | # | Bài | Slide | Luyện | |
@@ -99,6 +109,8 @@ File 07 là `BaiTap/RA_NangCao/07_BaiTapNangCao_DaiSoQuanHe.pdf` (lời giải t
 
 GiaoBai là `BuoiHoc/2026-10-09_PhuThuocHam/GiaoBai.md`. Đề cuối giai đoạn lấy từ Test 3 (`DeThi/DapAnChinhThuc/Test3_FD.md`) và
 các đề thi thử 201–210.
+
+Luyện thêm (chương trình cũ): NH345 câu 55–94, 180–207, 273–284, bài tính 324–331; GT chương 3: trắc nghiệm tr.69, khoảng 40 bài tập tr.72–77.
 
 ## Giai đoạn F. Chuẩn hóa (file 09, 10)
 
@@ -119,6 +131,8 @@ học chiếu; lời giải đủ 11 bài ở `BuoiHoc/2026-10-23_PhanRa_BCNF_3N
 - `DeThi/NganHang_BoSung_DBLab.md`;
 - một đề thi thử giữa kỳ (201–210) làm trọn.
 
+Luyện thêm (chương trình cũ): NH345 câu 86–109, 208–227, 285–296; GT chương 4: trắc nghiệm tr.94, khoảng 19 bài tách 3NF/BCNF tr.96–99.
+
 ## Giai đoạn G. SQL truy vấn cơ bản (file 11)
 
 Có bảng tra cứu sẵn: `BaiGiang/Chuong2_MoHinhDuLieu/11_SQL_TruyVanCoBan_BangTraCuu.md` (mục 13 có câu tự kiểm tra). Bài luyện cho
@@ -132,6 +146,8 @@ từng mục G, H, I lấy theo bảng tổng hợp của `BaiTap/SQL_DBLab/Phan
 | G4 | Tích Đề-các, inner/theta join, outer join | 11: 29–40 | PhanLoai G4 | ⬜ |
 | G5 | Tên trùng, biến bộ; UNION/INTERSECT/EXCEPT; bài tập có lời giải | 11: 41–48 | 11 tr.46–48 · PhanLoai G5 | ⬜ |
 
+Luyện thêm (chương trình cũ): NH345 câu 128–135, 233–235, 332–345; slide cũ `SlideKhoaTruoc/11`, `12`.
+
 ## Giai đoạn H. SQL truy vấn con, gom nhóm (file 12)
 
 Luyện thêm: phần A, C, D của `BaiTap/SQL_DBLab/NganHang_SQL_DBLab.md` (bài DB-Lab có lời giải đã chạy thử).
@@ -144,6 +160,8 @@ Luyện thêm: phần A, C, D của `BaiTap/SQL_DBLab/NganHang_SQL_DBLab.md` (b�
 | H4 | Truy vấn con trong FROM; bài tập 1–3 | 12: 22–27 | 12 tr.25–27 | ⬜ |
 | H5 | Hàm tổng hợp; GROUP BY một và nhiều cột; NULL khi gom nhóm | 12: 28–36 | 12 tr.42 (bài 4) · PhanLoai H5–H6 | ⬜ |
 | H6 | HAVING; thứ tự thực thi logic; hàm tổng hợp lồng nhau; bài tập 4–8 | 12: 37–47 | 12 tr.43–46 (bài 5–8) · PhanLoai H5–H6 | ⬜ |
+
+Luyện thêm (chương trình cũ): NH345 câu 136–137, 236–237, 305–307; GT chương 5 bài tập tr.150–153 (viết bằng SQL).
 
 ## Giai đoạn I. SQL cập nhật, giao dịch, ràng buộc (file 13)
 
@@ -161,7 +179,11 @@ trống ở cột "Luyện" thì tự ra theo slide.
 | I7 | Khóa ngoại: hai kiểu vi phạm, ba chính sách; khóa, siêu khóa, PRIMARY KEY/UNIQUE; xóa ràng buộc | 13: 77–88 | Ngân hàng SQL D2 ⭐ (lỗi khóa ngoại 1451) · 05 tr.57 câu ôn 4 | ⬜ |
 | I8 | Toàn vẹn thực thể, tham chiếu, miền; tóm tắt | 13: 89–93 | | ⬜ |
 
+Chương trình cũ không có phần giao dịch; chỉ có ràng buộc trong `SlideKhoaTruoc/10_SQL_DDL.pdf` và INSERT/UPDATE/DELETE trong `11`.
+
 ## Nhật ký
 
 - 15/12/2026: chuyển sang lộ trình ôn thi kết thúc học phần, đặt lại mọi bài về ⬜. Thêm cột "Luyện" và `DeThi/NGUON_PRDP.md`.
   Bắt đầu từ A1.
+- 16/12/2026: thêm tài liệu chương trình cũ (`TaiLieuThamKhao/ChuongTrinhCu/`) và dòng "Luyện thêm" dưới mỗi giai đoạn. Tiến độ
+  không đổi.

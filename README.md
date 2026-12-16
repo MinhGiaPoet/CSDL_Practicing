@@ -70,6 +70,12 @@ DeThi/
     ├── Test2_RA_2026-10-09.rar
     ├── Test3_FD_2026-10-16.7z
     └── GiuaKy_MaDe104.7z          7 ảnh đề giữa kỳ (ảnh 04 là trang 3 mã đề 103)
+TaiLieuThamKhao/                  Tài liệu ngoài bài giảng của cô, để luyện thêm
+└── ChuongTrinhCu/                Chương trình cũ (không phải phạm vi đề của khóa đổi mới)
+    ├── GhiChu_ChuongTrinhCu.md    Nguồn, phần trùng/ngoài chương trình mới, xếp 345 câu theo giai đoạn
+    ├── NganHangDeThi_CSDL_DHTX_345cau.pdf  Ngân hàng đề trắc nghiệm hệ ĐHTX (2007), 345 câu, không đáp án
+    ├── GiaoTrinh_CSDL_PhamTheQue_2006.pdf  Giáo trình 7 chương, trắc nghiệm + bài tập cuối chương
+    └── SlideKhoaTruoc/            12 slide khóa trước (01–12), chép từ repo công khai huyinit/CSDL-PTIT
 TaiLieuGoc/                       Tài liệu gốc tự tổng hợp, chưa chọn lọc
 ├── TongHop_Gemini_DeepSeek_2026-12-05.md  Chép 12 chat Gemini (Phần 1) và 64 ảnh đề gửi DeepSeek (Phần 2)
 └── Gemini_GiaiDe_TracNghiem_2026-12-08.md  Chat Gemini giải 10 câu trắc nghiệm DB-Lab (bản gốc của NganHang_BoSung_DBLab)
@@ -81,5 +87,7 @@ TaiLieuGoc/                       Tài liệu gốc tự tổng hợp, chưa ch�
 - Mỗi buổi học có thư mục riêng trong `BuoiHoc/`, tên bắt đầu bằng ngày.
 - Bài tập không gắn với buổi học cụ thể để trong `BaiTap/`; lời giải để cạnh đề.
 - Tài liệu gốc tự tổng hợp (chép lại chat, ảnh) để trong `TaiLieuGoc/`; phần đã chọn lọc và kiểm tra thì chuyển sang `BaiTap/` hoặc `DeThi/`.
-- Repo công khai: không đưa lên dữ liệu cá nhân của người khác (họ tên, mã sinh viên, IP, điểm từng người). Tài liệu có dữ liệu
-  như vậy thì chỉ trích phần nội dung học, ẩn danh (ví dụ `DeThi/DapAnChinhThuc/`).
+- Tài liệu lấy từ ngoài (khóa trước, chương trình cũ) để trong `TaiLieuThamKhao/`, mỗi nhóm có một file ghi chú nguồn và
+  cách dùng.
+- Repo đã để private nhưng vẫn không đưa lên dữ liệu cá nhân của người khác (họ tên, mã sinh viên, IP, điểm từng người). Tài
+  liệu có dữ liệu như vậy thì chỉ trích phần nội dung học, ẩn danh (ví dụ `DeThi/DapAnChinhThuc/`).

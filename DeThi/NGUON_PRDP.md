@@ -3,7 +3,8 @@
 PRDP (problems for DB practicing) là mọi thứ dùng để luyện: đề kiểm tra thật, đề thi thử, bài tập, câu hỏi thảo luận trong slide,
 trắc nghiệm, đề viết SQL, cùng lời giải và công cụ kiểm đáp án. File này liệt kê hết chúng để một phiên mới lọc và tạo đề.
 
-Cập nhật: 15/12/2026. Đã soát toàn bộ file trong repo, 12 chat Gemini, 64 ảnh DeepSeek và từng trang slide.
+Cập nhật: 16/12/2026 (thêm tài liệu chương trình cũ, mục 6). Đã soát toàn bộ file trong repo, 12 chat Gemini, 64 ảnh
+DeepSeek và từng trang slide.
 
 **Cách dùng.** Mở phiên mới, gõ: *"Đọc `DeThi/NGUON_PRDP.md` rồi tạo đề: [phần cần ôn / loại đề / số câu]"*.
 Claude lọc nguồn bên dưới, tạo đề **mới** (không chép nguyên câu cũ, trừ khi được xin), có đáp án để tự chấm.
@@ -123,7 +124,34 @@ Chưa có đề: "Group 03 - Select" (CST-0717, 45 câu); "Update commands" câu
 | H | 12 tr.25–27: bài 1–3 truy vấn con. 12 tr.42–46: bài 4–8 gom nhóm (bài 7 tìm lỗi sai, bài 8 khách hàng VIP). Các bài có phân tích hoặc gợi ý và câu hỏi mở rộng |
 | I | 13 không có bài tập riêng. Giao dịch luyện bằng mục E của ngân hàng SQL; ràng buộc, khóa ngoại tự ra theo slide 60–93 |
 
-## 6. Nguồn thô (chỉ để tra, nội dung đã chuyển hết vào các file trên)
+## 6. Tài liệu chương trình cũ (luyện thêm, không phải phạm vi đề)
+
+Thư mục `TaiLieuThamKhao/ChuongTrinhCu/`, bạn gửi 16/12/2026. Ghi chú đầy đủ ở `GhiChu_ChuongTrinhCu.md` trong thư mục đó:
+bảng xếp từng khoảng câu theo giai đoạn, phần nào ngoài chương trình mới, thuật ngữ cũ ↔ mới.
+
+Lưu ý khi dùng:
+- Đây là chương trình cũ, nên bỏ các phần ngoài chương trình mới: mô hình phân cấp/mạng, lưu trữ, tối ưu hóa truy vấn,
+  an toàn/GRANT/REVOKE.
+- Nhiều câu dùng thuật ngữ cũ (Ω, khóa dự bị, phép tách, phủ tối tiểu). Khi ra đề thì đổi sang thuật ngữ của slide mới.
+- Chữ trích từ PDF mất ký hiệu; chép câu phải xem ảnh trang.
+
+| Nguồn | Nội dung | Lời giải | Giai đoạn |
+|---|---|---|---|
+| `NganHangDeThi_CSDL_DHTX_345cau.pdf` | Ngân hàng đề thi trắc nghiệm hệ ĐHTX (2007), 345 câu a–d, ba lượt theo chương: hỏi thẳng (1–156), "khẳng định đúng nhất" (157–247), điền khuyết (248–323), bài tính FD/SQL/RA (324–345) | [—] | A–H |
+| `GiaoTrinh_CSDL_PhamTheQue_2006.pdf` | Giáo trình 7 chương. Mỗi chương có trắc nghiệm (tổng 81 câu, không đáp án) và câu hỏi tự luận. Bài tập đáng làm: chương 3 khoảng 40 bài FD/bao đóng/khóa/phủ (tr.72–77), chương 4 khoảng 19 bài tách 3NF/BCNF, chiếu FD (tr.96–99), chương 5 ba bài lớn khoảng 60 truy vấn RA/SQL (tr.150–153). Chương 4–5 bị in lặp, chỉ đọc bản đầu | [—] | A–H |
+| `SlideKhoaTruoc/` (12 file) | Slide chương trình cũ (thầy Nguyễn Đình Hóa), chép từ repo công khai huyinit/CSDL-PTIT. Ít bài tập: 05 tr.39 câu hỏi kết hợp (có trả lời), 06 tr.51 bài ánh xạ lớp cha/lớp con, 09 tr.7 ví dụ tìm khóa từng bước | — | A–I |
+
+Các câu theo giai đoạn của ngân hàng 345 câu:
+- **A:** 1–44, 157–170, 248–264
+- **B:** 52–54, 178–179
+- **C:** 45–51, 265–272
+- **D:** 110–127, 171–177, 228–232, 297–304, 332–345
+- **E:** 55–94, 180–207, 273–284, 324–331
+- **F:** 86–109, 208–227, 285–296
+- **G, H:** 128–137, 233–237, 305–307, 332–345
+- **Ngoài chương trình:** 138–156, 238–247, 308–323
+
+## 7. Nguồn thô (chỉ để tra, nội dung đã chuyển hết vào các file trên)
 
 - `TaiLieuGoc/TongHop_Gemini_DeepSeek_2026-12-05.md`
   - Phần 1 là 12 chat Gemini:
@@ -135,17 +163,21 @@ Chưa có đề: "Group 03 - Select" (CST-0717, 45 câu); "Update commands" câu
 - `TaiLieuGoc/Gemini_GiaiDe_TracNghiem_2026-12-08.md`: bản gốc của `NganHang_BoSung_DBLab.md`.
 - `DeThi/AnhGoc/`: 4 kho nén ảnh đề gốc (Test 1, Test 2, Test 3, giữa kỳ 104).
 
-## 7. Chỗ còn mỏng (phải tự ra theo slide)
+## 8. Chỗ còn mỏng (phải tự ra theo slide)
 
-- **A (Chương 1):** chỉ có câu thảo luận và phần Chương 1 lẫn trong Test 1.
-- **I (giao dịch, mức cô lập, CHECK/assertion, khóa ngoại ON DELETE/UPDATE):** chỉ có mục B, C, E của ngân hàng SQL.
+- **A (Chương 1):** chương trình mới chỉ có câu thảo luận và phần Chương 1 lẫn trong Test 1. Ngân hàng cũ 345 câu bù được
+  khá nhiều câu lý thuyết (mục 6), nhưng chưa có đáp án.
+- **I (giao dịch, mức cô lập, CHECK/assertion, khóa ngoại ON DELETE/UPDATE):** chỉ có mục B, C, E của ngân hàng SQL. Tài liệu
+  chương trình cũ cũng không có phần giao dịch.
 - **Chưa có đề cuối kỳ thật.** Hình thức gần nhất: Final test (SQL), Test 1–3 (trắc nghiệm) và giữa kỳ 104 (giấy).
 
-## 8. Cách tạo đề
+## 9. Cách tạo đề
 
 - **Đọc trước:** `DeThi/HUONG_DAN_RA_DE.md` (mục 1–7 là trắc nghiệm DB-Lab, mục 8 là đề giấy kiểu giữa kỳ). Xem vài câu mẫu của
   ngân hàng cùng loại.
 - **Trắc nghiệm:** lấy kiểu câu và kiểu đáp án nhiễu từ `DapAnChinhThuc/`, ưu tiên câu lớp sai nhiều.
+  Ngân hàng cũ 345 câu (mục 6) dùng để lấy thêm ý hỏi lý thuyết. Viết lại theo văn và thuật ngữ của đề DB-Lab rồi tự giải
+  đáp án; không chép nguyên văn.
 - **Câu FD, khóa, chuẩn hóa:** tính lại đáp án bằng `DeThi/DeLuyen_GiuaKy/nguon/fd.py` (có `closure`, `keys`, `mincover`,
   `all_mincovers`, `proj`, `preserves`, `lossless`).
 - **Đề kiểu giữa kỳ:** thêm mục vào `DeThi/DeLuyen_GiuaKy/nguon/cacDe.py` (mã tiếp theo: 211), rồi chạy `nguon/build.sh`.

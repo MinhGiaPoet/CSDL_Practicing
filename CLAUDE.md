@@ -37,6 +37,9 @@ Repo ôn tập môn Cơ sở dữ liệu (PTIT) của người dùng. Trao đổ
   trích từ file kết quả thi cả lớp. Đáp án trong các ngân hàng là Claude tự giải; khi hai bên khác nhau thì giải lại để
   kiểm, nhớ rằng đáp án hệ thống mới là đáp án được chấm. `DeThi/NganHang_BoSung_DBLab.md`: 10 câu trắc nghiệm chép thêm
   từ DB-Lab (trộn ER, RA, FD, dạng chuẩn; 5 câu mới), đáp án Claude giải lại.
+- `TaiLieuThamKhao/ChuongTrinhCu/` (thêm 16/12/2026): giáo trình 2006, ngân hàng đề trắc nghiệm hệ ĐHTX 345 câu (không đáp án)
+  và 12 slide khóa trước chép từ repo công khai huyinit/CSDL-PTIT. Đây là chương trình cũ: chỉ dùng để luyện thêm, bỏ phần
+  ngoài chương trình mới, đổi thuật ngữ cũ sang thuật ngữ slide của cô; chi tiết trong `GhiChu_ChuongTrinhCu.md` ở đó.
 - Repo đã để private (từ 12/2026), nhưng vẫn không đưa lên họ tên, mã SV, IP, điểm từng người của bạn cùng lớp. File có
   dữ liệu như vậy (ví dụ `exam_result_*.xlsx`) thì chỉ trích nội dung học, ẩn danh, bằng script như
   `DeThi/DapAnChinhThuc/nguon/trichDapAn.py`.
